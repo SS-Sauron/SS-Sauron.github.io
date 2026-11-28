@@ -23,3 +23,61 @@ body {
   background-size: 40px 40px;
 }
 
+/* --- Larger, more spacious hero --- */
+#hero {
+  min-height: 100svh;
+}
+
+#hero > .grid {
+  max-width: 90rem;
+  gap: 2rem;
+}
+
+#hero h1 {
+  font-size: clamp(3rem, 6.5vw, 6rem);
+  line-height: 1.08;
+}
+
+/* The final phrase has inline font sizes in the HTML, so override them here. */
+#hero h1 > span:nth-child(3) > span {
+  font-size: clamp(2.5rem, 5.2vw, 5rem) !important;
+  letter-spacing: -0.025em !important;
+}
+
+#hero .grid > div:first-child {
+  grid-column: span 7 / span 7;
+}
+
+#hero .grid > div:last-child {
+  display: flex;
+  grid-column: span 5 / span 5;
+  justify-content: flex-end;
+}
+
+#hero .grid > div:last-child > div {
+  width: 100%;
+  max-width: 34rem;
+}
+
+#hero .grid img {
+  height: clamp(22rem, 48vh, 38rem);
+}
+
+@media (max-width: 1023px) {
+  #hero .grid > div:first-child,
+  #hero .grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #hero .grid > div:last-child {
+    justify-content: flex-start;
+  }
+
+  #hero .grid > div:last-child > div {
+    max-width: 40rem;
+  }
+
+  #hero .grid img {
+    height: clamp(20rem, 65vw, 32rem);
+  }
+}
