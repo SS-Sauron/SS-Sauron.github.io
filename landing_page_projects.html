@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Projects | Andrew Graves — Systems Generalist</title>
-  <meta name="description" content="Explore multidisciplinary projects by Andrew Graves across AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
-  <meta name="author" content="Andrew Graves">
+  <title>Projects | Youssef Hesham — Systems Generalist</title>
+  <meta name="description" content="Explore multidisciplinary projects by Youssef Hesham across AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
+  <meta name="author" content="Youssef Hesham">
   <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://ss-sauron.github.io/landing_page_projects.html">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ss-sauron.github.io/landing_page_projects.html">
-  <meta property="og:title" content="Projects | Andrew Graves — Systems Generalist">
+  <meta property="og:title" content="Projects | Youssef Hesham — Systems Generalist">
   <meta property="og:description" content="Browse projects by discipline — AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
-  <meta property="og:site_name" content="Andrew Graves">
+  <meta property="og:site_name" content="Youssef Hesham">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Projects | Andrew Graves — Systems Generalist">
-  <meta name="twitter:description" content="Browse multidisciplinary projects by Andrew Graves across software, hardware, documentation, and physical craft.">
+  <meta name="twitter:title" content="Projects | Youssef Hesham — Systems Generalist">
+  <meta name="twitter:description" content="Browse multidisciplinary projects by Youssef Hesham across software, hardware, documentation, and physical craft.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -70,163 +70,424 @@
 
 <!-- BEGIN: Top Navigation Bar -->
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
     <a class="flex items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg tracking-normal sm:tracking-wide text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="index.html">
       <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
-      <span>Andrew Graves</span>
+      <span>Youssef Hesham</span>
     </a>
-    <nav aria-label="Primary Navigation" class="flex items-center gap-0.5 sm:gap-4 md:gap-6 text-[11px] sm:text-sm font-medium tracking-wide">
-      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
-      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-3 lg:gap-6 text-sm font-medium tracking-wide">
+      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
+      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
+      <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#timeline">Timeline</a>
     </nav>
-    <a class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume (PDF)">
-      <span class="material-symbols-outlined text-sm hidden sm:inline">description</span>
-      <span>Resume</span>
-    </a>
+    <div class="flex items-center gap-2 shrink-0">
+      <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
+        <span class="material-symbols-outlined text-sm hidden sm:inline">description</span>
+        <span>CV / Resume</span>
+      </a>
+      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-lg">menu</span>
+      </button>
+    </div>
   </div>
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#timeline">Timeline</a>
+  </nav>
 </header>
 <!-- END: Top Navigation Bar -->
 
-<main class="flex-1 pt-24">
+<main class="flex-1 pt-16">
 
-  <!-- BEGIN: Projects Landing Hero -->
-  <section class="relative bg-alabaster px-6 lg:px-12 py-16">
+  <!-- BEGIN: Band 1 — Header & Discipline Index Intro (#FAF9F6) -->
+  <section class="relative bg-alabaster py-16 sm:py-20 px-6 lg:px-12 overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-50 pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto w-full flex flex-wrap items-end justify-between gap-6">
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink-primary tracking-tight">
+          Projects by Discipline
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+          A structured index across software, embedded hardware, technical documentation, systems operations, tactile craft, and training. Select any track below to explore its focus areas and projects.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-paper border border-hairline font-mono text-xs text-ink-secondary shadow-sm">
+        <span class="material-symbols-outlined text-sm text-teal-accent">grid_view</span>
+        <span>06 Disciplines</span>
+      </div>
+    </div>
+  </section>
+  <!-- END: Band 1 — Header & Discipline Index Intro -->
+
+  <!-- BEGIN: Band 2 — 2x3 Workbench Track Cards (#FFFFFF) -->
+  <section class="bg-paper border-t border-hairline py-16 sm:py-20 px-6 lg:px-12">
     <div class="max-w-7xl mx-auto w-full">
 
-      <!-- Section Header -->
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6 mb-12">
-        <div>
-          <span class="font-mono text-xs text-teal-accent uppercase tracking-widest font-semibold">Portfolio</span>
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink-primary mt-2 tracking-tight">Explore My Work</h1>
-          <p class="text-base sm:text-lg text-ink-secondary mt-3 max-w-2xl leading-relaxed">
-            Browse projects by discipline. Each category represents a core skill set — select one to dive into the relevant work.
-          </p>
-        </div>
-        <div class="flex items-center gap-2 font-mono text-xs text-ink-muted">
-          <span>Select a Category</span>
-          <span class="material-symbols-outlined text-sm">arrow_downward</span>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Track 01: AI & Coding -->
+        <a id="track-ai" href="#track-ai" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <!-- Card Header Strip -->
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 01 // AI &amp; Coding
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">code</span>
+              </div>
+            </div>
+
+            <!-- Title & Context -->
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                AI &amp; Coding
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                Agentic AI workflows, Python backends, automation scripts, and clean software architecture built for reliable autonomous execution.
+              </p>
+            </div>
+
+            <!-- Recessed Focus Box -->
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Agentic AI workflows &amp; cross-codebase synthesis</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Python automation tools &amp; concurrency-focused backends</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Structured prompt engineering &amp; AI tool integration</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Stack / Skill Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Python</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Agentic AI</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Automation</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Claude / Gemini</span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore AI &amp; Coding</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Track 02: Microcontrollers & Embedded -->
+        <a id="track-embedded" href="#track-embedded" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 02 // Hardware
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">memory</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                Microcontrollers &amp; Embedded
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                Bare-metal C++ firmware, sensor integration, breadboard circuit prototyping, and hands-on hardware bench diagnostics.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Bare-metal C++ firmware for low-level device control</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Breadboard circuitry, sensor interfacing &amp; signal testing</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Embedded prototyping &amp; hardware-software debugging</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">C / C++</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Microcontrollers</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Sensors</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Prototyping</span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore Hardware</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Track 03: Technical Documentation -->
+        <a id="track-docs" href="#track-docs" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 03 // Documentation
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">article</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                Technical Documentation
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                Structured SOPs, system architecture notes, quick-reference operational dashboards, and clear knowledge-base authoring.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Standard Operating Procedures (SOPs) &amp; process playbooks</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>System architecture specs &amp; API interface guides</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Team quick-reference hubs built to reduce support friction</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">SOPs</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Architecture Docs</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Reference Guides</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Markdown</span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore Documentation</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Track 04: IT & Systems -->
+        <a id="track-systems" href="#track-systems" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 04 // Systems
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">dns</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                IT &amp; Systems
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                Operational workflow design, client-allocation tooling, root-cause diagnostics, and reliable digital environment administration.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Allocation systems &amp; pipeline scheduling workflows</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Layered root-cause troubleshooting &amp; issue diagnostics</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>CRM platforms, workspace infrastructure &amp; tooling setup</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Workflows</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Diagnostics</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">CRM Systems</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Operations</span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore IT &amp; Systems</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Track 05: Tactile Craft -->
+        <a id="track-craft" href="#track-craft" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 05 // Physical Craft
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">carpenter</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                Tactile Craft
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                Handcrafted physical artifacts uniting precision measurement, repairability, archival bookbinding, and workshop joinery.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Archival bookbinding &amp; durable hand-sewn notebooks</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Precision laser-cut joinery &amp; custom bench organizers</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Leather working &amp; serviceable physical builds</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Bookbinding</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Laser Joinery</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Leather Craft</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Fabrication</span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore Tactile Craft</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Track 06: Management & Training -->
+        <a id="track-management" href="#track-management" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+                Track 06 // Leadership
+              </span>
+              <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-lg">groups</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-teal-accent transition-colors">
+                Management &amp; Training
+              </h2>
+              <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                End-to-end onboarding programs, quality assurance coaching, digital training media libraries, and human-centered service design.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[8px] bg-paper border border-hairline space-y-2.5">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-widest font-semibold">
+                Focus Areas
+              </span>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Full 90-day hire onboarding &amp; readiness evaluation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Instructional video libraries, SOPs &amp; coaching audits</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-accent mt-0.5 shrink-0" aria-hidden="true">&#9642;</span>
+                  <span>Conflict de-escalation, SLA ownership &amp; team alignment</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Onboarding</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">QA Auditing</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Training Media</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-nested border border-hairline font-mono text-[11px] text-ink-secondary">Client Success</span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-hairline flex items-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
+              <span>Explore Management &amp; Training</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
       </div>
-
-      <!-- Project Category Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Category: AI & Coding -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">code</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">AI & Coding</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Agentic AI systems, Python backends, automation scripts, and software architecture.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- Category: Microcontrollers & Embedded -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">memory</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Microcontrollers & Embedded</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bare-metal C++ firmware, sensor integrations, PCB prototyping, and IoT devices.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- Category: Technical Documentation -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">article</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Technical Documentation</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">API references, system architecture docs, user guides, and knowledge-base authoring.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- Category: IT & Systems -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">dns</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">IT & Systems</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Network infrastructure, server administration, workflow automation, and diagnostics.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- Category: Tactile Craft -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">carpenter</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Tactile Craft</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bookbinding, laser-cut joinery, leather working, and handcrafted physical artifacts.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- Category: Management & Training -->
-        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
-          <div class="space-y-4">
-            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-              <span class="material-symbols-outlined text-xl">groups</span>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Management & Training</h2>
-              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Team leadership, technical training programs, consultation frameworks, and process design.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>View Projects</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </div>
-        </a>
-
-      </div>
-      <!-- END: Project Category Cards Grid -->
 
     </div>
   </section>
-  <!-- END: Projects Landing Hero -->
+  <!-- END: Band 2 — 2x3 Workbench Track Cards -->
 
 </main>
 
 <!-- Minimal Footer -->
 <footer class="bg-alabaster border-t border-hairline py-8 px-6 lg:px-12">
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-    <span>&copy; 2026 Andrew Graves. All Rights Reserved.</span>
+    <span>&copy; 2026 Youssef Hesham. All Rights Reserved.</span>
     <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="index.html" aria-label="Back to Home">
       <span class="material-symbols-outlined text-sm">arrow_back</span>
       <span>Back to Home</span>
@@ -234,6 +495,6 @@
   </div>
 </footer>
 
+<script src="main.js" defer></script>
 </body>
 </html>
-
