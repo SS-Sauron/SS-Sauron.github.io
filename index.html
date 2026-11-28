@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Systems Generalist | Multidisciplinary Portfolio</title>
+
+  <!-- Google Fonts: DM Sans, Montserrat & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "alabaster": "#FAF9F6",
+            "paper": "#FFFFFF",
+            "nested": "#F5F5F4",
+            "hairline": "#E7E5E4",
+            "ink-primary": "#1C1917",
+            "ink-secondary": "#57534E",
+            "ink-muted": "#78716C",
+            "teal-accent": "#0F766E",
+            "teal-hover": "#115E59",
+            "teal-tint": "#F0FDFA",
+            "teal-border": "#99F6E4"
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            sans: ["DM Sans", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
+
+<!-- BEGIN: Top Navigation Bar -->
+<header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+    <!-- Left: Clean Navigation Links -->
+    <nav aria-label="Primary Navigation" class="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium tracking-wide">
+      <a class="px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="#hero" aria-current="page">Home</a>
+      <a class="px-3 py-1.5 rounded-[6px] text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#about">About</a>
+      <a class="px-3 py-1.5 rounded-[6px] text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#about">Projects</a>
+      <a class="px-3 py-1.5 rounded-[6px] text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#contact">Contact</a>
+    </nav>
+    <!-- Right: Phone / Contact Indicator -->
+  </div>
+</header>
+<!-- END: Top Navigation Bar -->
+
+<main class="flex-1">
+
+  <!-- BEGIN: Full-Bleed Hero Section (Band 1: #FAF9F6) -->
+  <section class="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-12 px-6 lg:px-12 bg-alabaster overflow-hidden" id="hero">
+    <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-60 pointer-events-none"></div>
+
+    <!-- Main Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-8">
+      <div class="lg:col-span-8 space-y-6">
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-ink-primary leading-[1.15] tracking-tight">
+          <span class="block">There is an opportunity&nbsp;</span>
+          <span class="block">to learn,&nbsp;</span>
+          <span class="block">
+            <span style="font-size: 3.75rem; letter-spacing: -0.025em;">in both&nbsp;</span>
+            <span class="text-teal-accent" style="font-size: 3.75rem; letter-spacing: -0.025em;">success</span>
+            <span style="font-size: 3.75rem; letter-spacing: -0.025em;"> &amp; </span>
+            <span class="text-teal-accent" style="font-size: 3.75rem; letter-spacing: -0.025em;">failure</span>
+            <span style="font-size: 3.75rem; letter-spacing: -0.025em;">.</span>
+          </span>
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
+          Systems Generalist — AI Coding, Microcontrollers, Technical Documentation,&nbsp;
+          <div>IT &amp; Tactile Craft. Building autonomous tools, clean architectures, and empathetic human experiences.</div>
+        </p>
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2"></div>
+      </div>
+
+      <!-- Studio Dossier Accent Card -->
+      <div class="hidden lg:flex lg:col-span-4 justify-end">
+        <div class="w-full max-w-sm bg-paper border border-hairline rounded-[10px] p-4 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-hairline pb-3"></div>
+          <div class="relative overflow-hidden rounded-[8px] border border-hairline bg-nested">
+            <img alt="Authentic studio portrait of Systems Generalist maker at electronics workbench"
+                 class="object-cover w-full h-[360px] block"
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaqqKlqIyuR2mLAiLrjMnxNfobiwuqjOi4ygAiewkq80Jk25HgxjpWfSdlplEIY4UUezaS-91f-fw79Tz790wQEQwacyEGGQztIcatPImDLdgi3-dJdLtqdMnqUmcNrWbC-0opPkfoeLNblkODKnrEZu0mTOf2wvpGwXhRWuOEr_A_w0C3VJJ5wnSs5Fdb1YY5khNwDxYtsqfHVpbXnb9ZwEQBbmVU9TLIaWgLFfI">
+          </div>
+          <div class="pt-1 flex items-center justify-between font-mono text-xs text-ink-muted">
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Social Icons and Scroll Indicator -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-hairline/80">
+      <div class="flex items-center gap-4">
+        <a aria-label="LinkedIn" class="text-ink-secondary hover:text-teal-accent transition-colors font-mono text-xs uppercase tracking-wider flex items-center gap-1.5" href="https://linkedin.com" rel="noopener noreferrer" target="_blank"></a>
+        <a aria-label="GitHub" class="text-ink-secondary hover:text-teal-accent transition-colors font-mono text-xs uppercase tracking-wider flex items-center gap-1.5" href="https://github.com" rel="noopener noreferrer" target="_blank"></a>
+        <a aria-label="Instagram" class="text-ink-secondary hover:text-teal-accent transition-colors font-mono text-xs uppercase tracking-wider flex items-center gap-1.5" href="https://instagram.com" rel="noopener noreferrer" target="_blank"></a>
+      </div>
+      <a aria-label="Scroll to About Section" class="px-3 py-1.5 rounded-[6px] border border-hairline bg-paper hover:border-teal-accent hover:text-teal-accent text-ink-secondary transition-colors inline-flex items-center gap-1.5 text-xs font-mono shadow-sm group" href="#about">
+        <span class="tracking-wider uppercase">Scroll</span>
+        <span class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">keyboard_arrow_down</span>
+      </a>
+    </div>
+  </section>
+  <!-- END: Full-Bleed Hero Section -->
+
+  <!-- BEGIN: Full-Bleed About Section (Band 2: #FFFFFF) -->
+  <section class="relative bg-paper border-t border-hairline py-24 px-6 lg:px-12 flex items-center" id="about">
+    <div class="max-w-7xl mx-auto w-full">
+
+      <!-- Editorial Section Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6 mb-12">
+        <div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink-primary mt-1 tracking-tight">About Me</h2>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs text-ink-muted">
+          <span>Personal Manifesto &amp; Practice</span>
+        </div>
+      </div>
+
+      <!-- Main Content Layout: Expansive Reading Space + Tactile Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Reading Area: Extended narrative & featured quote (8 cols) -->
+        <div class="lg:col-span-8 space-y-8">
+
+          <!-- Prominent Quote Card -->
+          <div class="p-8 sm:p-10 rounded-[10px] bg-alabaster border border-hairline relative">
+            <span class="material-symbols-outlined absolute top-6 right-6 text-3xl text-hairline pointer-events-none select-none">format_quote</span>
+            <blockquote class="text-lg sm:text-xl text-ink-primary leading-relaxed border-l-2 border-teal-accent pl-6 italic font-serif relative z-10">
+              "From a young age I have always been self-reliant. In my studies, in my enjoyment, and in achieving my goals. With no external elements to bring me down, I have exposed myself to some of the hardest goals to reach with no consideration for the outcome. I failed a lot and succeeded less, but I always learn a new skill along the way which comes to help me in something else sooner than one would expect."
+            </blockquote>
+            <div class="mt-4 pl-6 flex items-center gap-2 font-mono text-xs text-ink-muted"></div>
+          </div>
+
+          <!-- Narrative Story & Bridge -->
+          <div class="space-y-6 text-base sm:text-lg text-ink-secondary leading-relaxed">
+            <p>
+              My work sits at the intersection of digital architectures and physical craft. Whether designing agentic AI systems that synthesize knowledge across disparate codebases, writing bare-metal C++ firmware for microcontrollers, or binding archival books by hand, my curiosity is guided by an unrelenting drive to understand systems from the ground up.
+            </p>
+            <p>
+              I view engineering and craft not as separate disciplines, but as complementary modes of thinking. The disciplined rigor demanded by a breadboard circuit or a high-concurrency Python backend directly informs the clarity of my technical documentation and the tactile precision of laser-cut joinery. Every failure along the path serves as an unvarnished diagnosis, leaving behind reusable knowledge and deeper resilience.
+            </p>
+            <p>
+              Today, I collaborate with engineers, makers, and teams seeking thoughtful autonomy: designing clean workflows, clarifying complex technical interfaces, and building durable artifacts that withstand both time and scrutiny.
+            </p>
+          </div>
+
+          <!-- Quick Badges of Discipline -->
+        </div>
+
+        <!-- Right Column: Editorial Metadata & Working Principles (4 cols) -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Working Principles Card -->
+          <div class="p-6 rounded-[10px] bg-alabaster border border-hairline space-y-4 shadow-sm">
+            <h3 class="font-display font-bold text-xs uppercase tracking-widest text-ink-primary flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-accent"></span>
+              Working Principles
+            </h3>
+            <ul class="space-y-3.5 text-xs font-mono text-ink-secondary">
+              <li class="flex items-start gap-2.5 pb-3 border-b border-hairline">
+                <span class="text-teal-accent font-semibold">01</span>
+                <div>
+                  <strong class="text-ink-primary block font-display text-xs mb-0.5">Radical Self-Reliance</strong>
+                  <span>Learn the layers of a problem to diagnose it, then solve or improve it.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 pb-3 border-b border-hairline">
+                <span class="text-teal-accent font-semibold">02</span>
+                <div>
+                  <strong class="text-ink-primary block font-display text-xs mb-0.5">Synthesis</strong>
+                  <span>Cross different ideas across software, hardware, and physical crafts.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-accent font-semibold">03</span>
+                <div>
+                  <strong class="text-ink-primary block font-display text-xs mb-0.5">Resilient Crafts</strong>
+                  <span>Build tools that operate quietly, complex free, and stay easy to repair.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Studio Dossier & Location Info -->
+
+          <!-- Direct CTA Link -->
+          <div class="p-5 rounded-[10px] bg-alabaster border border-hairline space-y-3 shadow-sm">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline font-mono text-xs">
+              <span class="text-ink-muted uppercase tracking-wider text-[10px]">Status</span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-tint border border-teal-border text-teal-accent font-medium text-[11px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-accent animate-pulse"></span>
+                Available for Consultations
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-xs text-ink-secondary pt-1">
+              <div>
+                <span class="block text-[10px] uppercase text-ink-muted">Focus</span>
+                <span class="font-medium text-ink-primary text-xs">Management &amp; Training</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase text-ink-muted">Location</span>
+                <span class="font-medium text-ink-primary text-xs">Remote &amp; On-Site</span>
+              </div>
+            </div>
+          </div>
+
+          <a class="flex items-center justify-between px-4 py-3 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested text-xs font-mono text-ink-primary hover:text-teal-accent font-semibold transition-colors shadow-sm group" href="#contact">
+            <span>View Project Inquiries &amp; Works</span>
+            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform text-teal-accent">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Full-Bleed About Section -->
+
+  <!-- BEGIN: Full-Bleed Skills & Experience Section (Band 3: #FAF9F6) -->
+  <!-- END: Full-Bleed Skills & Experience Section -->
+
+  <!-- BEGIN: Featured Projects Section (Band 4: #FFFFFF) -->
+  <!-- END: Featured Projects Section -->
+
+</main>
+
+<!-- BEGIN: Sleek Contact Footer (Band 5: #FAF9F6) -->
+<footer class="bg-alabaster border-t border-hairline py-16 px-6 lg:px-12" id="contact">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <div class="space-y-4">
+      <span class="font-mono text-xs text-teal-accent uppercase tracking-widest font-semibold">Get in Touch</span>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-primary">Let's build something resilient.</h2>
+      <p class="text-base text-ink-secondary max-w-lg leading-relaxed">Available for remote and on-site collaborations, as well as technical consultations.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (Opens in new tab)">
+          <span>LinkedIn</span>
+          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+        </a>
+        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://github.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub (Opens in new tab)">
+          <span>GitHub</span>
+          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+        </a>
+        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://instagram.com" rel="noopener noreferrer" target="_blank" aria-label="Instagram (Opens in new tab)">
+          <span>Instagram</span>
+          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+        </a>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <a class="flex items-center justify-between p-4 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested transition-colors shadow-sm group" href="mailto:contact@systems-generalist.io" aria-label="Send Email to contact@systems-generalist.io">
+        <div>
+          <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider">Email Inquiries</span>
+          <span class="font-mono text-sm text-ink-primary font-medium group-hover:text-teal-accent transition-colors">contact@systems-generalist.io</span>
+        </div>
+        <div class="w-8 h-8 rounded-[6px] bg-nested border border-hairline flex items-center justify-center text-teal-accent group-hover:border-teal-accent group-hover:bg-teal-tint transition-colors">
+          <span class="material-symbols-outlined text-base">mail</span>
+        </div>
+      </a>
+      <a class="flex items-center justify-between p-4 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested transition-colors shadow-sm group" href="tel:+201008429102" aria-label="Call or WhatsApp +201008429102">
+        <div>
+          <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider">Direct Line / WhatsApp (+20 Region)</span>
+          <span class="font-mono text-sm text-ink-primary font-medium group-hover:text-teal-accent transition-colors">+20 (100) 842-9102</span>
+        </div>
+        <div class="w-8 h-8 rounded-[6px] bg-nested border border-hairline flex items-center justify-center text-teal-accent group-hover:border-teal-accent group-hover:bg-teal-tint transition-colors">
+          <span class="material-symbols-outlined text-base">call</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+    <span>© 2026 Systems Generalist Studio. All Rights Reserved.</span>
+    <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="#hero" aria-label="Back to top of page">
+      <span>Back to Top</span>
+      <span class="material-symbols-outlined text-sm">arrow_upward</span>
+    </a>
+  </div>
+</footer>
+<!-- END: Sleek Contact Footer -->
+
+</body>
+</html>
+
