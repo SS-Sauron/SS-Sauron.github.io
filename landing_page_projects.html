@@ -7,9 +7,11 @@
   <meta name="description" content="Explore multidisciplinary projects by Andrew Graves across AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
   <meta name="author" content="Andrew Graves">
   <meta name="theme-color" content="#0F766E">
+  <link rel="canonical" href="https://ss-sauron.github.io/landing_page_projects.html">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ss-sauron.github.io/landing_page_projects.html">
   <meta property="og:title" content="Projects | Andrew Graves — Systems Generalist">
   <meta property="og:description" content="Browse projects by discipline — AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
   <meta property="og:site_name" content="Andrew Graves">
@@ -22,19 +24,18 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: DM Sans, Montserrat, JetBrains Mono & Unbounded -->
+  <!-- Google Fonts: DM Sans, Montserrat, Newsreader, JetBrains Mono & Unbounded -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS v3 -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
+  <script id="tailwind-config">
     tailwind.config = {
-      darkMode: "class",
       theme: {
         extend: {
           colors: {
@@ -53,6 +54,7 @@
           fontFamily: {
             brand: ["Unbounded", "Montserrat", "sans-serif"],
             display: ["Montserrat", "sans-serif"],
+            serif: ["Newsreader", "Georgia", "serif"],
             sans: ["DM Sans", "system-ui", "sans-serif"],
             mono: ["JetBrains Mono", "monospace"]
           }
@@ -111,90 +113,102 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Category: AI & Coding -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">code</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">code</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">AI & Coding</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Agentic AI systems, Python backends, automation scripts, and software architecture.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">AI & Coding</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Agentic AI systems, Python backends, automation scripts, and software architecture.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
         </a>
 
         <!-- Category: Microcontrollers & Embedded -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">memory</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">memory</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Microcontrollers & Embedded</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bare-metal C++ firmware, sensor integrations, PCB prototyping, and IoT devices.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Microcontrollers & Embedded</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bare-metal C++ firmware, sensor integrations, PCB prototyping, and IoT devices.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
         </a>
 
         <!-- Category: Technical Documentation -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">article</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">article</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Technical Documentation</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">API references, system architecture docs, user guides, and knowledge-base authoring.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Technical Documentation</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">API references, system architecture docs, user guides, and knowledge-base authoring.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
         </a>
 
         <!-- Category: IT & Systems -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">dns</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">dns</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">IT & Systems</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Network infrastructure, server administration, workflow automation, and diagnostics.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">IT & Systems</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Network infrastructure, server administration, workflow automation, and diagnostics.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
         </a>
 
         <!-- Category: Tactile Craft -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">carpenter</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">carpenter</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Tactile Craft</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bookbinding, laser-cut joinery, leather working, and handcrafted physical artifacts.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Tactile Craft</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Bookbinding, laser-cut joinery, leather working, and handcrafted physical artifacts.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
         </a>
 
         <!-- Category: Management & Training -->
-        <a href="#" class="group p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all space-y-4">
-          <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-xl">groups</span>
+        <a href="#" class="group flex flex-col justify-between gap-4 p-6 rounded-[10px] bg-paper border border-hairline hover:border-teal-accent hover:shadow-md transition-all">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-[8px] bg-teal-tint border border-teal-border flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-xl">groups</span>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Management & Training</h2>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Team leadership, technical training programs, consultation frameworks, and process design.</p>
+            </div>
           </div>
-          <div>
-            <h2 class="font-display font-bold text-lg text-ink-primary group-hover:text-teal-accent transition-colors">Management & Training</h2>
-            <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Team leadership, technical training programs, consultation frameworks, and process design.</p>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-1.5 font-mono text-xs text-teal-accent opacity-75 group-hover:opacity-100 transition-opacity">
             <span>View Projects</span>
             <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </div>
