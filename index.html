@@ -22,10 +22,10 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: DM Sans, Montserrat & JetBrains Mono -->
+  <!-- Google Fonts: DM Sans, Montserrat, JetBrains Mono & Unbounded -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
@@ -51,6 +51,7 @@
             "teal-border": "#99F6E4"
           },
           fontFamily: {
+            brand: ["Unbounded", "Montserrat", "sans-serif"],
             display: ["Montserrat", "sans-serif"],
             sans: ["DM Sans", "system-ui", "sans-serif"],
             mono: ["JetBrains Mono", "monospace"]
@@ -67,20 +68,20 @@
 
 <!-- BEGIN: Top Navigation Bar -->
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2">
     <!-- Left: Personal Name / Brand -->
-    <a class="flex items-center gap-2 font-display font-bold text-sm sm:text-base tracking-tight text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="#hero">
+    <a class="flex items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg tracking-normal sm:tracking-wide text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="#hero">
       <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
       <span>Andrew Graves</span>
     </a>
     <!-- Center: Navigation Links -->
-    <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-4 md:gap-6 text-xs sm:text-sm font-medium tracking-wide">
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#hero" data-section="hero">Home</a>
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#about" data-section="about">About</a>
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="landing_page_projects.html">Projects</a>
+    <nav aria-label="Primary Navigation" class="flex items-center gap-0.5 sm:gap-4 md:gap-6 text-[11px] sm:text-sm font-medium tracking-wide">
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#hero" data-section="hero">Home</a>
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#about" data-section="about">About</a>
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="landing_page_projects.html">Projects</a>
     </nav>
     <!-- Right: Resume CTA -->
-    <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume (PDF)">
+    <a class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume (PDF)">
       <span class="material-symbols-outlined text-sm hidden sm:inline">description</span>
       <span>Resume</span>
     </a>
@@ -112,21 +113,15 @@
           Systems Generalist — AI Coding, Microcontrollers, Technical Documentation,&nbsp;
           <span>IT &amp; Tactile Craft. Building autonomous tools, clean architectures, and empathetic human experiences.</span>
         </p>
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2"></div>
       </div>
 
       <!-- Studio Dossier Accent Card -->
       <div class="hidden lg:flex lg:col-span-4 justify-end">
-        <div class="w-full max-w-sm bg-paper border border-hairline rounded-[10px] p-4 space-y-3 shadow-sm">
-          <div class="flex items-center justify-between border-b border-hairline pb-3"></div>
+        <div class="w-full max-w-sm bg-paper border border-hairline rounded-[10px] p-4 shadow-sm">
           <div class="relative overflow-hidden rounded-[8px] border border-hairline bg-nested">
             <img alt="Authentic studio portrait of Systems Generalist maker at electronics workbench"
                  class="object-cover w-full h-[360px] block"
                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaqqKlqIyuR2mLAiLrjMnxNfobiwuqjOi4ygAiewkq80Jk25HgxjpWfSdlplEIY4UUezaS-91f-fw79Tz790wQEQwacyEGGQztIcatPImDLdgi3-dJdLtqdMnqUmcNrWbC-0opPkfoeLNblkODKnrEZu0mTOf2wvpGwXhRWuOEr_A_w0C3VJJ5wnSs5Fdb1YY5khNwDxYtsqfHVpbXnb9ZwEQBbmVU9TLIaWgLFfI">
-          </div>
-          <div class="pt-1 flex items-center justify-between font-mono text-xs text-ink-muted">
-            <div></div>
           </div>
         </div>
       </div>
@@ -179,7 +174,6 @@
             <blockquote class="text-lg sm:text-xl text-ink-primary leading-relaxed border-l-2 border-teal-accent pl-6 italic font-serif relative z-10">
               "From a young age I have always been self-reliant. In my studies, in my enjoyment, and in achieving my goals. With no external elements to bring me down, I have exposed myself to some of the hardest goals to reach with no consideration for the outcome. I failed a lot and succeeded less, but I always learn a new skill along the way which comes to help me in something else sooner than one would expect."
             </blockquote>
-            <div class="mt-4 pl-6 flex items-center gap-2 font-mono text-xs text-ink-muted"></div>
           </div>
 
           <!-- Narrative Story & Bridge -->
@@ -194,8 +188,6 @@
               Today, I collaborate with engineers, makers, and teams seeking thoughtful autonomy: designing clean workflows, clarifying complex technical interfaces, and building durable artifacts that withstand both time and scrutiny.
             </p>
           </div>
-
-          <!-- Quick Badges of Discipline -->
         </div>
 
         <!-- Right Column: Editorial Metadata & Working Principles (4 cols) -->
@@ -232,9 +224,7 @@
             </ul>
           </div>
 
-          <!-- Studio Dossier & Location Info -->
-
-          <!-- Direct CTA Link -->
+          <!-- Availability & Status Card -->
           <div class="p-5 rounded-[10px] bg-alabaster border border-hairline space-y-3 shadow-sm">
             <div class="flex items-center justify-between pb-2 border-b border-hairline font-mono text-xs">
               <span class="text-ink-muted uppercase tracking-wider text-[10px]">Status</span>
@@ -255,9 +245,9 @@
             </div>
           </div>
 
-          <a class="flex items-center justify-between px-4 py-3 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested text-xs font-mono text-ink-primary hover:text-teal-accent font-semibold transition-colors shadow-sm group" href="#contact">
-            <span>View Project Inquiries &amp; Works</span>
-            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform text-teal-accent">arrow_forward</span>
+          <a class="relative flex items-center justify-center px-10 py-3 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested text-xs font-mono text-ink-primary hover:text-teal-accent font-semibold transition-colors shadow-sm group text-center" href="landing_page_projects.html">
+            <span>View personal projects</span>
+            <span class="material-symbols-outlined text-sm absolute right-4 group-hover:translate-x-1 transition-transform text-teal-accent">arrow_forward</span>
           </a>
         </div>
       </div>
@@ -269,58 +259,83 @@
 
 </main>
 
-<!-- BEGIN: Sleek Contact Footer (Band 5: #FAF9F6) -->
-<footer class="bg-alabaster border-t border-hairline py-16 px-6 lg:px-12" id="contact">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-    <div class="space-y-4">
-      <span class="font-mono text-xs text-teal-accent uppercase tracking-widest font-semibold">Get in Touch</span>
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-primary">Let's build something resilient.</h2>
-      <p class="text-base text-ink-secondary max-w-lg leading-relaxed">Available for remote and on-site collaborations, as well as technical consultations.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (Opens in new tab)">
-          <span>LinkedIn</span>
-          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
-        </a>
-        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://github.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub (Opens in new tab)">
-          <span>GitHub</span>
-          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
-        </a>
-        <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-paper border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="https://instagram.com" rel="noopener noreferrer" target="_blank" aria-label="Instagram (Opens in new tab)">
-          <span>Instagram</span>
-          <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
-        </a>
+<!-- BEGIN: Compact Contact Footer (Band 5: #FAF9F6) -->
+<footer class="relative bg-alabaster border-t border-hairline py-14 lg:py-16 px-6 lg:px-12 overflow-hidden" id="contact">
+  <div aria-hidden="true" class="absolute inset-0 woven-carbon pointer-events-none"></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-alabaster/70 via-transparent to-alabaster/80 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+    <div class="bg-paper/95 backdrop-blur-sm border border-hairline rounded-[10px] p-6 sm:p-8 lg:p-10 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left: Headline & Social Links -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-accent" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-teal-accent uppercase tracking-widest font-semibold">Get in Touch</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-primary tracking-tight">Let's build something resilient.</h2>
+          <p class="text-sm sm:text-base text-ink-secondary max-w-md leading-relaxed">
+            Available for remote and on-site collaborations, as well as technical consultations.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-alabaster border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (Opens in new tab)">
+              <span>LinkedIn</span>
+              <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+            </a>
+            <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-alabaster border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub (Opens in new tab)">
+              <span>GitHub</span>
+              <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+            </a>
+            <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-alabaster border border-hairline text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" href="https://instagram.com" rel="noopener noreferrer" target="_blank" aria-label="Instagram (Opens in new tab)">
+              <span>Instagram</span>
+              <span class="material-symbols-outlined text-[12px] opacity-60">north_east</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Compact Contact Cards -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <!-- Email Row -->
+          <a class="flex items-center justify-between gap-3 p-4 rounded-[8px] bg-alabaster border border-hairline hover:border-teal-accent transition-colors group" href="mailto:Youssefseleem47@gmail.com" aria-label="Send Email to Youssefseleem47@gmail.com">
+            <div class="min-w-0 flex-1">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider mb-0.5">Email Inquiries</span>
+              <span class="block font-mono text-xs sm:text-sm text-ink-primary font-medium truncate group-hover:text-teal-accent transition-colors">Youssefseleem47@gmail.com</span>
+            </div>
+            <div class="w-9 h-9 rounded-[6px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:border-teal-accent group-hover:bg-teal-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-base">mail</span>
+            </div>
+          </a>
+
+          <!-- Phone & WhatsApp Row -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-4 rounded-[8px] bg-alabaster border border-hairline hover:border-teal-accent/60 transition-colors">
+            <a class="min-w-0 flex-1 group" href="tel:+201204612138" aria-label="Call +201204612138">
+              <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider mb-0.5">Direct Line / WhatsApp (+20 Region)</span>
+              <span class="block font-mono text-xs sm:text-sm text-ink-primary font-medium truncate group-hover:text-teal-accent transition-colors">+201204612138</span>
+            </a>
+            <div class="flex items-center gap-2 shrink-0">
+              <a class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-paper border border-hairline text-[11px] font-mono text-teal-accent font-medium hover:border-teal-accent hover:bg-teal-tint transition-colors" href="https://wa.me/201204612138" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp (Opens in new tab)">
+                <span class="material-symbols-outlined text-[14px]">chat</span>
+                <span>WhatsApp</span>
+              </a>
+              <a class="w-9 h-9 rounded-[6px] bg-paper border border-hairline flex items-center justify-center text-teal-accent hover:border-teal-accent hover:bg-teal-tint transition-colors" href="tel:+201204612138" aria-label="Call +201204612138">
+                <span class="material-symbols-outlined text-base">call</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="space-y-4">
-      <a class="flex items-center justify-between p-4 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested transition-colors shadow-sm group" href="mailto:Youssefseleem47@gmail.com" aria-label="Send Email to Youssefseleem47@gmail.com">
-        <div>
-          <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider">Email Inquiries</span>
-          <span class="font-mono text-sm text-ink-primary font-medium group-hover:text-teal-accent transition-colors">Youssefseleem47@gmail.com</span>
-        </div>
-        <div class="w-8 h-8 rounded-[6px] bg-nested border border-hairline flex items-center justify-center text-teal-accent group-hover:border-teal-accent group-hover:bg-teal-tint transition-colors">
-          <span class="material-symbols-outlined text-base">mail</span>
-        </div>
-      </a>
-      <a class="flex items-center justify-between p-4 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested transition-colors shadow-sm group" href="tel:+201008429102" aria-label="Call or WhatsApp +201008429102">
-        <div>
-          <span class="block font-mono text-[10px] text-ink-muted uppercase tracking-wider">Direct Line / WhatsApp (+20 Region)</span>
-          <span class="font-mono text-sm text-ink-primary font-medium group-hover:text-teal-accent transition-colors">+20 (100) 842-9102</span>
-        </div>
-        <div class="w-8 h-8 rounded-[6px] bg-nested border border-hairline flex items-center justify-center text-teal-accent group-hover:border-teal-accent group-hover:bg-teal-tint transition-colors">
-          <span class="material-symbols-outlined text-base">call</span>
-        </div>
+
+    <div class="mt-8 pt-6 border-t border-hairline/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+      <span>© 2026 Andrew Graves. All Rights Reserved.</span>
+      <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="#hero" aria-label="Back to top of page">
+        <span>Back to Top</span>
+        <span class="material-symbols-outlined text-sm">arrow_upward</span>
       </a>
     </div>
   </div>
-  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-    <span>© 2026 Andrew Graves. All Rights Reserved.</span>
-    <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="#hero" aria-label="Back to top of page">
-      <span>Back to Top</span>
-      <span class="material-symbols-outlined text-sm">arrow_upward</span>
-    </a>
-  </div>
 </footer>
-<!-- END: Sleek Contact Footer -->
+<!-- END: Compact Contact Footer -->
 
 <!-- Active nav highlight on scroll -->
 <script>

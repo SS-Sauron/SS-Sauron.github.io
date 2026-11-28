@@ -22,10 +22,10 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: DM Sans, Montserrat & JetBrains Mono -->
+  <!-- Google Fonts: DM Sans, Montserrat, JetBrains Mono & Unbounded -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
@@ -51,6 +51,7 @@
             "teal-border": "#99F6E4"
           },
           fontFamily: {
+            brand: ["Unbounded", "Montserrat", "sans-serif"],
             display: ["Montserrat", "sans-serif"],
             sans: ["DM Sans", "system-ui", "sans-serif"],
             mono: ["JetBrains Mono", "monospace"]
@@ -67,17 +68,17 @@
 
 <!-- BEGIN: Top Navigation Bar -->
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2">
-    <a class="flex items-center gap-2 font-display font-bold text-sm sm:text-base tracking-tight text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="index.html">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2">
+    <a class="flex items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg tracking-normal sm:tracking-wide text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="index.html">
       <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
       <span>Andrew Graves</span>
     </a>
-    <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-4 md:gap-6 text-xs sm:text-sm font-medium tracking-wide">
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-      <a class="nav-link px-2.5 sm:px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+    <nav aria-label="Primary Navigation" class="flex items-center gap-0.5 sm:gap-4 md:gap-6 text-[11px] sm:text-sm font-medium tracking-wide">
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
+      <a class="nav-link px-2 sm:px-3 py-1 sm:py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
     </nav>
-    <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume (PDF)">
+    <a class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume (PDF)">
       <span class="material-symbols-outlined text-sm hidden sm:inline">description</span>
       <span>Resume</span>
     </a>
