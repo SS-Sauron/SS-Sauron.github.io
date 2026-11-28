@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html class="scroll-smooth no-js" lang="en">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -15,58 +15,31 @@
   <meta property="og:title" content="Projects | Youssef Hesham — Systems Generalist">
   <meta property="og:description" content="Browse projects by discipline — AI coding, microcontrollers, technical documentation, IT systems, tactile craft, and management.">
   <meta property="og:site_name" content="Youssef Hesham">
+  <meta property="og:image" content="https://ss-sauron.github.io/og-card.png">
+  <meta property="og:image:alt" content="Youssef Hesham, Systems Generalist and Multidisciplinary Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Youssef Hesham — Systems Generalist">
   <meta name="twitter:description" content="Browse multidisciplinary projects by Youssef Hesham across software, hardware, documentation, and physical craft.">
+  <meta name="twitter:image" content="https://ss-sauron.github.io/og-card.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: DM Sans, Montserrat, Newsreader, JetBrains Mono & Unbounded -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <!-- Locally hosted fonts keep typography available without third-party requests. -->
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Material Symbols Outlined -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS v3 -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            "alabaster": "#FAF9F6",
-            "paper": "#FFFFFF",
-            "nested": "#F5F5F4",
-            "hairline": "#E7E5E4",
-            "ink-primary": "#1C1917",
-            "ink-secondary": "#57534E",
-            "ink-muted": "#78716C",
-            "teal-accent": "#0F766E",
-            "teal-hover": "#115E59",
-            "teal-tint": "#F0FDFA",
-            "teal-border": "#99F6E4"
-          },
-          fontFamily: {
-            brand: ["Unbounded", "Montserrat", "sans-serif"],
-            display: ["Montserrat", "sans-serif"],
-            serif: ["Newsreader", "Georgia", "serif"],
-            sans: ["DM Sans", "system-ui", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- BEGIN: Top Navigation Bar -->
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
@@ -78,30 +51,30 @@
     <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-3 lg:gap-6 text-sm font-medium tracking-wide">
       <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
       <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#timeline">Timeline</a>
+      <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="timeline.html">Timeline</a>
     </nav>
     <div class="flex items-center gap-2 shrink-0">
       <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
-        <span class="material-symbols-outlined text-sm hidden sm:inline">description</span>
+        <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
         <span>CV / Resume</span>
       </a>
-      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
-        <span id="mobile-menu-icon" class="material-symbols-outlined text-lg">menu</span>
+      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
       </button>
     </div>
   </div>
   <!-- Mobile Navigation Drawer -->
-  <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
+  <nav id="mobile-nav" aria-label="Mobile navigation" class="md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html">Home</a>
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-accent font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#timeline">Timeline</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="timeline.html">Timeline</a>
   </nav>
 </header>
 <!-- END: Top Navigation Bar -->
 
-<main class="flex-1 pt-16">
+<main id="main-content" class="flex-1 pt-16">
 
   <!-- BEGIN: Band 1 — Header & Discipline Index Intro (#FAF9F6) -->
   <section class="relative bg-alabaster py-16 sm:py-20 px-6 lg:px-12 overflow-hidden">
@@ -116,7 +89,7 @@
         </p>
       </div>
       <div class="flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-paper border border-hairline font-mono text-xs text-ink-secondary shadow-sm">
-        <span class="material-symbols-outlined text-sm text-teal-accent">grid_view</span>
+        <span class="material-symbols-outlined text-sm text-teal-accent" aria-hidden="true">grid_view</span>
         <span>06 Disciplines</span>
       </div>
     </div>
@@ -134,11 +107,11 @@
           <div class="space-y-5">
             <!-- Card Header Strip -->
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 01 // AI &amp; Coding
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">code</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">code</span>
               </div>
             </div>
 
@@ -186,7 +159,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore AI &amp; Coding</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -195,11 +168,11 @@
         <a id="track-embedded" href="#track-embedded" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="space-y-5">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 02 // Hardware
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">memory</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">memory</span>
               </div>
             </div>
 
@@ -243,7 +216,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore Hardware</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -252,11 +225,11 @@
         <a id="track-docs" href="#track-docs" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="space-y-5">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 03 // Documentation
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">article</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">article</span>
               </div>
             </div>
 
@@ -300,7 +273,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore Documentation</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -309,11 +282,11 @@
         <a id="track-systems" href="#track-systems" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="space-y-5">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 04 // Systems
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">dns</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">dns</span>
               </div>
             </div>
 
@@ -357,7 +330,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore IT &amp; Systems</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -366,11 +339,11 @@
         <a id="track-craft" href="#track-craft" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="space-y-5">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 05 // Physical Craft
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">carpenter</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">carpenter</span>
               </div>
             </div>
 
@@ -414,7 +387,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore Tactile Craft</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -423,11 +396,11 @@
         <a id="track-management" href="#track-management" class="group flex flex-col justify-between p-6 sm:p-8 rounded-[10px] bg-alabaster border border-hairline hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="space-y-5">
             <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              <span class="px-2.5 py-1 rounded-[4px] bg-teal-tint border border-teal-border text-teal-hover font-mono text-[11px] font-semibold tracking-wider uppercase">
                 Track 06 // Leadership
               </span>
               <div class="w-9 h-9 rounded-[8px] bg-paper border border-hairline flex items-center justify-center text-teal-accent group-hover:bg-teal-accent group-hover:text-white group-hover:border-teal-accent transition-colors shrink-0">
-                <span class="material-symbols-outlined text-lg">groups</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">groups</span>
               </div>
             </div>
 
@@ -471,7 +444,7 @@
           <div class="pt-5 mt-6 border-t border-hairline flex items-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-accent group-hover:text-teal-hover transition-colors">
               <span>Explore Management &amp; Training</span>
-              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span>
             </span>
           </div>
         </a>
@@ -489,7 +462,7 @@
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
     <span>&copy; 2026 Youssef Hesham. All Rights Reserved.</span>
     <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="index.html" aria-label="Back to Home">
-      <span class="material-symbols-outlined text-sm">arrow_back</span>
+      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
       <span>Back to Home</span>
     </a>
   </div>
