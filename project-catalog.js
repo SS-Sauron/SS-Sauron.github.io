@@ -86,7 +86,14 @@
         kind: "Technical guide",
         description: "Step-by-step diagnostic and resolution notes for common printer hardware, driver, USB, Wi-Fi, Ethernet, and sharing issues.",
         tags: ["Printer setup", "Connectivity", "Troubleshooting"],
-        icon: "print"
+        icon: "print",
+        resources: [
+          {
+            label: "Download printer troubleshooting guide (DOCX)",
+            url: "assets/projects/printer-troubleshooting-guide/files/Printer_Troubleshooting_Guide.docx",
+            download: true
+          }
+        ]
       },
       {
         id: "network-utilities-notes",
@@ -96,7 +103,18 @@
         kind: "Technical references",
         description: "A collection of practical setup notes and configuration references: wireless analysis, adapter and signal guides, authorized security lab planning, Hashcat safety, and Wireshark deauthentication detection.",
         tags: ["Wireless analysis", "Linux tools", "Security references"],
-        icon: "wifi_tethering"
+        icon: "wifi_tethering",
+        resources: [
+          {
+            label: "Download wireless signal testing guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/Wireless_Signal_Testing_Guide.docx",
+            download: true
+          },
+          {
+            label: "View network analysis project overview",
+            url: "assets/projects/network-utilities-notes/files/Network_Analysis_Project_Overview.html"
+          }
+        ]
       },
       {
         id: "wake-on-wan-guide",
@@ -106,7 +124,14 @@
         kind: "Home networking guide",
         description: "A guide to waking a computer remotely, comparing router-based, relay, and hybrid approaches alongside their setup trade-offs.",
         tags: ["Wake-on-LAN", "Home networking", "ESP32 relay"],
-        icon: "router"
+        icon: "router",
+        resources: [
+          {
+            label: "Download Wake-on-WAN guide (DOCX)",
+            url: "assets/projects/wake-on-wan-guide/files/Wake_on_WAN_Guide.docx",
+            download: true
+          }
+        ]
       },
       {
         id: "hobby-trackers",
@@ -126,7 +151,14 @@
         kind: "Communication toolkit",
         description: "Reusable message templates and decision notes for supplier inquiries, sampling, pricing discussions, and order confirmation.",
         tags: ["Supplier communication", "Sourcing", "Templates"],
-        icon: "inventory_2"
+        icon: "inventory_2",
+        resources: [
+          {
+            label: "Download supplier communication toolkit (DOCX)",
+            url: "assets/projects/supplier-communication-toolkit/files/Supplier_Communication_Toolkit.docx",
+            download: true
+          }
+        ]
       },
       {
         id: "logistics-reference-guides",
@@ -136,7 +168,19 @@
         kind: "Reference guides",
         description: "Quick references for shipping terminology, email abbreviations, industry organizations, and Egypt-specific logistics authorities.",
         tags: ["Shipping", "Reference", "English & Arabic"],
-        icon: "local_shipping"
+        icon: "local_shipping",
+        resources: [
+          {
+            label: "Download logistics email abbreviations guide (DOCX)",
+            url: "assets/projects/logistics-reference-guides/files/Logistics_Email_Abbreviations.docx",
+            download: true
+          },
+          {
+            label: "Download logistics organizations reference (DOCX)",
+            url: "assets/projects/logistics-reference-guides/files/Logistics_Organizations_Reference.docx",
+            download: true
+          }
+        ]
       },
       {
         id: "ethical-hacking-lab-plan",
@@ -146,7 +190,13 @@
         kind: "Learning plan",
         description: "A phased home-lab study plan covering networking foundations, Linux, wireless analysis, web security, and defensive detection, with an emphasis on authorized learning.",
         tags: ["Home lab", "Network security", "Learning plan"],
-        icon: "radar"
+        icon: "radar",
+        resources: [
+          {
+            label: "View public lab plan overview",
+            url: "assets/projects/ethical-hacking-lab-plan/files/Ethical_Hacking_Lab_Plan_Overview.html"
+          }
+        ]
       },
       {
         id: "phone-water-mover",

@@ -8,6 +8,6 @@ For a project's cover image:
 2. Add a compressed JPG, PNG, or WebP image.
 3. Set that project's image field in project-catalog.js to the relative path and add a short imageAlt description.
 
-For a public project file, place the reviewed copy in that project's files/ folder and add a resource entry to project-catalog.js. Public workbook copies in this repository have personal sample inputs cleared and recalculate when opened.
+For a public project file, place the reviewed copy in that project's files/ folder and add a resource entry to project-catalog.js. Publish reviewed copies of documents and remove author metadata, personal identifiers, and private examples. Public workbook copies in this repository have personal sample inputs cleared and recalculate when opened.
 
 Use the exact project id from project-catalog.js for the folder name. The local Personal projects folder is a staging area and is not read by GitHub Pages. Original documents and spreadsheets should stay out of this folder unless you deliberately prepare and approve a public version.
