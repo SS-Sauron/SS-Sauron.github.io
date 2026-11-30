@@ -259,6 +259,240 @@ body {
   text-transform: uppercase;
 }
 
+.project-filter-list {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem 0.25rem 0.75rem;
+  scrollbar-color: var(--color-hairline) transparent;
+  scrollbar-width: thin;
+}
+
+.project-filter-button {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  padding: 0.625rem 0.875rem;
+  color: var(--color-ink-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.project-filter-button:hover {
+  border-color: var(--color-hairline);
+  background: var(--color-paper);
+  color: var(--color-teal-hover);
+}
+
+.project-filter-button[aria-pressed="true"] {
+  border-color: var(--color-teal-border);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-hover);
+  font-weight: 700;
+}
+
+.project-card-list {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.project-item[hidden] {
+  display: none;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.625rem;
+  background: var(--color-paper);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 1px 2px rgb(28 25 23 / 4%);
+}
+
+.project-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 0.25rem;
+}
+
+.project-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-category-label,
+.project-kind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.625rem;
+  line-height: 1.2;
+}
+
+.project-category-label {
+  border-color: var(--color-teal-border);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-hover);
+}
+
+.project-kind {
+  background: var(--color-alabaster);
+  color: var(--color-ink-secondary);
+}
+
+.project-card h2 {
+  margin-top: 1rem;
+  color: var(--color-ink-primary);
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.project-card-copy > p {
+  max-width: 42rem;
+  margin-top: 0.875rem;
+  color: var(--color-ink-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+.project-tags span {
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.25rem;
+  background: var(--color-nested);
+  padding: 0.25rem 0.5rem;
+  color: var(--color-ink-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.625rem;
+}
+
+.project-art {
+  position: relative;
+  display: grid;
+  min-height: 17rem;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 16% 18%, rgb(15 118 110 / 10%), transparent 38%),
+    linear-gradient(135deg, var(--color-paper), var(--color-nested));
+}
+
+.project-art::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(231 229 228 / 38%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(231 229 228 / 38%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  content: "";
+}
+
+.project-art-frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 9rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(15 118 110 / 30%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 82%);
+  color: var(--color-teal-accent);
+}
+
+.project-art-frame::before,
+.project-art-frame::after {
+  position: absolute;
+  border: 1px solid rgb(15 118 110 / 22%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.project-art-frame::before {
+  inset: 0.75rem;
+}
+
+.project-art-frame::after {
+  inset: -0.75rem;
+  border-style: dashed;
+}
+
+.project-art-frame .material-symbols-outlined {
+  font-size: 4rem;
+}
+
+.project-art--systems .project-art-frame {
+  border-radius: 1rem;
+  transform: rotate(-3deg);
+}
+
+.project-art--systems .project-art-frame::before {
+  border-radius: 0.5rem;
+}
+
+.project-art--operations .project-art-frame {
+  border-radius: 1.25rem;
+  transform: rotate(3deg);
+}
+
+.project-art--operations .project-art-frame::before {
+  border-radius: 0.75rem;
+}
+
+.project-art--tools .project-art-frame {
+  border-radius: 0.5rem;
+}
+
+.project-art--tools .project-art-frame::before {
+  border-radius: 0.25rem;
+}
+
+.project-art figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 94%);
+  padding: 0.35rem 0.5rem;
+  color: var(--color-ink-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.04em;
+}
+
 .woven-carbon {
   background-color: var(--color-alabaster);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cdefs%3E%3Cpattern id='w1' width='4' height='4' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 4L4 0M-1 1L1 -1M3 5L5 3' stroke='%23D6D3D1' stroke-width='0.75' opacity='0.55'/%3E%3C/pattern%3E%3Cpattern id='w2' width='4' height='4' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 0L4 4M-1 3L1 5M3 -1L5 1' stroke='%23E7E5E4' stroke-width='0.75' opacity='0.75'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='28' height='48' fill='url(%23w2)'/%3E%3Cpolygon points='14,8 28,16 28,32 14,40 0,32 0,16' fill='%23F5F5F4' fill-opacity='0.8'/%3E%3Cpolygon points='14,8 28,16 28,32 14,40 0,32 0,16' fill='url(%23w1)'/%3E%3Cpath d='M14 8L28 16V32L14 40L0 32V16ZM14 0V8M0 40L14 48M28 40L14 48M0 16L14 8M28 16L14 8' fill='none' stroke='%23E7E5E4' stroke-width='1'/%3E%3C/svg%3E");
@@ -375,6 +609,19 @@ body {
   .timeline-visual {
     min-height: 14rem;
     aspect-ratio: 16 / 10;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-art {
+    min-height: 14rem;
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-art-frame {
+    width: 7.5rem;
   }
 }
 

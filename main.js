@@ -52,6 +52,43 @@
     }
   }
 
+  const projectFilterBar = document.querySelector('[data-project-filters]');
+  const projectFilterButtons = Array.from(document.querySelectorAll('[data-project-filter]'));
+  const projectEntries = Array.from(document.querySelectorAll('[data-project-entry]'));
+  const projectStatus = document.querySelector('[data-project-status]');
+
+  if (projectFilterBar && projectFilterButtons.length > 0 && projectEntries.length > 0) {
+    function setProjectFilter(filter) {
+      let visibleCount = 0;
+
+      projectFilterButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.projectFilter === filter));
+      });
+
+      projectEntries.forEach(function (entry) {
+        const categories = (entry.dataset.projectCategories || '').split(/\s+/).filter(Boolean);
+        const isVisible = filter === 'all' || categories.includes(filter);
+        entry.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (projectStatus) {
+        projectStatus.textContent = filter === 'all'
+          ? 'Showing all ' + visibleCount + ' projects'
+          : 'Showing ' + visibleCount + ' projects';
+      }
+    }
+
+    projectFilterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        setProjectFilter(button.dataset.projectFilter || 'all');
+      });
+    });
+
+    projectFilterBar.hidden = false;
+    setProjectFilter('all');
+  }
+
   const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
   const sectionsById = new Map();
   navLinks.forEach(function (link) {
