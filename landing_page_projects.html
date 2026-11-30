@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Projects &amp; Field Notes | Youssef Hesham</title>
-  <meta name="description" content="Browse Youssef Hesham’s practical guides, security and wireless studies, IT troubleshooting, logistics resources, and spreadsheet tools.">
+  <meta name="description" content="Browse Youssef Hesham’s guides, hardware builds, code and firmware projects, sketchbook, and personal archives.">
   <meta name="author" content="Youssef Hesham">
   <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://ss-sauron.github.io/landing_page_projects.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ss-sauron.github.io/landing_page_projects.html">
   <meta property="og:title" content="Projects &amp; Field Notes | Youssef Hesham">
-  <meta property="og:description" content="A growing catalog of practical guides, security and wireless studies, IT troubleshooting, logistics resources, and spreadsheet tools.">
+  <meta property="og:description" content="A growing catalog of guides, hardware builds, code and firmware projects, visual notes, and personal archives.">
   <meta property="og:site_name" content="Youssef Hesham">
   <meta property="og:image" content="https://ss-sauron.github.io/og-card.png">
   <meta property="og:image:alt" content="Youssef Hesham, Systems Generalist and Multidisciplinary Portfolio">
@@ -23,7 +23,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects &amp; Field Notes | Youssef Hesham">
-  <meta name="twitter:description" content="Browse practical guides, security and wireless studies, IT troubleshooting, logistics resources, and spreadsheet tools.">
+  <meta name="twitter:description" content="Browse practical guides, hardware builds, software experiments, visual notes, and personal archives.">
   <meta name="twitter:image" content="https://ss-sauron.github.io/og-card.png">
 
   <!-- Favicon -->
@@ -78,249 +78,580 @@
     <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-50 pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto w-full">
       <div class="max-w-4xl">
-        <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">Project index / selected work</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">Project index / creative archive</p>
         <h1 id="projects-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink-primary tracking-tight mt-3">Projects &amp; Field Notes</h1>
         <p class="text-base sm:text-lg text-ink-secondary leading-relaxed mt-5 max-w-3xl">
-          A growing collection of practical guides, security and wireless studies, IT troubleshooting, logistics resources, and spreadsheet tools. Each entry describes what the work covers; personal notes and project photos can be added as they are ready.
+          A working archive of practical guides, hands-on builds, software experiments, visual notes, and personal collections. Browse the five collections to explore the full project inventory.
         </p>
       </div>
 
       <div class="project-filter-bar mt-9" data-project-filters hidden>
-        <div class="project-filter-list" role="group" aria-label="Filter projects by category">
+        <div class="project-filter-list" role="group" aria-label="Filter projects by collection" data-project-filter-list>
           <button class="project-filter-button" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
-          <button class="project-filter-button" type="button" data-project-filter="security" aria-pressed="false">Cybersecurity &amp; Wireless</button>
-          <button class="project-filter-button" type="button" data-project-filter="systems" aria-pressed="false">IT Systems</button>
-          <button class="project-filter-button" type="button" data-project-filter="operations" aria-pressed="false">Logistics &amp; Operations</button>
-          <button class="project-filter-button" type="button" data-project-filter="tools" aria-pressed="false">Calculators &amp; Tools</button>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 mt-5 mb-6">
-        <p class="font-mono text-xs text-ink-muted" data-project-status aria-live="polite">11 selected works</p>
-        <p class="font-mono text-[10px] text-ink-muted">Illustrations are temporary; project photos can be added later.</p>
+        <p class="font-mono text-xs text-ink-muted" data-project-status aria-live="polite">29 projects across 5 collections</p>
+        <p class="font-mono text-[10px] text-ink-muted">Project photos and scans will be added as each collection is prepared.</p>
       </div>
 
-      <ol class="project-card-list" aria-label="Selected projects">
-        <li class="project-item" data-project-entry data-project-categories="security">
+      <ol class="project-card-list" id="project-list" aria-label="Selected projects" data-project-list>
+        <!-- PROJECT_CARDS_START -->
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
           <article class="project-card">
             <div class="project-card-copy">
               <div class="project-card-meta">
-                <span class="project-category-label">Cybersecurity &amp; Wireless</span>
-                <span class="project-kind">Lab plan · HTML</span>
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Financial Tools · Spreadsheet calculator</span>
               </div>
-              <h2>Ethical Hacking Lab Plan</h2>
-              <p>A phased home-lab study plan covering networking foundations, Linux, wireless analysis, web security, and defensive detection, with an emphasis on authorized learning.</p>
-              <div class="project-tags">
-                <span>Home lab</span><span>Network security</span><span>Learning plan</span>
-              </div>
+              <h2>ROI Sheet</h2>
+              <p>A structured return-on-investment calculator for comparing costs, margins, and projected profitability.</p>
+              <div class="project-tags"><span>ROI</span><span>Cost planning</span><span>Profitability</span></div>
+
             </div>
-            <figure class="project-art project-art--security" aria-label="Illustration representing a contained security lab">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">radar</span><i></i><b></b></div>
-              <figcaption>SECURITY LAB / ILLUSTRATION</figcaption>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="ROI Sheet image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">monitoring</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
             </figure>
           </article>
         </li>
-
-        <li class="project-item" data-project-entry data-project-categories="security">
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
           <article class="project-card">
             <div class="project-card-copy">
               <div class="project-card-meta">
-                <span class="project-category-label">Cybersecurity &amp; Wireless</span>
-                <span class="project-kind">Technical guide · DOCX</span>
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Financial Tools · E-commerce calculator</span>
               </div>
-              <h2>Wireless Network Analysis Guide</h2>
-              <p>A Linux-focused reference to 802.11 fundamentals, adapter setup, authorized packet capture, and Wireshark-based analysis in a home lab.</p>
-              <div class="project-tags">
-                <span>802.11</span><span>Linux</span><span>Wireshark</span>
-              </div>
+              <h2>Amazon Sheet</h2>
+              <p>A pricing and unit-economics workbook for product sourcing and reselling, including Amazon FBA and FBM fees and profitability scenarios.</p>
+              <div class="project-tags"><span>Amazon FBA / FBM</span><span>Pricing</span><span>Unit economics</span></div>
+
             </div>
-            <figure class="project-art project-art--security" aria-label="Illustration representing wireless signal analysis">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">wifi_tethering</span><i></i><b></b></div>
-              <figcaption>WIRELESS ANALYSIS / ILLUSTRATION</figcaption>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Amazon Sheet image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">calculate</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
             </figure>
           </article>
         </li>
-
-        <li class="project-item" data-project-entry data-project-categories="security">
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
           <article class="project-card">
             <div class="project-card-copy">
               <div class="project-card-meta">
-                <span class="project-category-label">Cybersecurity &amp; Wireless</span>
-                <span class="project-kind">Companion references · DOCX</span>
-              </div>
-              <h2>Wireless Adapter &amp; Signal References</h2>
-              <p>A set of companion notes on dual-band adapter setup, wireless tools, and interpreting signal strength and signal-to-noise measurements.</p>
-              <div class="project-tags">
-                <span>Wireless hardware</span><span>Signal analysis</span><span>Linux tools</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--security" aria-label="Illustration representing wireless hardware and signal references">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">network_check</span><i></i><b></b></div>
-              <figcaption>WIRELESS TOOLS / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="security">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Cybersecurity &amp; Wireless</span>
-                <span class="project-kind">Safety &amp; usage guide · DOCX</span>
-              </div>
-              <h2>Hashcat Usage &amp; Safety Guide</h2>
-              <p>A practical password-auditing reference covering the authorized capture-to-audit workflow, GPU resource considerations, and troubleshooting. A companion document tracks topics for a future revision.</p>
-              <div class="project-tags">
-                <span>Password auditing</span><span>GPU safety</span><span>Authorized use</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--security" aria-label="Illustration representing a password-auditing reference">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">shield_lock</span><i></i><b></b></div>
-              <figcaption>AUDIT NOTES / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="security">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Cybersecurity &amp; Wireless</span>
-                <span class="project-kind">Analysis guide · DOCX</span>
-              </div>
-              <h2>Wireshark Deauthentication Detection</h2>
-              <p>A packet-analysis guide to recognizing Wi-Fi deauthentication activity, interpreting relevant frame details, and understanding defensive protections.</p>
-              <div class="project-tags">
-                <span>Packet analysis</span><span>Detection</span><span>Wi-Fi security</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--security" aria-label="Illustration representing packet inspection and detection">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">manage_search</span><i></i><b></b></div>
-              <figcaption>PACKET ANALYSIS / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="systems">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">IT Systems &amp; Troubleshooting</span>
-                <span class="project-kind">Technical guide · DOCX</span>
-              </div>
-              <h2>Wake-on-WAN Guide</h2>
-              <p>A home-networking guide to waking a computer remotely, comparing router-based, relay, and hybrid approaches alongside their setup trade-offs.</p>
-              <div class="project-tags">
-                <span>Home networking</span><span>Wake-on-LAN</span><span>ESP32 relay</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--systems" aria-label="Illustration representing a home network and remote system">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">router</span><i></i><b></b></div>
-              <figcaption>HOME NETWORK / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="systems">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">IT Systems &amp; Troubleshooting</span>
-                <span class="project-kind">Setup &amp; troubleshooting · DOCX</span>
-              </div>
-              <h2>Printer Setup &amp; Troubleshooting Guide</h2>
-              <p>A step-by-step reference for preparing a printer, installing drivers, and resolving common USB, Wi-Fi, Ethernet, and sharing issues.</p>
-              <div class="project-tags">
-                <span>Windows</span><span>USB</span><span>Wi-Fi &amp; Ethernet</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--systems" aria-label="Illustration representing printer setup and connectivity">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">print</span><i></i><b></b></div>
-              <figcaption>DEVICE SETUP / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="operations">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Logistics &amp; Business Operations</span>
-                <span class="project-kind">Communication toolkit · DOCX</span>
-              </div>
-              <h2>Supplier Communication Toolkit</h2>
-              <p>A reusable set of message templates and decision notes for supplier inquiries, sampling, pricing discussions, and order confirmation.</p>
-              <div class="project-tags">
-                <span>Supplier communication</span><span>Sourcing</span><span>Templates</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--operations" aria-label="Illustration representing supplier communication and sourcing">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">inventory_2</span><i></i><b></b></div>
-              <figcaption>SUPPLIER WORKFLOW / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="operations">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Logistics &amp; Business Operations</span>
-                <span class="project-kind">Reference guides · DOCX</span>
-              </div>
-              <h2>Logistics Reference Guides</h2>
-              <p>Quick-reference documents for shipping and logistics terminology, email abbreviations, industry organizations, and Egypt-specific authorities.</p>
-              <div class="project-tags">
-                <span>Shipping</span><span>Reference</span><span>English &amp; Arabic</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--operations" aria-label="Illustration representing logistics reference material">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">local_shipping</span><i></i><b></b></div>
-              <figcaption>LOGISTICS NOTES / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="tools operations">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Calculators &amp; Spreadsheet Tools</span>
-                <span class="project-kind">Interactive workbook · XLSX</span>
-              </div>
-              <h2>Amazon FBA / FBM Profitability Calculator</h2>
-              <p>A multi-sheet workbook for unit economics, fees, price sensitivity, break-even planning, inventory investment, and supplier and freight comparisons.</p>
-              <div class="project-tags">
-                <span>Amazon UAE</span><span>FBA / FBM</span><span>Unit economics</span>
-              </div>
-            </div>
-            <figure class="project-art project-art--tools" aria-label="Illustration representing a spreadsheet calculator and business dashboard">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">calculate</span><i></i><b></b></div>
-              <figcaption>DECISION TOOL / ILLUSTRATION</figcaption>
-            </figure>
-          </article>
-        </li>
-
-        <li class="project-item" data-project-entry data-project-categories="tools">
-          <article class="project-card">
-            <div class="project-card-copy">
-              <div class="project-card-meta">
-                <span class="project-category-label">Calculators &amp; Spreadsheet Tools</span>
-                <span class="project-kind">Amortization workbook · XLSX</span>
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Financial Tools · Amortization workbook</span>
               </div>
               <h2>Personal Loan Calculator</h2>
               <p>An amortization workbook for estimating scheduled payments, tracking principal and interest, and comparing the effect of additional payments.</p>
-              <div class="project-tags">
-                <span>Amortization</span><span>Payment scenarios</span><span>Excel</span>
-              </div>
+              <div class="project-tags"><span>Amortization</span><span>Payment scenarios</span><span>Excel</span></div>
+
             </div>
-            <figure class="project-art project-art--tools" aria-label="Illustration representing a payment schedule and calculator">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">table_chart</span><i></i><b></b></div>
-              <figcaption>SPREADSHEET TOOL / ILLUSTRATION</figcaption>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Personal Loan Calculator image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">payments</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
             </figure>
           </article>
         </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Common Problems &amp; Troubleshooting · Technical guide</span>
+              </div>
+              <h2>Printer Troubleshooting Guide</h2>
+              <p>Step-by-step diagnostic and resolution notes for common printer hardware, driver, USB, Wi-Fi, Ethernet, and sharing issues.</p>
+              <div class="project-tags"><span>Printer setup</span><span>Connectivity</span><span>Troubleshooting</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Printer Troubleshooting Guide image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">print</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Network &amp; Trackers · Technical references</span>
+              </div>
+              <h2>Network Utilities &amp; Notes</h2>
+              <p>A collection of practical setup notes and configuration references: wireless analysis, adapter and signal guides, authorized security lab planning, Hashcat safety, and Wireshark deauthentication detection.</p>
+              <div class="project-tags"><span>Wireless analysis</span><span>Linux tools</span><span>Security references</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Network Utilities &amp; Notes image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">wifi_tethering</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Network &amp; Trackers · Home networking guide</span>
+              </div>
+              <h2>Wake-on-WAN Guide</h2>
+              <p>A guide to waking a computer remotely, comparing router-based, relay, and hybrid approaches alongside their setup trade-offs.</p>
+              <div class="project-tags"><span>Wake-on-LAN</span><span>Home networking</span><span>ESP32 relay</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Wake-on-WAN Guide image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">router</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Network &amp; Trackers · Personal spreadsheets</span>
+              </div>
+              <h2>Hobby Trackers</h2>
+              <p>Custom spreadsheets for logging progress, organizing milestones, and keeping a record of personal hobby projects.</p>
+              <div class="project-tags"><span>Progress logs</span><span>Milestones</span><span>Personal systems</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Hobby Trackers image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">checklist</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Operations &amp; Workflow Guides · Communication toolkit</span>
+              </div>
+              <h2>Supplier Communication Toolkit</h2>
+              <p>Reusable message templates and decision notes for supplier inquiries, sampling, pricing discussions, and order confirmation.</p>
+              <div class="project-tags"><span>Supplier communication</span><span>Sourcing</span><span>Templates</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Supplier Communication Toolkit image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">inventory_2</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Operations &amp; Workflow Guides · Reference guides</span>
+              </div>
+              <h2>Logistics Reference Guides</h2>
+              <p>Quick references for shipping terminology, email abbreviations, industry organizations, and Egypt-specific logistics authorities.</p>
+              <div class="project-tags"><span>Shipping</span><span>Reference</span><span>English &amp; Arabic</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Logistics Reference Guides image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">local_shipping</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+                <span class="project-kind">Network &amp; Trackers · Learning plan</span>
+              </div>
+              <h2>Ethical Hacking Lab Plan</h2>
+              <p>A phased home-lab study plan covering networking foundations, Linux, wireless analysis, web security, and defensive detection, with an emphasis on authorized learning.</p>
+              <div class="project-tags"><span>Home lab</span><span>Network security</span><span>Learning plan</span></div>
+
+            </div>
+            <figure class="project-art project-art--spreadsheets-tools-guides" aria-label="Ethical Hacking Lab Plan image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">radar</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+                <span class="project-kind">Hardware Builds &amp; Salvage · DIY mechanism</span>
+              </div>
+              <h2>Phone Water Mover</h2>
+              <p>A custom physical contraption that uses a smartphone as part of a mechanism for moving or agitating water.</p>
+              <div class="project-tags"><span>DIY build</span><span>Mechanism</span><span>Experiment</span></div>
+
+            </div>
+            <figure class="project-art project-art--hardware-tinkering-mods" aria-label="Phone Water Mover image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">water</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+                <span class="project-kind">Hardware Builds &amp; Salvage · Custom workstation</span>
+              </div>
+              <h2>Personal PC Build</h2>
+              <p>A custom desktop workstation build documenting component selection, assembly, and hardware configuration.</p>
+              <div class="project-tags"><span>PC hardware</span><span>Assembly</span><span>Workstation</span></div>
+
+            </div>
+            <figure class="project-art project-art--hardware-tinkering-mods" aria-label="Personal PC Build image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">computer</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+                <span class="project-kind">Hardware Builds &amp; Salvage · Networking modification</span>
+              </div>
+              <h2>Wi-Fi Range Extender Mod</h2>
+              <p>A hardware and network modification project exploring ways to extend wireless signal coverage.</p>
+              <div class="project-tags"><span>Wi-Fi</span><span>Hardware mod</span><span>Networking</span></div>
+
+            </div>
+            <figure class="project-art project-art--hardware-tinkering-mods" aria-label="Wi-Fi Range Extender Mod image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">settings_input_antenna</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+                <span class="project-kind">Repurposing &amp; Repair · Hardware repurposing</span>
+              </div>
+              <h2>Old Laptop as a Server</h2>
+              <p>Repurposing retired laptop hardware as an always-on, headless home server.</p>
+              <div class="project-tags"><span>Laptop</span><span>Reuse</span><span>Home server</span></div>
+
+            </div>
+            <figure class="project-art project-art--hardware-tinkering-mods" aria-label="Old Laptop as a Server image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">laptop</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+                <span class="project-kind">Repurposing &amp; Repair · Repair log</span>
+              </div>
+              <h2>PSP Repair</h2>
+              <p>A PlayStation Portable restoration covering disassembly, fault diagnosis, and hardware repair.</p>
+              <div class="project-tags"><span>PlayStation Portable</span><span>Repair</span><span>Restoration</span></div>
+
+            </div>
+            <figure class="project-art project-art--hardware-tinkering-mods" aria-label="PSP Repair image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">sports_esports</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
+                <span class="project-kind">Software &amp; UI Components · Code collection</span>
+              </div>
+              <h2>GitHub Repositories</h2>
+              <p>A curated entry point for personal repositories, open-source scripts, automation tools, and software experiments.</p>
+              <div class="project-tags"><span>GitHub</span><span>Open source</span><span>Automation</span></div>
+              <a class="project-card-link" href="https://github.com/SS-Sauron" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+            </div>
+            <figure class="project-art project-art--code-firmware-os-mods" aria-label="GitHub Repositories image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">code</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
+                <span class="project-kind">Software &amp; UI Components · Front-end component</span>
+              </div>
+              <h2>Carousel Divider &amp; Button</h2>
+              <p>A custom web interface component pairing a carousel divider with a clear, reusable navigation button.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>Interface design</span></div>
+
+            </div>
+            <figure class="project-art project-art--code-firmware-os-mods" aria-label="Carousel Divider &amp; Button image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">view_carousel</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
+                <span class="project-kind">Systems &amp; Custom Firmware · Mobile systems project</span>
+              </div>
+              <h2>Custom Phone OS Flashing</h2>
+              <p>A device-software project covering bootloader unlocking and custom Android ROM installation on legacy phones.</p>
+              <div class="project-tags"><span>Android</span><span>Custom ROM</span><span>Device setup</span></div>
+
+            </div>
+            <figure class="project-art project-art--code-firmware-os-mods" aria-label="Custom Phone OS Flashing image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">smartphone</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
+                <span class="project-kind">Systems &amp; Custom Firmware · Self-hosted infrastructure</span>
+              </div>
+              <h2>Old PC as a Server</h2>
+              <p>A software and systems record for configuring Linux and deploying self-hosted services on repurposed desktop hardware.</p>
+              <div class="project-tags"><span>Linux</span><span>Self-hosting</span><span>Home lab</span></div>
+
+            </div>
+            <figure class="project-art project-art--code-firmware-os-mods" aria-label="Old PC as a Server image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">dns</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Still Life &amp; Everyday Tech Studies · Pencil studies</span>
+              </div>
+              <h2>Workspace &amp; Hardware Sketches</h2>
+              <p>Observational drawings of a desk setup, an Acer desktop tower with an HP printer, a Katron CRT television, and a bedside lamp.</p>
+              <div class="project-tags"><span>Workspace</span><span>Hardware</span><span>Still life</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Workspace &amp; Hardware Sketches image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">desktop_windows</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Still Life &amp; Everyday Tech Studies · Pencil studies</span>
+              </div>
+              <h2>Objects &amp; Apparel</h2>
+              <p>Detailed studies of custom Air Force-style sneakers and familiar household objects.</p>
+              <div class="project-tags"><span>Sneaker study</span><span>Household objects</span><span>Observation</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Objects &amp; Apparel image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">checkroom</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Characters, Creatures &amp; Surreal Concepts · Character sketches</span>
+              </div>
+              <h2>Portraits &amp; Figures</h2>
+              <p>Character studies, expressive faces, and anime-inspired portraits exploring pose and expression.</p>
+              <div class="project-tags"><span>Portraits</span><span>Figures</span><span>Character design</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Portraits &amp; Figures image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">face</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Characters, Creatures &amp; Surreal Concepts · Concept sketches</span>
+              </div>
+              <h2>Surreal &amp; Imaginative Doodles</h2>
+              <p>Playful concepts including a skeleton and banana study, a mechanical claw tending a flower, imaginative creatures, insects, and animal studies of a penguin, cat, and dog.</p>
+              <div class="project-tags"><span>Concept art</span><span>Creatures</span><span>Animal studies</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Surreal &amp; Imaginative Doodles image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">pets</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Art Fundamentals &amp; Practice Sheets · Drawing exercises</span>
+              </div>
+              <h2>Art Fundamentals &amp; Practice Sheets</h2>
+              <p>Practice sheets for B, H, and HB graphite grades, rule-of-thirds grids, light and dark contrast, shaded 3D forms, and geometric shape breakdowns.</p>
+              <div class="project-tags"><span>Graphite grades</span><span>Composition</span><span>Shading</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Art Fundamentals &amp; Practice Sheets image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">grid_4x4</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Illustrated Bilingual Reference Charts · English &amp; Arabic chart</span>
+              </div>
+              <h2>Solar System &amp; Milky Way Diagram</h2>
+              <p>A hand-drawn astronomy map of the Sun, planets, the Moon, Io, Europa, Ganymede, Callisto, Titan, and Rhea; the Asteroid and Kuiper belts; Ceres, Pluto, Makemake, and Eris; comets; and an annotated solar orbital velocity of 70,000 km/hr.</p>
+              <div class="project-tags"><span>Astronomy</span><span>Bilingual reference</span><span>Hand-drawn</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Solar System &amp; Milky Way Diagram image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">public</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Illustrated Bilingual Reference Charts · English &amp; Arabic chart</span>
+              </div>
+              <h2>International Electrical Plugs &amp; Sockets Guide</h2>
+              <p>A technical comparison of plug types A, B, C, E, F, and G, regional usage, 100–120V and 220–240V ranges, grounding, fuse safety, and amperage warnings.</p>
+              <div class="project-tags"><span>Electrical safety</span><span>Type A–G</span><span>English &amp; Arabic</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="International Electrical Plugs &amp; Sockets Guide image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">electrical_services</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
+                <span class="project-kind">Illustrated Bilingual Reference Charts · Cipher reference</span>
+              </div>
+              <h2>Morse Code &amp; Pigpen Cipher Reference</h2>
+              <p>A hand-drawn lookup chart for Morse code letters, numbers, and punctuation alongside grid-based Pigpen cipher keys.</p>
+              <div class="project-tags"><span>Morse code</span><span>Pigpen cipher</span><span>Reference chart</span></div>
+
+            </div>
+            <figure class="project-art project-art--sketchbook-visual-notes" aria-label="Morse Code &amp; Pigpen Cipher Reference image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">key</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="archives-curated-lists">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Archives &amp; Curated Lists</span>
+                <span class="project-kind">Personal Archives · Nostalgia collection</span>
+              </div>
+              <h2>Old Snacks Photos</h2>
+              <p>A visual archive preserving packaging, memories, and notes about classic snacks.</p>
+              <div class="project-tags"><span>Photos</span><span>Nostalgia</span><span>Personal archive</span></div>
+
+            </div>
+            <figure class="project-art project-art--archives-curated-lists" aria-label="Old Snacks Photos image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">photo_library</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+        <li class="project-item" data-project-entry data-project-categories="archives-curated-lists">
+          <article class="project-card">
+            <div class="project-card-copy">
+              <div class="project-card-meta">
+                <span class="project-category-label">Archives &amp; Curated Lists</span>
+                <span class="project-kind">Curated Lists · Gaming catalog</span>
+              </div>
+              <h2>PC Games List</h2>
+              <p>A curated catalog of favorite and notable PC games, with room for personal notes and discoveries.</p>
+              <div class="project-tags"><span>PC gaming</span><span>Curated list</span><span>Archive</span></div>
+
+            </div>
+            <figure class="project-art project-art--archives-curated-lists" aria-label="PC Games List image placeholder">
+
+              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">stadia_controller</span></div>
+              <figcaption>PHOTO / SCAN TO ADD</figcaption>
+            </figure>
+          </article>
+        </li>
+<!-- PROJECT_CARDS_END -->
       </ol>
+      <noscript><p class="mt-6 text-sm text-ink-secondary">Enable JavaScript to browse the shared project catalog.</p></noscript>
     </div>
   </section>
 </main>
@@ -336,6 +667,7 @@
   </div>
 </footer>
 
+<script src="project-catalog.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

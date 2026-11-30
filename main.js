@@ -52,41 +52,179 @@
     }
   }
 
+  const catalog = window.PORTFOLIO_PROJECT_CATALOG;
   const projectFilterBar = document.querySelector('[data-project-filters]');
-  const projectFilterButtons = Array.from(document.querySelectorAll('[data-project-filter]'));
-  const projectEntries = Array.from(document.querySelectorAll('[data-project-entry]'));
+  const projectFilterList = document.querySelector('[data-project-filter-list]');
+  const projectList = document.querySelector('[data-project-list]');
   const projectStatus = document.querySelector('[data-project-status]');
+  const categoryList = document.querySelector('[data-project-category-list]');
+  const categoryCount = document.querySelector('[data-project-category-count]');
 
-  if (projectFilterBar && projectFilterButtons.length > 0 && projectEntries.length > 0) {
-    function setProjectFilter(filter) {
-      let visibleCount = 0;
+  function makeTextElement(tagName, className, text) {
+    const element = document.createElement(tagName);
+    if (className) element.className = className;
+    element.textContent = text;
+    return element;
+  }
 
-      projectFilterButtons.forEach(function (button) {
-        button.setAttribute('aria-pressed', String(button.dataset.projectFilter === filter));
-      });
+  function renderProjectCard(project, category) {
+    const item = document.createElement('li');
+    item.className = 'project-item';
+    item.dataset.projectEntry = '';
+    item.dataset.projectCategories = project.category;
 
-      projectEntries.forEach(function (entry) {
-        const categories = (entry.dataset.projectCategories || '').split(/\s+/).filter(Boolean);
-        const isVisible = filter === 'all' || categories.includes(filter);
-        entry.hidden = !isVisible;
-        if (isVisible) visibleCount += 1;
-      });
+    const article = document.createElement('article');
+    article.className = 'project-card';
 
-      if (projectStatus) {
-        projectStatus.textContent = filter === 'all'
-          ? 'Showing all ' + visibleCount + ' projects'
-          : 'Showing ' + visibleCount + ' projects';
-      }
+    const copy = document.createElement('div');
+    copy.className = 'project-card-copy';
+
+    const meta = document.createElement('div');
+    meta.className = 'project-card-meta';
+    meta.appendChild(makeTextElement('span', 'project-category-label', category.name));
+    meta.appendChild(makeTextElement('span', 'project-kind', project.section + ' · ' + project.kind));
+
+    copy.appendChild(meta);
+    copy.appendChild(makeTextElement('h2', '', project.title));
+    copy.appendChild(makeTextElement('p', '', project.description));
+
+    const tags = document.createElement('div');
+    tags.className = 'project-tags';
+    project.tags.forEach(function (tag) {
+      tags.appendChild(makeTextElement('span', '', tag));
+    });
+    copy.appendChild(tags);
+
+    if (project.url && project.linkLabel) {
+      const link = makeTextElement('a', 'project-card-link', project.linkLabel);
+      link.href = project.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      copy.appendChild(link);
     }
 
-    projectFilterButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        setProjectFilter(button.dataset.projectFilter || 'all');
-      });
+    const figure = document.createElement('figure');
+    figure.className = 'project-art project-art--' + project.category;
+    figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' image placeholder');
+
+    if (project.image) {
+      const image = document.createElement('img');
+      image.className = 'project-art-image';
+      image.src = project.image;
+      image.alt = project.imageAlt || '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('error', function () {
+        image.remove();
+        figure.classList.remove('has-image');
+      }, { once: true });
+      figure.classList.add('has-image');
+      figure.appendChild(image);
+    }
+
+    const frame = document.createElement('div');
+    frame.className = 'project-art-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.appendChild(makeTextElement('span', 'material-symbols-outlined', project.icon || category.icon));
+    figure.appendChild(frame);
+    figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT PHOTO' : 'PHOTO / SCAN TO ADD'));
+
+    article.appendChild(copy);
+    article.appendChild(figure);
+    item.appendChild(article);
+    return item;
+  }
+
+  if (catalog && Array.isArray(catalog.categories) && Array.isArray(catalog.projects)) {
+    const categoriesById = new Map();
+    const countsByCategory = new Map();
+    catalog.categories.forEach(function (category) {
+      categoriesById.set(category.id, category);
+      countsByCategory.set(category.id, 0);
     });
 
-    projectFilterBar.hidden = false;
-    setProjectFilter('all');
+    catalog.projects.forEach(function (project) {
+      if (countsByCategory.has(project.category)) {
+        countsByCategory.set(project.category, countsByCategory.get(project.category) + 1);
+      }
+    });
+
+    if (categoryList) {
+      categoryList.replaceChildren();
+      catalog.categories.forEach(function (category) {
+        const listItem = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'project-home-category';
+        link.href = 'landing_page_projects.html?category=' + encodeURIComponent(category.id) + '#project-list';
+        const heading = document.createElement('span');
+        heading.className = 'project-home-category-heading';
+        heading.appendChild(makeTextElement('span', 'project-home-category-icon material-symbols-outlined', category.icon));
+        heading.appendChild(makeTextElement('span', 'project-home-category-name', category.name));
+        heading.appendChild(makeTextElement('span', 'project-home-category-count', String(countsByCategory.get(category.id) || 0).padStart(2, '0')));
+        link.appendChild(heading);
+        link.appendChild(makeTextElement('span', 'project-home-category-description', category.description));
+        listItem.appendChild(link);
+        categoryList.appendChild(listItem);
+      });
+    }
+
+    if (categoryCount) {
+      categoryCount.textContent = String(catalog.categories.length).padStart(2, '0') + ' Collections · ' + catalog.projects.length + ' Projects';
+    }
+
+    if (projectList) {
+      projectList.replaceChildren();
+      catalog.projects.forEach(function (project) {
+        const category = categoriesById.get(project.category);
+        if (category) projectList.appendChild(renderProjectCard(project, category));
+      });
+    }
+
+    if (projectFilterBar && projectFilterList && projectList) {
+      catalog.categories.forEach(function (category) {
+        const button = makeTextElement('button', 'project-filter-button', category.name);
+        button.type = 'button';
+        button.dataset.projectFilter = category.id;
+        button.setAttribute('aria-pressed', 'false');
+        projectFilterList.appendChild(button);
+      });
+
+      const projectFilterButtons = Array.from(projectFilterList.querySelectorAll('[data-project-filter]'));
+      const projectEntries = Array.from(projectList.querySelectorAll('[data-project-entry]'));
+
+      function setProjectFilter(filter) {
+        const selectedCategory = categoriesById.get(filter);
+        const validFilter = filter === 'all' || Boolean(selectedCategory);
+        const activeFilter = validFilter ? filter : 'all';
+        let visibleCount = 0;
+
+        projectFilterButtons.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.dataset.projectFilter === activeFilter));
+        });
+
+        projectEntries.forEach(function (entry) {
+          const isVisible = activeFilter === 'all' || entry.dataset.projectCategories === activeFilter;
+          entry.hidden = !isVisible;
+          if (isVisible) visibleCount += 1;
+        });
+
+        if (projectStatus) {
+          projectStatus.textContent = activeFilter === 'all'
+            ? 'Showing all ' + visibleCount + ' projects'
+            : 'Showing ' + visibleCount + ' projects in ' + selectedCategory.name;
+        }
+      }
+
+      projectFilterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setProjectFilter(button.dataset.projectFilter || 'all');
+        });
+      });
+
+      projectFilterBar.hidden = false;
+      const requestedCategory = new URLSearchParams(window.location.search).get('category') || 'all';
+      setProjectFilter(requestedCategory);
+    }
   }
 
   const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));

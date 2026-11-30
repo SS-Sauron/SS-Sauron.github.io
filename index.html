@@ -239,22 +239,70 @@
     <div class="relative z-10 max-w-7xl mx-auto w-full">
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6 mb-10">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-ink-secondary">Selected work</p>
-          <h2 id="projects-title" class="font-display font-bold text-3xl sm:text-4xl text-ink-primary mt-2 tracking-tight">Selected Projects &amp; Tools</h2>
+          <p class="font-mono text-xs uppercase tracking-widest text-ink-secondary">Project collections</p>
+          <h2 id="projects-title" class="font-display font-bold text-3xl sm:text-4xl text-ink-primary mt-2 tracking-tight">Project Collections</h2>
         </div>
-        <span class="font-mono text-xs text-ink-secondary">04 Collections</span>
+        <span class="font-mono text-xs text-ink-secondary" data-project-category-count>05 Collections · 29 Projects</span>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8 space-y-4">
           <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-3xl">
-            Practical guides, security and wireless studies, IT troubleshooting, logistics resources, and spreadsheet tools. Browse the project catalog by subject.
+            Browse practical tools, hands-on builds, code projects, visual notes, and personal archives by collection.
           </p>
-          <ul class="flex flex-wrap gap-2" aria-label="Project categories">
-            <li><span class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary">Cybersecurity &amp; Wireless</span></li>
-            <li><span class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary">IT Systems</span></li>
-            <li><span class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary">Logistics &amp; Operations</span></li>
-            <li><span class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary">Calculators &amp; Tools</span></li>
-          </ul>
+          <ul class="project-home-category-list" aria-label="Project categories" data-project-category-list>
+            <!-- PROJECT_CATEGORIES_START -->
+            <li>
+              <a class="project-home-category" href="landing_page_projects.html?category=spreadsheets-tools-guides#project-list">
+                <span class="project-home-category-heading">
+                  <span class="project-home-category-icon material-symbols-outlined">table_chart</span>
+                  <span class="project-home-category-name">Spreadsheets, Tools &amp; Guides</span>
+                  <span class="project-home-category-count">10</span>
+                </span>
+                <span class="project-home-category-description">Practical calculators, operating references, and plain-language troubleshooting guides.</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-home-category" href="landing_page_projects.html?category=hardware-tinkering-mods#project-list">
+                <span class="project-home-category-heading">
+                  <span class="project-home-category-icon material-symbols-outlined">memory</span>
+                  <span class="project-home-category-name">Hardware, Tinkering &amp; Mods</span>
+                  <span class="project-home-category-count">05</span>
+                </span>
+                <span class="project-home-category-description">Hands-on electronics, custom hardware, repairs, and repurposed devices.</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-home-category" href="landing_page_projects.html?category=code-firmware-os-mods#project-list">
+                <span class="project-home-category-heading">
+                  <span class="project-home-category-icon material-symbols-outlined">terminal</span>
+                  <span class="project-home-category-name">Code, Firmware &amp; OS Mods</span>
+                  <span class="project-home-category-count">04</span>
+                </span>
+                <span class="project-home-category-description">Software repositories, interface components, custom operating systems, and self-hosted services.</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-home-category" href="landing_page_projects.html?category=sketchbook-visual-notes#project-list">
+                <span class="project-home-category-heading">
+                  <span class="project-home-category-icon material-symbols-outlined">draw</span>
+                  <span class="project-home-category-name">Sketchbook &amp; Visual Notes</span>
+                  <span class="project-home-category-count">08</span>
+                </span>
+                <span class="project-home-category-description">Pencil studies, experiments, and illustrated bilingual reference charts.</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-home-category" href="landing_page_projects.html?category=archives-curated-lists#project-list">
+                <span class="project-home-category-heading">
+                  <span class="project-home-category-icon material-symbols-outlined">inventory_2</span>
+                  <span class="project-home-category-name">Archives &amp; Curated Lists</span>
+                  <span class="project-home-category-count">02</span>
+                </span>
+                <span class="project-home-category-description">Personal visual archives and curated gaming lists.</span>
+              </a>
+            </li>
+<!-- PROJECT_CATEGORIES_END -->
+
         </div>
         <a class="lg:col-span-4 relative flex items-center justify-center gap-2 px-8 py-3 rounded-[8px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested text-sm font-mono text-ink-primary hover:text-teal-hover font-semibold transition-colors shadow-sm group text-center" href="landing_page_projects.html">
           <span>Browse project catalog</span>
@@ -347,6 +395,7 @@
 </footer>
 <!-- END: Compact Contact Footer -->
 
+<script src="project-catalog.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
