@@ -28,20 +28,10 @@ function replaceMarkedBlock(fileName, startMarker, endMarker, content) {
   fs.writeFileSync(filePath, next);
 }
 
-function renderHomeCategory(category, count) {
+function renderHomeCategory(category) {
   const url = "landing_page_projects.html?category=" + encodeURIComponent(category.id) + "#project-list";
-  return [
-    "            <li>",
-    '              <a class="project-home-category" href="' + escapeHtml(url) + '">',
-    '                <span class="project-home-category-heading">',
-    '                  <span class="project-home-category-icon material-symbols-outlined">' + escapeHtml(category.icon) + "</span>",
-    '                  <span class="project-home-category-name">' + escapeHtml(category.name) + "</span>",
-    '                  <span class="project-home-category-count">' + String(count).padStart(2, "0") + "</span>",
-    "                </span>",
-    '                <span class="project-home-category-description">' + escapeHtml(category.description) + "</span>",
-    "              </a>",
-    "            </li>"
-  ].join("\n");
+  return '            <li><a class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary hover:border-teal-accent hover:text-teal-hover transition-colors" href="'
+    + escapeHtml(url) + '">' + escapeHtml(category.name) + "</a></li>";
 }
 
 function renderProject(project, category) {
@@ -49,8 +39,10 @@ function renderProject(project, category) {
     return "<span>" + escapeHtml(tag) + "</span>";
   }).join("");
 
-  const link = project.url && project.linkLabel
-    ? '<a class="project-card-link" href="' + escapeHtml(project.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(project.linkLabel) + "</a>"
+  const detailUrl = "project-detail.html?id=" + encodeURIComponent(project.id);
+  const projectLink = '<a class="project-card-link" href="' + escapeHtml(detailUrl) + '">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>';
+  const externalLink = project.url && project.linkLabel
+    ? '<a class="project-card-external-link" href="' + escapeHtml(project.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(project.linkLabel) + "</a>"
     : "";
   const imageClass = project.image ? " has-image" : "";
   const imageLabel = project.image ? " project image" : " image placeholder";
@@ -66,10 +58,11 @@ function renderProject(project, category) {
     '                <span class="project-category-label">' + escapeHtml(category.name) + "</span>",
     '                <span class="project-kind">' + escapeHtml(project.section + " · " + project.kind) + "</span>",
     "              </div>",
-    "              <h2>" + escapeHtml(project.title) + "</h2>",
+    '              <h2><a href="' + escapeHtml(detailUrl) + '">' + escapeHtml(project.title) + "</a></h2>",
     "              <p>" + escapeHtml(project.description) + "</p>",
     '              <div class="project-tags">' + tags + "</div>",
-    link ? "              " + link : "",
+    "              " + projectLink,
+    externalLink ? "              " + externalLink : "",
     "            </div>",
     '            <figure class="project-art project-art--' + escapeHtml(project.category) + imageClass + '" aria-label="' + escapeHtml(project.title + imageLabel) + '">',
     image ? "              " + image : "",
@@ -96,7 +89,7 @@ catalog.projects.forEach(function (project) {
 });
 
 const homeCategories = catalog.categories.map(function (category) {
-  return renderHomeCategory(category, counts.get(category.id));
+  return renderHomeCategory(category);
 }).join("\n");
 
 replaceMarkedBlock(
@@ -106,8 +99,7 @@ replaceMarkedBlock(
   homeCategories
 );
 
-const categoryCount = String(catalog.categories.length).padStart(2, "0")
-  + " Collections · " + catalog.projects.length + " Projects";
+const categoryCount = String(catalog.categories.length).padStart(2, "0") + " Collections";
 const homePath = path.join(root, "index.html");
 let homeHtml = fs.readFileSync(homePath, "utf8");
 homeHtml = homeHtml.replace(

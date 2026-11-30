@@ -85,7 +85,11 @@
     meta.appendChild(makeTextElement('span', 'project-kind', project.section + ' · ' + project.kind));
 
     copy.appendChild(meta);
-    copy.appendChild(makeTextElement('h2', '', project.title));
+    const title = makeTextElement('h2', '', '');
+    const titleLink = makeTextElement('a', '', project.title);
+    titleLink.href = 'project-detail.html?id=' + encodeURIComponent(project.id);
+    title.appendChild(titleLink);
+    copy.appendChild(title);
     copy.appendChild(makeTextElement('p', '', project.description));
 
     const tags = document.createElement('div');
@@ -95,8 +99,14 @@
     });
     copy.appendChild(tags);
 
+    const detailLink = makeTextElement('a', 'project-card-link', 'View project');
+    detailLink.href = 'project-detail.html?id=' + encodeURIComponent(project.id);
+    detailLink.appendChild(makeTextElement('span', 'material-symbols-outlined', 'arrow_forward'));
+    detailLink.querySelector('.material-symbols-outlined').setAttribute('aria-hidden', 'true');
+    copy.appendChild(detailLink);
+
     if (project.url && project.linkLabel) {
-      const link = makeTextElement('a', 'project-card-link', project.linkLabel);
+      const link = makeTextElement('a', 'project-card-external-link', project.linkLabel);
       link.href = project.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -154,22 +164,16 @@
       catalog.categories.forEach(function (category) {
         const listItem = document.createElement('li');
         const link = document.createElement('a');
-        link.className = 'project-home-category';
+        link.className = 'inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary hover:border-teal-accent hover:text-teal-hover transition-colors';
         link.href = 'landing_page_projects.html?category=' + encodeURIComponent(category.id) + '#project-list';
-        const heading = document.createElement('span');
-        heading.className = 'project-home-category-heading';
-        heading.appendChild(makeTextElement('span', 'project-home-category-icon material-symbols-outlined', category.icon));
-        heading.appendChild(makeTextElement('span', 'project-home-category-name', category.name));
-        heading.appendChild(makeTextElement('span', 'project-home-category-count', String(countsByCategory.get(category.id) || 0).padStart(2, '0')));
-        link.appendChild(heading);
-        link.appendChild(makeTextElement('span', 'project-home-category-description', category.description));
+        link.textContent = category.name;
         listItem.appendChild(link);
         categoryList.appendChild(listItem);
       });
     }
 
     if (categoryCount) {
-      categoryCount.textContent = String(catalog.categories.length).padStart(2, '0') + ' Collections · ' + catalog.projects.length + ' Projects';
+      categoryCount.textContent = String(catalog.categories.length).padStart(2, '0') + ' Collections';
     }
 
     if (projectList) {
@@ -224,6 +228,140 @@
       projectFilterBar.hidden = false;
       const requestedCategory = new URLSearchParams(window.location.search).get('category') || 'all';
       setProjectFilter(requestedCategory);
+    }
+  }
+
+  const projectDetailRoot = document.querySelector('[data-project-detail]');
+  if (catalog && projectDetailRoot) {
+    const projectId = new URLSearchParams(window.location.search).get('id');
+    const project = catalog.projects.find(function (item) {
+      return item.id === projectId;
+    });
+    const category = project && catalog.categories.find(function (item) {
+      return item.id === project.category;
+    });
+
+    projectDetailRoot.replaceChildren();
+
+    if (!project || !category) {
+      const heading = makeTextElement('h1', 'project-detail-title', 'Project not found');
+      heading.id = 'project-detail-title';
+      projectDetailRoot.appendChild(heading);
+      projectDetailRoot.appendChild(makeTextElement('p', 'project-detail-summary', 'This project link may be out of date. Browse the catalog to choose another project.'));
+      const catalogLink = makeTextElement('a', 'project-card-link', 'Browse all projects');
+      catalogLink.href = 'landing_page_projects.html';
+      projectDetailRoot.appendChild(catalogLink);
+    } else {
+      document.title = project.title + ' | Youssef Hesham';
+      const descriptionMeta = document.querySelector('meta[name="description"]');
+      if (descriptionMeta) descriptionMeta.setAttribute('content', project.description);
+
+      const breadcrumb = document.createElement('nav');
+      breadcrumb.className = 'project-breadcrumb';
+      breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+
+      const homeLink = makeTextElement('a', '', 'Home');
+      homeLink.href = 'index.html';
+      const categoryLink = makeTextElement('a', '', category.name);
+      categoryLink.href = 'landing_page_projects.html?category=' + encodeURIComponent(category.id) + '#project-list';
+      breadcrumb.appendChild(homeLink);
+      breadcrumb.appendChild(makeTextElement('span', '', '/'));
+      breadcrumb.appendChild(categoryLink);
+      breadcrumb.appendChild(makeTextElement('span', '', '/'));
+      const currentTitle = makeTextElement('span', '', project.title);
+      currentTitle.setAttribute('aria-current', 'page');
+      breadcrumb.appendChild(currentTitle);
+      projectDetailRoot.appendChild(breadcrumb);
+
+      const article = document.createElement('article');
+      article.className = 'project-card project-detail-card';
+      const copy = document.createElement('div');
+      copy.className = 'project-card-copy';
+
+      const meta = document.createElement('div');
+      meta.className = 'project-card-meta';
+      meta.appendChild(makeTextElement('span', 'project-category-label', category.name));
+      meta.appendChild(makeTextElement('span', 'project-kind', project.section + ' · ' + project.kind));
+      copy.appendChild(meta);
+
+      const heading = makeTextElement('h1', 'project-detail-title', project.title);
+      heading.id = 'project-detail-title';
+      copy.appendChild(heading);
+      copy.appendChild(makeTextElement('p', 'project-detail-summary', project.description));
+
+      const tags = document.createElement('div');
+      tags.className = 'project-tags';
+      project.tags.forEach(function (tag) {
+        tags.appendChild(makeTextElement('span', '', tag));
+      });
+      copy.appendChild(tags);
+
+      const resources = Array.isArray(project.resources) ? project.resources.slice() : [];
+      if (project.url && project.linkLabel) {
+        resources.unshift({
+          label: project.linkLabel,
+          url: project.url,
+          external: true
+        });
+      }
+
+      if (resources.length > 0) {
+        const resourceSection = document.createElement('section');
+        resourceSection.className = 'project-detail-resources';
+        resourceSection.setAttribute('aria-label', 'Project links');
+        resourceSection.appendChild(makeTextElement('h2', '', 'Project links'));
+        const resourceList = document.createElement('ul');
+        resources.forEach(function (resource) {
+          const resourceItem = document.createElement('li');
+          const resourceLink = makeTextElement('a', 'project-card-link', resource.label);
+          resourceLink.href = resource.url;
+          if (resource.external) {
+            resourceLink.target = '_blank';
+            resourceLink.rel = 'noopener noreferrer';
+          }
+          resourceItem.appendChild(resourceLink);
+          resourceList.appendChild(resourceItem);
+        });
+        resourceSection.appendChild(resourceList);
+        copy.appendChild(resourceSection);
+      }
+
+      const figure = document.createElement('figure');
+      figure.className = 'project-art project-detail-art project-art--' + project.category;
+      figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' image placeholder');
+
+      if (project.image) {
+        const image = document.createElement('img');
+        image.className = 'project-art-image';
+        image.src = project.image;
+        image.alt = project.imageAlt || '';
+        image.loading = 'eager';
+        image.decoding = 'async';
+        image.addEventListener('error', function () {
+          image.remove();
+          figure.classList.remove('has-image');
+        }, { once: true });
+        figure.classList.add('has-image');
+        figure.appendChild(image);
+      }
+
+      const frame = document.createElement('div');
+      frame.className = 'project-art-frame';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.appendChild(makeTextElement('span', 'material-symbols-outlined', project.icon || category.icon));
+      figure.appendChild(frame);
+      figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT PHOTO' : 'PHOTO / SCAN TO ADD'));
+
+      article.appendChild(copy);
+      article.appendChild(figure);
+      projectDetailRoot.appendChild(article);
+
+      const actions = document.createElement('div');
+      actions.className = 'project-detail-actions';
+      const backLink = makeTextElement('a', 'project-card-link', 'Back to ' + category.name);
+      backLink.href = 'landing_page_projects.html?category=' + encodeURIComponent(category.id) + '#project-list';
+      actions.appendChild(backLink);
+      projectDetailRoot.appendChild(actions);
     }
   }
 
