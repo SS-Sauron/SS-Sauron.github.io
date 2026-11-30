@@ -345,6 +345,7 @@
           const resourceItem = document.createElement('li');
           const resourceLink = makeTextElement('a', 'project-card-link', resource.label);
           resourceLink.href = resource.url;
+          if (resource.download) resourceLink.setAttribute('download', '');
           if (resource.external) {
             resourceLink.target = '_blank';
             resourceLink.rel = 'noopener noreferrer';

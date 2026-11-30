@@ -52,7 +52,14 @@
         kind: "E-commerce calculator",
         description: "A pricing and unit-economics workbook for product sourcing and reselling, including Amazon FBA and FBM fees and profitability scenarios.",
         tags: ["Amazon FBA / FBM", "Pricing", "Unit economics"],
-        icon: "calculate"
+        icon: "calculate",
+        resources: [
+          {
+            label: "Download blank workbook (XLSX)",
+            url: "assets/projects/amazon-sheet/files/Amazon_FBA_Calculator_Public.xlsx",
+            download: true
+          }
+        ]
       },
       {
         id: "personal-loan-calculator",
@@ -62,7 +69,14 @@
         kind: "Amortization workbook",
         description: "An amortization workbook for estimating scheduled payments, tracking principal and interest, and comparing the effect of additional payments.",
         tags: ["Amortization", "Payment scenarios", "Excel"],
-        icon: "payments"
+        icon: "payments",
+        resources: [
+          {
+            label: "Download blank workbook (XLSX)",
+            url: "assets/projects/personal-loan-calculator/files/Personal_Loan_Calculator_Public.xlsx",
+            download: true
+          }
+        ]
       },
       {
         id: "printer-troubleshooting-guide",

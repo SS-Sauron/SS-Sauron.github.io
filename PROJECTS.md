@@ -4,7 +4,7 @@ project-catalog.js is the public source of truth for project titles, categories,
 
 ## Add or update an entry
 
-Edit the matching record in project-catalog.js or add a new record using one of the five category IDs already defined there. Give each project a stable lowercase id, title, subsection, kind, summary, tags, and a Material Symbols icon. Every catalog card links to its project detail page. Add image and imageAlt when a public cover is ready. Add resources as an array of public file links when you have reviewed them.
+Edit the matching record in project-catalog.js or add a new record using one of the five category IDs already defined there. Give each project a stable lowercase id, title, subsection, kind, summary, tags, and a Material Symbols icon. Every catalog card links to its project detail page. Add image and imageAlt when a public cover is ready. Add resources as an array of public file links when you have reviewed them. Spreadsheet resources should be sanitized public copies with private sample inputs removed.
 
 Run npm run build after changing catalog data. It regenerates the static HTML fallback from the shared catalog and rebuilds the stylesheet. Commit the catalog, generated HTML, and CSS together.
 
