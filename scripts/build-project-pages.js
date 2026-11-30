@@ -28,10 +28,23 @@ function replaceMarkedBlock(fileName, startMarker, endMarker, content) {
   fs.writeFileSync(filePath, next);
 }
 
-function renderHomeCategory(category) {
+function renderHomeCategory(category, index) {
   const url = "landing_page_projects.html?category=" + encodeURIComponent(category.id) + "#project-list";
-  return '            <li><a class="inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary hover:border-teal-accent hover:text-teal-hover transition-colors" href="'
-    + escapeHtml(url) + '">' + escapeHtml(category.name) + "</a></li>";
+  const sequence = String(index + 1).padStart(2, "0") + "/" + String(catalog.categories.length).padStart(2, "0");
+  return [
+    '            <li>',
+    '              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="' + escapeHtml(url) + '">',
+    '                <span class="flex items-start sm:items-center gap-3.5 min-w-0">',
+    '                  <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">' + sequence + "</span>",
+    '                  <span class="min-w-0">',
+    '                    <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">' + escapeHtml(category.name) + "</span>",
+    '                    <span class="block text-xs text-ink-secondary mt-0.5 leading-relaxed">' + escapeHtml(category.description) + "</span>",
+    "                  </span>",
+    "                </span>",
+    '                <span class="material-symbols-outlined text-base text-ink-muted group-hover:text-teal-hover group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true">arrow_forward</span>',
+    "              </a>",
+    "            </li>"
+  ].join("\n");
 }
 
 function renderProject(project, category) {
@@ -88,8 +101,8 @@ catalog.projects.forEach(function (project) {
   counts.set(project.category, counts.get(project.category) + 1);
 });
 
-const homeCategories = catalog.categories.map(function (category) {
-  return renderHomeCategory(category);
+const homeCategories = catalog.categories.map(function (category, index) {
+  return renderHomeCategory(category, index);
 }).join("\n");
 
 replaceMarkedBlock(
@@ -99,11 +112,11 @@ replaceMarkedBlock(
   homeCategories
 );
 
-const categoryCount = String(catalog.categories.length).padStart(2, "0") + " Collections";
+const categoryCount = catalog.projects.length + " Items · " + String(catalog.categories.length).padStart(2, "0") + " Collections";
 const homePath = path.join(root, "index.html");
 let homeHtml = fs.readFileSync(homePath, "utf8");
 homeHtml = homeHtml.replace(
-  /(<span class="font-mono text-xs text-ink-secondary" data-project-category-count>)[\s\S]*?(<\/span>)/,
+  /(<p class="font-mono text-xs text-ink-muted" data-project-category-count>)[\s\S]*?(<\/p>)/,
   "$1" + escapeHtml(categoryCount) + "$2"
 );
 fs.writeFileSync(homePath, homeHtml);

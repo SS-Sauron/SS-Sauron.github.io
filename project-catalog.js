@@ -6,31 +6,31 @@
         id: "spreadsheets-tools-guides",
         name: "Spreadsheets, Tools & Guides",
         icon: "table_chart",
-        description: "Practical calculators, operating references, and plain-language troubleshooting guides."
+        description: "Calculators, troubleshooting guides, network notes, and trackers."
       },
       {
         id: "hardware-tinkering-mods",
         name: "Hardware, Tinkering & Mods",
         icon: "memory",
-        description: "Hands-on electronics, custom hardware, repairs, and repurposed devices."
+        description: "Electronics builds, hardware repairs, and repurposed devices."
       },
       {
         id: "code-firmware-os-mods",
         name: "Code, Firmware & OS Mods",
         icon: "terminal",
-        description: "Software repositories, interface components, custom operating systems, and self-hosted services."
+        description: "Repositories, interface components, firmware, and self-hosted systems."
       },
       {
         id: "sketchbook-visual-notes",
         name: "Sketchbook & Visual Notes",
         icon: "draw",
-        description: "Pencil studies, experiments, and illustrated bilingual reference charts."
+        description: "Drawings, practice studies, and illustrated bilingual charts."
       },
       {
         id: "archives-curated-lists",
         name: "Archives & Curated Lists",
         icon: "inventory_2",
-        description: "Personal visual archives and curated gaming lists."
+        description: "Personal photo archives and curated gaming lists."
       }
     ],
     projects: [

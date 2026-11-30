@@ -161,19 +161,49 @@
 
     if (categoryList) {
       categoryList.replaceChildren();
-      catalog.categories.forEach(function (category) {
+      catalog.categories.forEach(function (category, index) {
         const listItem = document.createElement('li');
-        const link = document.createElement('a');
-        link.className = 'inline-flex px-2.5 py-1 rounded-[4px] bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-ink-secondary hover:border-teal-accent hover:text-teal-hover transition-colors';
+        const link = makeTextElement(
+          'a',
+          'group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors'
+        );
         link.href = 'landing_page_projects.html?category=' + encodeURIComponent(category.id) + '#project-list';
-        link.textContent = category.name;
+
+        const mainContent = document.createElement('span');
+        mainContent.className = 'flex items-start sm:items-center gap-3.5 min-w-0';
+        mainContent.appendChild(makeTextElement(
+          'span',
+          'font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0',
+          String(index + 1).padStart(2, '0') + '/' + String(catalog.categories.length).padStart(2, '0')
+        ));
+
+        const copy = document.createElement('span');
+        copy.className = 'min-w-0';
+        copy.appendChild(makeTextElement(
+          'span',
+          'block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors',
+          category.name
+        ));
+        copy.appendChild(makeTextElement(
+          'span',
+          'block text-xs text-ink-secondary mt-0.5 leading-relaxed',
+          category.description
+        ));
+        mainContent.appendChild(copy);
+        link.appendChild(mainContent);
+        link.appendChild(makeTextElement(
+          'span',
+          'material-symbols-outlined text-base text-ink-muted group-hover:text-teal-hover group-hover:translate-x-1 transition-all shrink-0',
+          'arrow_forward'
+        ));
+        link.querySelector('.material-symbols-outlined').setAttribute('aria-hidden', 'true');
         listItem.appendChild(link);
         categoryList.appendChild(listItem);
       });
     }
 
     if (categoryCount) {
-      categoryCount.textContent = String(catalog.categories.length).padStart(2, '0') + ' Collections';
+      categoryCount.textContent = catalog.projects.length + ' Items · ' + String(catalog.categories.length).padStart(2, '0') + ' Collections';
     }
 
     if (projectList) {
