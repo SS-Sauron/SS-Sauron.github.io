@@ -42,6 +42,12 @@ A set of technical references for wireless adapters and signal testing, network 
 
 - [Wireless Signal Testing Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/Wireless_Signal_Testing_Guide.docx)
 - [Network Analysis Project Overview (HTML)](../../../../assets/projects/network-utilities-notes/files/Network_Analysis_Project_Overview.html)
+- [Wireless Network Analysis Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/Wireless_Network_Analysis_Guide_Public.docx)
+- [ALFA AWUS036AC Companion Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/ALFA_AWUS036AC_Companion_Guide_Public.docx)
+- [WiFi Research Tools Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/WiFi_Research_Tools_Guide_Public.docx)
+- [Hashcat Practical Usage & Safety Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/Hashcat_Practical_Usage_Safety_Guide_Public.docx)
+- [Hashcat Guide Coverage Gaps (DOCX)](../../../../assets/projects/network-utilities-notes/files/Hashcat_Guide_Coverage_Gaps_Public.docx)
+- [Wireshark Deauthentication Detection Guide (DOCX)](../../../../assets/projects/network-utilities-notes/files/Wireshark_Deauthentication_Detection_Guide_Public.docx)
 
 - These links point to reviewed public copies under `assets/projects/`.
-- Local working originals are not included in this repository. See the project page for the public release and review notes.
+- Original working documents are kept locally and are not included in this repository.

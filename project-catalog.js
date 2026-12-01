@@ -96,6 +96,23 @@
         ]
       },
       {
+        id: "personal-info-template",
+        title: "Personal Info Template",
+        category: "spreadsheets-tools-guides",
+        section: "Office Guides & Templates",
+        kind: "Blank document template",
+        description: "A reusable blank form for organizing profile details, preferences, appearance notes, and personality traits.",
+        tags: ["Word template", "Personal organization", "Profile notes"],
+        icon: "person",
+        resources: [
+          {
+            label: "Download blank personal info template (DOCX)",
+            url: "assets/projects/personal-info-template/files/Personal_Info_Template_Public.docx",
+            download: true
+          }
+        ]
+      },
+      {
         id: "network-utilities-notes",
         title: "Network Utilities & Notes",
         category: "spreadsheets-tools-guides",
@@ -113,6 +130,36 @@
           {
             label: "View network analysis project overview",
             url: "assets/projects/network-utilities-notes/files/Network_Analysis_Project_Overview.html"
+          },
+          {
+            label: "Download wireless network analysis guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/Wireless_Network_Analysis_Guide_Public.docx",
+            download: true
+          },
+          {
+            label: "Download ALFA AWUS036AC companion guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/ALFA_AWUS036AC_Companion_Guide_Public.docx",
+            download: true
+          },
+          {
+            label: "Download Wi-Fi research tools guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/WiFi_Research_Tools_Guide_Public.docx",
+            download: true
+          },
+          {
+            label: "Download Hashcat safety guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/Hashcat_Practical_Usage_Safety_Guide_Public.docx",
+            download: true
+          },
+          {
+            label: "Download Hashcat coverage notes (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/Hashcat_Guide_Coverage_Gaps_Public.docx",
+            download: true
+          },
+          {
+            label: "Download Wireshark deauthentication detection guide (DOCX)",
+            url: "assets/projects/network-utilities-notes/files/Wireshark_Deauthentication_Detection_Guide_Public.docx",
+            download: true
           }
         ]
       },
@@ -195,6 +242,10 @@
           {
             label: "View public lab plan overview",
             url: "assets/projects/ethical-hacking-lab-plan/files/Ethical_Hacking_Lab_Plan_Overview.html"
+          },
+          {
+            label: "View sanitized full lab plan (HTML)",
+            url: "assets/projects/ethical-hacking-lab-plan/files/Ethical_Hacking_Lab_Plan_Public.html"
           }
         ]
       },
