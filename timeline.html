@@ -55,34 +55,44 @@
 </header>
 
 <main id="main-content" class="flex-1 pt-16">
-  <section class="relative bg-alabaster py-16 sm:py-20 px-4 sm:px-6 lg:px-12 overflow-hidden" id="timeline" aria-labelledby="timeline-title">
+  <section class="timeline-stage relative bg-alabaster py-14 sm:py-20 px-4 sm:px-6 lg:px-12 overflow-hidden" id="timeline" aria-labelledby="timeline-title">
     <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-60 pointer-events-none"></div>
+    <div class="timeline-stage__texture" aria-hidden="true"></div>
     <div class="relative z-10 max-w-7xl mx-auto w-full">
-      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-hairline pb-6 mb-12 sm:mb-16">
-        <div class="max-w-3xl">
-          <p class="font-mono text-xs uppercase tracking-widest text-ink-secondary">Experience &amp; education</p>
-          <h1 id="timeline-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink-primary mt-2 tracking-tight">Timeline</h1>
-          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed mt-4">A record of the work, study, and experiences that shaped my path.</p>
+      <header class="timeline-heading">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-teal-hover">Career / education / experience</p>
+        <h1 id="timeline-title" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-ink-primary mt-3 tracking-tight">Timeline</h1>
+        <p class="timeline-heading__intro">A record of the work, study, and experiences that have shaped my path.</p>
+        <div class="timeline-summary" aria-label="Four milestones from 2023 onward">
+          <span><strong>04</strong> milestones</span>
+          <span class="timeline-summary__divider" aria-hidden="true"></span>
+          <span>From <time datetime="2023-05">2023</time> to present</span>
         </div>
-        <a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-hairline bg-paper text-xs font-mono text-ink-primary hover:border-teal-accent hover:text-teal-hover transition-colors" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer">
-          <span>Full CV</span>
-          <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
-        </a>
-      </div>
+      </header>
 
-      <ol class="timeline-list max-w-6xl mx-auto" aria-label="Career and education milestones in chronological order">
-        <li class="timeline-item">
+      <div class="timeline-list-wrap">
+        <svg class="timeline-spine" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <path class="timeline-spine__track" d=""></path>
+          <path class="timeline-spine__progress" d=""></path>
+        </svg>
+        <ol class="timeline-list" aria-label="Career and education milestones in chronological order">
+        <li class="timeline-item" data-timeline-item id="timeline-customer-service">
           <span class="timeline-node" aria-hidden="true">01</span>
-          <article class="timeline-card rounded-[10px] bg-paper border border-hairline shadow-sm">
+          <div class="timeline-context">
+            <span class="timeline-context__label">01 // CUSTOMER CARE</span>
+            <p class="timeline-context__date"><time datetime="2023-05">May 2023</time> <span aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
+          </div>
+          <article class="timeline-card">
             <div class="timeline-copy">
-              <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">May 2023 — Present</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mt-3">Customer Service Specialist</h2>
-              <p class="font-mono text-xs text-ink-secondary mt-1">Multiline Insurance Agency</p>
-              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mt-5">Manages client inquiries across phone, text, and email, owning account issues from first contact through resolution.</p>
+              <p class="timeline-card__type">WORK / CLIENT SUPPORT</p>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Customer Service Specialist</h2>
+              <p class="timeline-card__org">Multiline Insurance Agency</p>
+              <p class="timeline-card__summary">Manages client inquiries across phone, text, and email, owning account issues from first contact through resolution.</p>
               <div class="timeline-reflection">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-teal-hover">Personal reflection</p>
-                <p class="text-sm text-ink-muted leading-relaxed mt-2">Add a personal thought or two about this chapter.</p>
+                <p class="timeline-reflection__label">Personal reflection</p>
+                <p class="timeline-reflection__prompt">What have you learned about listening, follow-through, and resolving client issues? Add one or two personal thoughts.</p>
               </div>
+              <ul class="timeline-tags" aria-label="Skills and topics"><li>Phone · Text · Email</li><li>Account ownership</li><li>Issue resolution</li></ul>
             </div>
             <figure class="timeline-visual" aria-label="Illustration representing customer conversations and account support">
               <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
@@ -99,18 +109,23 @@
             </figure>
           </article>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" data-timeline-item id="timeline-languages-translation">
           <span class="timeline-node" aria-hidden="true">02</span>
-          <article class="timeline-card rounded-[10px] bg-paper border border-hairline shadow-sm">
+          <div class="timeline-context">
+            <span class="timeline-context__label">02 // EDUCATION</span>
+            <p class="timeline-context__date"><time datetime="2024">2024</time></p>
+          </div>
+          <article class="timeline-card">
             <div class="timeline-copy">
-              <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">2024</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mt-3">BA in Languages &amp; Translation</h2>
-              <p class="font-mono text-xs text-ink-secondary mt-1">Pharos University · English Focus</p>
-              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mt-5">Graduated with Excellence (Honors).</p>
+              <p class="timeline-card__type">EDUCATION / TRANSLATION</p>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">BA in Languages &amp; Translation</h2>
+              <p class="timeline-card__org">Pharos University · English Focus</p>
+              <p class="timeline-card__summary">Graduated with Excellence (Honors).</p>
               <div class="timeline-reflection">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-teal-hover">Personal reflection</p>
-                <p class="text-sm text-ink-muted leading-relaxed mt-2">Add a personal thought or two about this chapter.</p>
+                <p class="timeline-reflection__label">Personal reflection</p>
+                <p class="timeline-reflection__prompt">What did your studies teach you about language and communication? Add one or two personal thoughts.</p>
               </div>
+              <ul class="timeline-tags" aria-label="Skills and topics"><li>English focus</li><li>Translation</li><li>Graduated with Excellence</li></ul>
             </div>
             <figure class="timeline-visual" aria-label="Illustration representing language study and translation">
               <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
@@ -126,18 +141,23 @@
             </figure>
           </article>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" data-timeline-item id="timeline-onboarding-training">
           <span class="timeline-node" aria-hidden="true">03</span>
-          <article class="timeline-card rounded-[10px] bg-paper border border-hairline shadow-sm">
+          <div class="timeline-context">
+            <span class="timeline-context__label">03 // TRAINING &amp; QUALITY</span>
+            <p class="timeline-context__date"><time datetime="2024-11">November 2024</time> <span aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
+          </div>
+          <article class="timeline-card">
             <div class="timeline-copy">
-              <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">November 2024 — Present</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mt-3">Onboarding &amp; Training Specialist</h2>
-              <p class="font-mono text-xs text-ink-secondary mt-1">Multiline Insurance Agency</p>
-              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mt-5">Leads new-hire training and quality assurance, supported by instructional videos, SOPs, and quick-reference dashboards.</p>
+              <p class="timeline-card__type">WORK / LEARNING &amp; DEVELOPMENT</p>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Onboarding &amp; Training Specialist</h2>
+              <p class="timeline-card__org">Multiline Insurance Agency</p>
+              <p class="timeline-card__summary">Leads new-hire training and quality assurance, supported by instructional videos, SOPs, and quick-reference dashboards.</p>
               <div class="timeline-reflection">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-teal-hover">Personal reflection</p>
-                <p class="text-sm text-ink-muted leading-relaxed mt-2">Add a personal thought or two about this chapter.</p>
+                <p class="timeline-reflection__label">Personal reflection</p>
+                <p class="timeline-reflection__prompt">What has helped you make training clear and consistent? Add one or two personal thoughts.</p>
               </div>
+              <ul class="timeline-tags" aria-label="Skills and topics"><li>New-hire training</li><li>Quality assurance</li><li>SOPs &amp; dashboards</li></ul>
             </div>
             <figure class="timeline-visual" aria-label="Illustration representing onboarding and training materials">
               <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
@@ -154,18 +174,23 @@
             </figure>
           </article>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" data-timeline-item id="timeline-military-administration">
           <span class="timeline-node" aria-hidden="true">04</span>
-          <article class="timeline-card rounded-[10px] bg-paper border border-hairline shadow-sm">
+          <div class="timeline-context">
+            <span class="timeline-context__label">04 // ADMINISTRATION</span>
+            <p class="timeline-context__date"><time datetime="2025-03">March 2025</time> <span aria-hidden="true">—</span> <time datetime="2026-03">March 2026</time></p>
+          </div>
+          <article class="timeline-card">
             <div class="timeline-copy">
-              <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">March 2025 — March 2026</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mt-3">Military Administrative Secretary</h2>
-              <p class="font-mono text-xs text-ink-secondary mt-1">Egyptian Armed Forces</p>
-              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mt-5">Managed official correspondence and institutional communications in a high-accountability environment while maintaining client-support responsibilities.</p>
+              <p class="timeline-card__type">SERVICE / CORRESPONDENCE</p>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Military Administrative Secretary</h2>
+              <p class="timeline-card__org">Egyptian Armed Forces</p>
+              <p class="timeline-card__summary">Managed official correspondence and institutional communications in a high-accountability environment while maintaining client-support responsibilities.</p>
               <div class="timeline-reflection">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-teal-hover">Personal reflection</p>
-                <p class="text-sm text-ink-muted leading-relaxed mt-2">Add a personal thought or two about this chapter.</p>
+                <p class="timeline-reflection__label">Personal reflection</p>
+                <p class="timeline-reflection__prompt">What did this chapter teach you about precision and responsibility? Add one or two personal thoughts.</p>
               </div>
+              <ul class="timeline-tags" aria-label="Skills and topics"><li>Official correspondence</li><li>Institutional communications</li><li>Client support</li></ul>
             </div>
             <figure class="timeline-visual" aria-label="Illustration representing official records and correspondence">
               <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
@@ -183,7 +208,8 @@
             </figure>
           </article>
         </li>
-      </ol>
+        </ol>
+      </div>
     </div>
   </section>
 </main>
@@ -200,6 +226,84 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  const list = document.querySelector('.timeline-list');
+  const wrapper = document.querySelector('.timeline-list-wrap');
+  if (!list || !wrapper) return;
+  const svg = wrapper.querySelector('.timeline-spine');
+  const track = svg.querySelector('.timeline-spine__track');
+  const progress = svg.querySelector('.timeline-spine__progress');
+  const items = Array.from(list.querySelectorAll('[data-timeline-item]'));
+  const nodes = items.map((item) => item.querySelector('.timeline-node'));
+  let pathLength = 0;
+  let frame = 0;
+
+  function drawSpine() {
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const width = Math.max(1, wrapper.clientWidth);
+    const height = Math.max(1, wrapper.offsetHeight);
+    const points = nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        x: rect.left - wrapperRect.left + rect.width / 2,
+        y: rect.top - wrapperRect.top + rect.height / 2
+      };
+    });
+    if (!points.length) return;
+
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 0; i < points.length - 1; i += 1) {
+      const from = points[i];
+      const to = points[i + 1];
+      const span = to.y - from.y;
+      const bend = Math.min(width * 0.085, 52) * (i % 2 === 0 ? 1 : -1);
+      d += ` C ${from.x + bend} ${from.y + span * 0.34}, ${to.x + bend} ${to.y - span * 0.34}, ${to.x} ${to.y}`;
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    track.setAttribute('d', d);
+    progress.setAttribute('d', d);
+    pathLength = track.getTotalLength();
+    progress.style.strokeDasharray = `${pathLength}`;
+    progress.style.strokeDashoffset = `${pathLength}`;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const wrapperTop = window.scrollY + wrapper.getBoundingClientRect().top;
+    const marker = window.scrollY + window.innerHeight * 0.62;
+    const ratio = Math.min(1, Math.max(0, (marker - wrapperTop) / Math.max(1, wrapper.offsetHeight)));
+    if (pathLength) progress.style.strokeDashoffset = `${pathLength * (1 - ratio)}`;
+
+    let current = 0;
+    const threshold = window.innerHeight * 0.62;
+    items.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.top <= threshold) current = index;
+      item.classList.toggle('is-passed', index < current);
+      item.classList.toggle('is-current', index === current);
+    });
+  }
+
+  function scheduleUpdate(redraw = false) {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      if (redraw) drawSpine();
+      else updateProgress();
+    });
+  }
+
+  window.addEventListener('scroll', () => scheduleUpdate(), { passive: true });
+  window.addEventListener('resize', () => scheduleUpdate(true), { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(() => scheduleUpdate(true)).observe(list);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleUpdate(true));
+  drawSpine();
+})();
+</script>
 <script src="main.js" defer></script>
 </body>
 </html>
