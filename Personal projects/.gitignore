@@ -1,0 +1,6 @@
+# Keep local originals and working copies out of the public portfolio repository.
+Word Documentation/
+Excel sheet Tools/
+HTML pages/
+Website portfolio source/**/files/*.docx
+Website portfolio source/**/files/*.xlsx
