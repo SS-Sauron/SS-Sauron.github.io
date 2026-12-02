@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking Pixel — Project Overview</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #24312f; background: #f5f7f5; }
+    body { margin: 0; padding: 2rem 1rem; }
+    main { max-width: 48rem; margin: auto; padding: clamp(1.5rem, 5vw, 3rem); background: white; border: 1px solid #d9e1dd; border-radius: 1rem; }
+    h1 { margin-top: 0; color: #126b67; }
+    h2 { margin-top: 2rem; font-size: 1.1rem; }
+    p, li { line-height: 1.65; }
+    .note { padding: 1rem; background: #eef6f4; border-left: 4px solid #16847c; }
+    a { color: #126b67; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../../../../landing_page_projects.html">← Back to Projects</a></p>
+    <h1>Tracking Pixel</h1>
+    <p>A small email-analytics prototype built with Google Apps Script and Google Sheets. It was designed to record image-load and link-click events and reduce duplicate or automated events.</p>
+    <h2>What it explores</h2>
+    <ul>
+      <li>How email clients handle remote images and tracked links.</li>
+      <li>How event records can be organized in a spreadsheet.</li>
+      <li>How duplicate events and automated scanners can affect analytics.</li>
+    </ul>
+    <h2>Privacy and security review</h2>
+    <p class="note">The original implementation is not published. It includes credential and personal-data handling that needs review before any code or live service can be shared.</p>
+    <p>Email open and click measurement can involve personal data and may be unreliable because email services can load images or inspect links automatically. A responsible release should explain tracking clearly, use only necessary data, protect and limit access to logs, validate destinations, and follow applicable consent and privacy rules.</p>
+    <p>This page is a project summary only. It does not provide a tracking endpoint or executable tracking code.</p>
+  </main>
+</body>
+</html>

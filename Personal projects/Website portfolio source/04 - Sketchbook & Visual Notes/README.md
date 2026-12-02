@@ -1,6 +1,6 @@
 # Sketchbook & Visual Notes
 
-Catalog projects in this collection:
+Projects in this collection:
 
 - Workspace & Hardware Sketches
 - Objects & Apparel
@@ -8,7 +8,7 @@ Catalog projects in this collection:
 - Surreal & Imaginative Doodles
 - Art Fundamentals & Practice Sheets
 - Solar System & Milky Way Diagram
-- International Electrical Plugs & Sockets Guide (فيش وأباريز الكهرباء)
+- International Electrical Plugs & Sockets Guide (فيش وأباريز الكهرباء) — the bilingual chart photo from `_INBOX/images/Electric Blugs.png` is now used as its website cover.
 - Morse Code & Pigpen Cipher Reference
 
-No project scans or photos are staged here yet. Copy _PROJECT_TEMPLATE for a project and put its sharpest scan or photo in images/. Add captions and an image description so the public gallery can describe each image accessibly.
+The source scan remains unchanged in `_INBOX/images/`; the optimized website copy has EXIF metadata removed.

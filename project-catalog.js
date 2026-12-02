@@ -6,7 +6,7 @@
         id: "spreadsheets-tools-guides",
         name: "Spreadsheets, Tools & Guides",
         icon: "table_chart",
-        description: "Calculators, troubleshooting guides, network notes, and trackers."
+        description: "Calculators, troubleshooting guides, and practical reference guides."
       },
       {
         id: "hardware-tinkering-mods",
@@ -74,6 +74,23 @@
           {
             label: "Download blank workbook (XLSX)",
             url: "assets/projects/personal-loan-calculator/files/Personal_Loan_Calculator_Public.xlsx",
+            download: true
+          }
+        ]
+      },
+      {
+        id: "credit-card-reference-guide",
+        title: "Credit Card Reference Guide",
+        category: "spreadsheets-tools-guides",
+        section: "Financial References",
+        kind: "Personal reference guide",
+        description: "A plain-language guide to billing cycles, statement balances, fees, and installment plans, with worked EGP examples and notes to check current bank terms.",
+        tags: ["Credit cards", "Egypt", "Financial literacy"],
+        icon: "credit_card",
+        resources: [
+          {
+            label: "Download reviewed public guide (DOCX)",
+            url: "assets/projects/credit-card-reference-guide/files/Credit_Card_Reference_Guide_Public.docx",
             download: true
           }
         ]
@@ -172,6 +189,8 @@
         description: "A guide to waking a computer remotely, comparing router-based, relay, and hybrid approaches alongside their setup trade-offs.",
         tags: ["Wake-on-LAN", "Home networking", "ESP32 relay"],
         icon: "router",
+        image: "assets/projects/wake-on-wan-guide/images/esp32-board.webp",
+        imageAlt: "ESP32 development board connected to jumper wires and a breadboard.",
         resources: [
           {
             label: "Download Wake-on-WAN guide (DOCX)",
@@ -179,16 +198,6 @@
             download: true
           }
         ]
-      },
-      {
-        id: "hobby-trackers",
-        title: "Hobby Trackers",
-        category: "spreadsheets-tools-guides",
-        section: "Network & Trackers",
-        kind: "Personal spreadsheets",
-        description: "Custom spreadsheets for logging progress, organizing milestones, and keeping a record of personal hobby projects.",
-        tags: ["Progress logs", "Milestones", "Personal systems"],
-        icon: "checklist"
       },
       {
         id: "supplier-communication-toolkit",
@@ -250,14 +259,16 @@
         ]
       },
       {
-        id: "phone-water-mover",
-        title: "Phone Water Mover",
+        id: "phone-jiggler",
+        title: "Phone Jiggler",
         category: "hardware-tinkering-mods",
         section: "Hardware Builds & Salvage",
         kind: "DIY mechanism",
-        description: "A custom physical contraption that uses a smartphone as part of a mechanism for moving or agitating water.",
-        tags: ["DIY build", "Mechanism", "Experiment"],
-        icon: "water"
+        description: "A homemade cardboard-and-motor mechanism designed to keep a phone's touch surface active through repeated movement.",
+        tags: ["DIY build", "Phone accessory", "Prototype"],
+        icon: "smartphone",
+        image: "assets/projects/phone-jiggler/images/phone-jiggler.webp",
+        imageAlt: "Handmade cardboard phone-jiggler mechanism assembled from repurposed packaging."
       },
       {
         id: "personal-pc-build",
@@ -267,17 +278,15 @@
         kind: "Custom workstation",
         description: "A custom desktop workstation build documenting component selection, assembly, and hardware configuration.",
         tags: ["PC hardware", "Assembly", "Workstation"],
-        icon: "computer"
-      },
-      {
-        id: "wifi-range-extender-mod",
-        title: "Wi-Fi Range Extender Mod",
-        category: "hardware-tinkering-mods",
-        section: "Hardware Builds & Salvage",
-        kind: "Networking modification",
-        description: "A hardware and network modification project exploring ways to extend wireless signal coverage.",
-        tags: ["Wi-Fi", "Hardware mod", "Networking"],
-        icon: "settings_input_antenna"
+        icon: "computer",
+        image: "assets/projects/personal-pc-build/images/bios-update.webp",
+        imageAlt: "Custom RGB desktop PC beside a monitor showing a BIOS update in progress.",
+        resources: [
+          {
+            label: "View annotated PC component map",
+            url: "assets/projects/personal-pc-build/images/component-map.webp"
+          }
+        ]
       },
       {
         id: "old-laptop-as-server",
@@ -285,19 +294,35 @@
         category: "hardware-tinkering-mods",
         section: "Repurposing & Repair",
         kind: "Hardware repurposing",
-        description: "Repurposing retired laptop hardware as an always-on, headless home server.",
+        description: "A retired laptop repurposed as a Linux home server, documented with a status-screen photo sanitized for privacy.",
         tags: ["Laptop", "Reuse", "Home server"],
-        icon: "laptop"
+        icon: "laptop",
+        image: "assets/projects/old-laptop-as-server/images/old-laptop-server-sanitized.webp",
+        imageAlt: "Retired laptop used as a Linux home server, with its terminal display blurred to hide network details."
       },
       {
-        id: "psp-repair",
-        title: "PSP Repair",
+        id: "led-bulb-teardown",
+        title: "LED Bulb Teardown",
         category: "hardware-tinkering-mods",
         section: "Repurposing & Repair",
-        kind: "Repair log",
-        description: "A PlayStation Portable restoration covering disassembly, fault diagnosis, and hardware repair.",
-        tags: ["PlayStation Portable", "Repair", "Restoration"],
-        icon: "sports_esports"
+        kind: "Repair attempt",
+        description: "A small hardware repair attempt documenting an LED bulb opened for inspection of its LED array and internal driver board.",
+        tags: ["LED lighting", "Teardown", "Hardware repair"],
+        icon: "lightbulb",
+        image: "assets/projects/led-bulb-teardown/images/led-bulb-teardown.webp",
+        imageAlt: "An intact LED bulb beside its opened housing and exposed LED array."
+      },
+      {
+        id: "soundcore-r50i-pcb-inspection",
+        title: "Soundcore R50i PCB Inspection",
+        category: "hardware-tinkering-mods",
+        section: "Repurposing & Repair",
+        kind: "Electronics inspection",
+        description: "A close-up inspection record of the Soundcore R50i charging-case circuit board and USB connector; no repair outcome is claimed.",
+        tags: ["PCB", "Electronics", "Inspection"],
+        icon: "memory",
+        image: "assets/projects/soundcore-r50i-pcb-inspection/images/board-detail.webp",
+        imageAlt: "Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out."
       },
       {
         id: "github-repositories",
@@ -312,14 +337,20 @@
         linkLabel: "View GitHub profile"
       },
       {
-        id: "carousel-divider-button",
-        title: "Carousel Divider & Button",
+        id: "tracking-pixel",
+        title: "Tracking Pixel",
         category: "code-firmware-os-mods",
-        section: "Software & UI Components",
-        kind: "Front-end component",
-        description: "A custom web interface component pairing a carousel divider with a clear, reusable navigation button.",
-        tags: ["HTML", "CSS", "Interface design"],
-        icon: "view_carousel"
+        section: "Email & Spreadsheet Automation",
+        kind: "Google Apps Script prototype",
+        description: "An email analytics prototype that records image-fetch and link-click events in Google Sheets, with duplicate suppression and bot filtering.",
+        tags: ["Google Apps Script", "Google Sheets", "Email analytics"],
+        icon: "track_changes",
+        resources: [
+          {
+            label: "View sanitized project overview",
+            url: "assets/projects/tracking-pixel/files/Tracking_Pixel_Overview.html"
+          }
+        ]
       },
       {
         id: "custom-phone-os-flashing",
@@ -330,16 +361,6 @@
         description: "A device-software project covering bootloader unlocking and custom Android ROM installation on legacy phones.",
         tags: ["Android", "Custom ROM", "Device setup"],
         icon: "smartphone"
-      },
-      {
-        id: "old-pc-as-server",
-        title: "Old PC as a Server",
-        category: "code-firmware-os-mods",
-        section: "Systems & Custom Firmware",
-        kind: "Self-hosted infrastructure",
-        description: "A software and systems record for configuring Linux and deploying self-hosted services on repurposed desktop hardware.",
-        tags: ["Linux", "Self-hosting", "Home lab"],
-        icon: "dns"
       },
       {
         id: "workspace-hardware-sketches",
@@ -409,7 +430,9 @@
         kind: "English & Arabic chart",
         description: "A technical comparison of plug types A, B, C, E, F, and G, regional usage, 100–120V and 220–240V ranges, grounding, fuse safety, and amperage warnings.",
         tags: ["Electrical safety", "Type A–G", "English & Arabic"],
-        icon: "electrical_services"
+        icon: "electrical_services",
+        image: "assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart.webp",
+        imageAlt: "Hand-drawn bilingual English and Arabic reference chart comparing electrical plug types."
       },
       {
         id: "morse-code-pigpen-reference",
@@ -429,7 +452,9 @@
         kind: "Nostalgia collection",
         description: "A visual archive preserving packaging, memories, and notes about classic snacks.",
         tags: ["Photos", "Nostalgia", "Personal archive"],
-        icon: "photo_library"
+        icon: "photo_library",
+        image: "assets/projects/old-snacks-photos/images/university-snack-memory.webp",
+        imageAlt: "A packaged savory snack and dessert photographed during university days."
       },
       {
         id: "pc-games-list",

@@ -1,8 +1,8 @@
 # Archives & Curated Lists
 
-Catalog collections in this category:
+Projects in this collection:
 
-- Old Snacks Photos
+- Old Snacks Photos — the university snack photo from `_INBOX/images/University days.jpg` is now used as its website cover.
 - PC Games List
 
-No archive photos or game list file are staged here yet. Copy _PROJECT_TEMPLATE for each collection and add only material that is ready to share publicly.
+The original image remains in `_INBOX/images/`; only an optimized metadata-free copy is published.
