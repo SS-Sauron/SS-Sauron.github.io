@@ -928,6 +928,25 @@ body {
   padding: 1rem;
 }
 
+.portrait-placeholder--photo {
+  background: var(--color-nested);
+}
+
+.portrait-placeholder--photo::before,
+.portrait-placeholder--photo::after {
+  display: none;
+}
+
+.portrait-placeholder__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 23%;
+}
+
 @media (max-width: 1023px) {
   .portrait-placeholder {
     min-height: clamp(20rem, 65vw, 32rem);
