@@ -16,7 +16,7 @@ Original files stay in this inbox. The website uses separate optimized copies un
 - `images/Old Laptop Server.jpg` → **Old Laptop as a Server** cover. Blur the terminal display before publishing; the original remains private.
 - `images/Light bulb LED Repair.jpg` → **LED Bulb Teardown** cover. The photo shows an opened bulb, so the copy describes an inspection attempt and does not claim a successful repair.
 - `images/Soundcore r50i PCB.jpg` → **Soundcore R50i PCB Inspection** cover. The public crop omits its QR label and board/date marking; no repair outcome is claimed.
-- `images/Electric Blugs.png` → cover for the existing **International Electrical Plugs & Sockets Guide**.
+- `images/Electric Blugs.png` → earlier source for the **International Electrical Plugs & Sockets Guide**; the website now uses the improved scan listed below.
 - `images/University days.jpg` → cover for **Old Snacks Photos**.
 
 ## Held locally; not published
@@ -47,7 +47,8 @@ Original files remain in `_INBOX`; the website uses optimized copies.
 - `images/New/Logistics Reference Guides.webp` → Logistics Reference Guides cover.
 - `images/New/Custom Phone OS Flashing.jpg` → Custom Phone OS Flashing cover.
 - `images/New/Solar System.jpg` → Solar System & Milky Way Diagram cover and full-size scan link.
-- `images/New/Blugs.jpg` → International Electrical Plugs & Sockets Guide cover and full-size scan link.
+- `images/New/Blugs.jpg` → earlier cover and scan for the International Electrical Plugs & Sockets Guide; superseded by the improved scan below.
+- `images/New/Sockets Guide (Improved).png` → current cover and full-size scan for the International Electrical Plugs & Sockets Guide.
 - `images/New/Morse Code & Secret Code.jpg` → Morse Code & Pigpen Cipher Reference cover and full-size scan link.
 - `images/New/Tracking Pixel` → Tracking Pixel cover illustration; the private source and endpoint remain unpublished.
 
