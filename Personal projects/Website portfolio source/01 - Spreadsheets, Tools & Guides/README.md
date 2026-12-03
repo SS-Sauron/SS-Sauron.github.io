@@ -2,7 +2,7 @@
 
 Projects in this collection:
 
-- ROI Sheet
+- ROI Sheet — public workbook with stock profit/return, dividend, NAV, target-price, and investment-fund scenario calculators. Its public copy has blank transactions and zero-default editable assumptions.
 - Amazon Sheet
 - Personal Loan Calculator
 - Credit Card Reference Guide — reviewed public edition linked from the website; original remains in `_INBOX/files/`.

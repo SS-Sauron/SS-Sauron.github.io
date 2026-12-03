@@ -24,3 +24,31 @@ Original files stay in this inbox. The website uses separate optimized copies un
 - `images/Military Days.jpg` — context is unclear; the photo alone does not establish what project or event it represents.
 - `images/PC Background.jpg` — desktop wallpaper, not project evidence.
 - `images/VPN Explained.png` — includes a sparkle watermark and simplified technical claims; hold until its source and accuracy are checked.
+
+
+## New materials reviewed — 4 December 2026
+
+Original files remain in `_INBOX`; the website uses optimized copies.
+
+### Workbook
+
+- `files/ROI Sheet Calculators .xlsx` → **ROI Sheet** under Spreadsheets, Tools & Guides. The public XLSX is `assets/projects/roi-sheet/files/ROI_Sheet_Calculators_Public.xlsx`. The public copy removes the populated contribution row, replaces the “Low-Risk” sheet title with “Investment Fund Tracker,” and makes annual yield and fee assumptions editable with 0% defaults. The original is unchanged.
+
+### New project-card images
+
+- `images/New/ROI sheets` → ROI Sheet cover.
+- `images/New/Amazon Product Listing` → Amazon Sheet cover.
+- `images/New/Loan Calculator.webp` → Personal Loan Calculator cover.
+- `images/New/Credit cards` → Credit Card Reference Guide cover; the printed details are clearly generic placeholders.
+- `images/New/Printer guide` → Printer Troubleshooting Guide cover.
+- `images/New/Personal info photo` → Personal Info Template cover; this is a generic privacy illustration with no personal data.
+- `images/New/Newtworking Guide.webp` → Network Utilities & Notes cover; its unexplained numeric label is removed in the website copy.
+- `images/New/Ethical Hacking Lab Plan` → Ethical Hacking Lab Plan cover.
+- `images/New/Logistics Reference Guides.webp` → Logistics Reference Guides cover.
+- `images/New/Custom Phone OS Flashing.jpg` → Custom Phone OS Flashing cover.
+- `images/New/Solar System.jpg` → Solar System & Milky Way Diagram cover and full-size scan link.
+- `images/New/Blugs.jpg` → International Electrical Plugs & Sockets Guide cover and full-size scan link.
+- `images/New/Morse Code & Secret Code.jpg` → Morse Code & Pigpen Cipher Reference cover and full-size scan link.
+- `images/New/Tracking Pixel` → Tracking Pixel cover illustration; the private source and endpoint remain unpublished.
+
+All published image copies are WebP with EXIF metadata removed.

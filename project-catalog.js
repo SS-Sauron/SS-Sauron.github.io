@@ -40,9 +40,18 @@
         category: "spreadsheets-tools-guides",
         section: "Financial Tools",
         kind: "Spreadsheet calculator",
-        description: "A structured return-on-investment calculator for comparing costs, margins, and projected profitability.",
+        description: "A multi-calculator workbook for estimating stock buy/sell profit and percentage gain, dividends, net asset value, target sale price, and investment-fund scenarios. It opens with blank transactions and zero-default editable yield and fee assumptions.",
         tags: ["ROI", "Cost planning", "Profitability"],
-        icon: "monitoring"
+        icon: "monitoring",
+        image: "assets/projects/roi-sheet/images/roi-calculators-cover.webp",
+        imageAlt: "Illustrated return-on-investment calculator graphic with investment, sales, and return symbols.",
+        resources: [
+          {
+            label: "Download blank ROI & calculator workbook (XLSX)",
+            url: "assets/projects/roi-sheet/files/ROI_Sheet_Calculators_Public.xlsx",
+            download: true
+          }
+        ]
       },
       {
         id: "amazon-sheet",
@@ -53,6 +62,8 @@
         description: "A pricing and unit-economics workbook for product sourcing and reselling, including Amazon FBA and FBM fees and profitability scenarios.",
         tags: ["Amazon FBA / FBM", "Pricing", "Unit economics"],
         icon: "calculate",
+        image: "assets/projects/amazon-sheet/images/amazon-sheet-cover.webp",
+        imageAlt: "Graphic titled Amazon Product Listing showing a spreadsheet on a desktop computer.",
         resources: [
           {
             label: "Download blank workbook (XLSX)",
@@ -70,6 +81,8 @@
         description: "An amortization workbook for estimating scheduled payments, tracking principal and interest, and comparing the effect of additional payments.",
         tags: ["Amortization", "Payment scenarios", "Excel"],
         icon: "payments",
+        image: "assets/projects/personal-loan-calculator/images/loan-calculator.webp",
+        imageAlt: "Illustration of a calculator and banknotes, representing loan calculations.",
         resources: [
           {
             label: "Download blank workbook (XLSX)",
@@ -87,6 +100,8 @@
         description: "A plain-language guide to billing cycles, statement balances, fees, and installment plans, with worked EGP examples and notes to check current bank terms.",
         tags: ["Credit cards", "Egypt", "Financial literacy"],
         icon: "credit_card",
+        image: "assets/projects/credit-card-reference-guide/images/credit-card-reference.webp",
+        imageAlt: "Generic credit-card illustration with placeholder account details.",
         resources: [
           {
             label: "Download reviewed public guide (DOCX)",
@@ -104,6 +119,8 @@
         description: "Step-by-step diagnostic and resolution notes for common printer hardware, driver, USB, Wi-Fi, Ethernet, and sharing issues.",
         tags: ["Printer setup", "Connectivity", "Troubleshooting"],
         icon: "print",
+        image: "assets/projects/printer-troubleshooting-guide/images/printer-guide.webp",
+        imageAlt: "Illustration of a desktop printer with repair tools.",
         resources: [
           {
             label: "Download printer troubleshooting guide (DOCX)",
@@ -121,6 +138,8 @@
         description: "A reusable blank form for organizing profile details, preferences, appearance notes, and personality traits.",
         tags: ["Word template", "Personal organization", "Profile notes"],
         icon: "person",
+        image: "assets/projects/personal-info-template/images/personal-info-template.webp",
+        imageAlt: "Illustration about protecting sensitive personal information.",
         resources: [
           {
             label: "Download blank personal info template (DOCX)",
@@ -138,6 +157,8 @@
         description: "A collection of practical setup notes and configuration references: wireless analysis, adapter and signal guides, authorized security lab planning, Hashcat safety, and Wireshark deauthentication detection.",
         tags: ["Wireless analysis", "Linux tools", "Security references"],
         icon: "wifi_tethering",
+        image: "assets/projects/network-utilities-notes/images/network-utilities.webp",
+        imageAlt: "Networking hardware and an Ethernet connector with a blank label.",
         resources: [
           {
             label: "Download wireless signal testing guide (DOCX)",
@@ -225,6 +246,8 @@
         description: "Quick references for shipping terminology, email abbreviations, industry organizations, and Egypt-specific logistics authorities.",
         tags: ["Shipping", "Reference", "English & Arabic"],
         icon: "local_shipping",
+        image: "assets/projects/logistics-reference-guides/images/logistics-reference-guides.webp",
+        imageAlt: "Road freight trucks and an aircraft representing logistics.",
         resources: [
           {
             label: "Download logistics email abbreviations guide (DOCX)",
@@ -247,6 +270,8 @@
         description: "A phased home-lab study plan covering networking foundations, Linux, wireless analysis, web security, and defensive detection, with an emphasis on authorized learning.",
         tags: ["Home lab", "Network security", "Learning plan"],
         icon: "radar",
+        image: "assets/projects/ethical-hacking-lab-plan/images/ethical-hacking-lab-plan.webp",
+        imageAlt: "Illustration of a person reviewing cybersecurity practices on a laptop.",
         resources: [
           {
             label: "View public lab plan overview",
@@ -345,6 +370,8 @@
         description: "An email analytics prototype that records image-fetch and link-click events in Google Sheets, with duplicate suppression and bot filtering.",
         tags: ["Google Apps Script", "Google Sheets", "Email analytics"],
         icon: "track_changes",
+        image: "assets/projects/tracking-pixel/images/tracking-pixel.webp",
+        imageAlt: "Simple illustration of an email tracking pixel and eye icon.",
         resources: [
           {
             label: "View sanitized project overview",
@@ -360,7 +387,9 @@
         kind: "Mobile systems project",
         description: "A device-software project covering bootloader unlocking and custom Android ROM installation on legacy phones.",
         tags: ["Android", "Custom ROM", "Device setup"],
-        icon: "smartphone"
+        icon: "smartphone",
+        image: "assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp",
+        imageAlt: "Smartphone displaying a system setup screen against a world map."
       },
       {
         id: "workspace-hardware-sketches",
@@ -420,7 +449,15 @@
         kind: "English & Arabic chart",
         description: "A hand-drawn astronomy map of the Sun, planets, the Moon, Io, Europa, Ganymede, Callisto, Titan, and Rhea; the Asteroid and Kuiper belts; Ceres, Pluto, Makemake, and Eris; comets; and an annotated solar orbital velocity of 70,000 km/hr.",
         tags: ["Astronomy", "Bilingual reference", "Hand-drawn"],
-        icon: "public"
+        icon: "public",
+        image: "assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-cover.webp",
+        imageAlt: "Photograph of a hand-drawn solar system and astronomy reference chart.",
+        resources: [
+          {
+            label: "Open full-size chart scan",
+            url: "assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-full.webp"
+          }
+        ]
       },
       {
         id: "electrical-plugs-sockets-guide",
@@ -432,7 +469,13 @@
         tags: ["Electrical safety", "Type A–G", "English & Arabic"],
         icon: "electrical_services",
         image: "assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart.webp",
-        imageAlt: "Hand-drawn bilingual English and Arabic reference chart comparing electrical plug types."
+        imageAlt: "Photograph of a hand-drawn bilingual electrical plug and socket chart.",
+        resources: [
+          {
+            label: "Open full-size chart scan",
+            url: "assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart-full.webp"
+          }
+        ]
       },
       {
         id: "morse-code-pigpen-reference",
@@ -442,7 +485,15 @@
         kind: "Cipher reference",
         description: "A hand-drawn lookup chart for Morse code letters, numbers, and punctuation alongside grid-based Pigpen cipher keys.",
         tags: ["Morse code", "Pigpen cipher", "Reference chart"],
-        icon: "key"
+        icon: "key",
+        image: "assets/projects/morse-code-pigpen-reference/images/morse-pigpen-cover.webp",
+        imageAlt: "Photograph of handwritten Morse code and Pigpen cipher reference notes.",
+        resources: [
+          {
+            label: "Open full-size reference scan",
+            url: "assets/projects/morse-code-pigpen-reference/images/morse-pigpen-full.webp"
+          }
+        ]
       },
       {
         id: "old-snacks-photos",
