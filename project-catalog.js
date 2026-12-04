@@ -157,6 +157,8 @@
         description: "A step-by-step milk-powder recipe with adjustable servings, ingredient quantities, preparation notes, and a rest timer.",
         tags: ["Recipe", "Serving calculator", "Kitchen guide"],
         icon: "local_cafe",
+        image: "assets/projects/homemade-milk-guide/images/milk-cow.webp",
+        imageAlt: "Several cows standing together in a grassy field.",
         resources: [
           {
             label: "Open the interactive recipe",
@@ -173,6 +175,8 @@
         description: "U.S.-focused training notes on auto policy structure, common coverage terms, cancellation, and discount examples. Laws and policy terms vary, so check current state guidance and the policy contract.",
         tags: ["Insurance", "Training notes", "United States"],
         icon: "policy",
+        image: "assets/projects/insurance-basics-101/images/auto-insurance.webp",
+        imageAlt: "Illustration titled Auto Insurance Basics, showing a car, a shield, and two people.",
         resources: [
           {
             label: "Download reviewed training notes (DOCX)",
@@ -527,6 +531,8 @@
         description: "A curated catalog of favorite and notable PC games, with room for personal notes and discoveries.",
         tags: ["PC gaming", "Curated list", "Archive"],
         icon: "stadia_controller",
+        image: "assets/projects/pc-games-list/images/pc-gaming.webp",
+        imageAlt: "Screenshot of a PC game library showing a grid of game titles.",
         resources: [
           {
             label: "Download the curated PC games list (TXT)",

@@ -72,3 +72,11 @@ All published image copies are WebP with EXIF metadata removed.
 - `images/Cool guy.jpg` remains in `_INBOX` until its source and intended project are known.
 
 All inbox originals remain unchanged. The website links only to reviewed derivatives.
+
+## New project-card photos — 4 December 2026
+
+- `images/Auto Insurance` → **Auto Insurance Basics 101** card image. The public derivative is `assets/projects/insurance-basics-101/images/auto-insurance.webp`.
+- `images/Milk Cow` → **Creamy Homemade Milk Guide** card image. The public derivative is `assets/projects/homemade-milk-guide/images/milk-cow.webp`.
+- `images/PC gaming` → **PC Games List** card image. The public derivative is `assets/projects/pc-games-list/images/pc-gaming.webp`.
+
+The original photos stay in `_INBOX`; the website uses optimized WebP copies with metadata removed.
