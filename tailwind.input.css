@@ -39,7 +39,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/newsreader-italic-latin.woff2") format("woff2");
+  src: url("assets/fonts/newsreader-italic-quote.woff2") format("woff2");
 }
 
 @font-face {
@@ -55,7 +55,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/material-symbols-outlined.woff2") format("woff2");
+  src: url("assets/fonts/material-symbols-ui.woff2") format("woff2");
 }
 
 :root {

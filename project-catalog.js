@@ -45,6 +45,7 @@
         icon: "monitoring",
         featured: true,
         image: "assets/projects/roi-sheet/images/roi-calculators-cover.webp",
+        cardImage: "assets/projects/roi-sheet/images/roi-calculators-cover-card.webp",
         imageAlt: "Illustrated return-on-investment calculator graphic with investment, sales, and return symbols.",
         caseStudy: {
           purpose: "Estimate stock transactions and compare several investment-related scenarios in one workbook.",
@@ -205,6 +206,7 @@
         icon: "wifi_tethering",
         featured: true,
         image: "assets/projects/network-utilities-notes/images/network-utilities.webp",
+        cardImage: "assets/projects/network-utilities-notes/images/network-utilities-card.webp",
         imageAlt: "Networking hardware and an Ethernet connector with a blank label.",
         caseStudy: {
           purpose: "Collect references for wireless signal measurement, adapter setup, network analysis, and defensive monitoring.",

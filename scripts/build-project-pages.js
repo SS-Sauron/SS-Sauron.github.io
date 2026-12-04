@@ -261,13 +261,15 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
     return '<figure class="project-art project-art--' + escapeHtml(project.category) + '" aria-hidden="true"><div class="project-art-frame"><span class="material-symbols-outlined">' + escapeHtml(project.icon || category.icon) + "</span></div></figure>";
   }
 
-  const imageUrl = detailPage ? project.image : (project.cardImage || project.image);
+  const imageUrl = project.cardImage || project.image;
   const dimensions = imageDimensions(localFileForUrl(imageUrl));
   const className = detailPage ? "project-art project-detail-art project-art--" : "project-art project-art--";
-  const loading = detailPage ? "eager" : "lazy";
+  const srcset = detailPage && project.cardImage
+    ? ' srcset="' + escapeHtml(localHref(project.cardImage, pagePrefix)) + " " + dimensions.width + 'w, ' + escapeHtml(localHref(project.image, pagePrefix)) + " " + imageDimensions(localFileForUrl(project.image)).width + 'w" sizes="(max-width: 767px) calc(100vw - 4.5rem), 35vw"'
+    : "";
   return [
     '<figure class="' + className + escapeHtml(project.category) + ' has-image">',
-    '  <img class="project-art-image" src="' + escapeHtml(localHref(imageUrl, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="' + loading + '" decoding="async"' + (detailPage ? ' fetchpriority="high"' : '') + '>',
+    '  <img class="project-art-image" src="' + escapeHtml(localHref(imageUrl, pagePrefix)) + '"' + srcset + ' alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="lazy" decoding="async">',
     "</figure>"
   ].join("\n");
 }

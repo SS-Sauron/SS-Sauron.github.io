@@ -405,25 +405,42 @@ test("project-card and generated detail images use measured dimensions and appro
     const detailHtml = read(`project-details/${project.id}.html`);
     const detailImage = detailHtml.match(/<img\b[^>]*class="project-art-image"[^>]*>/);
     assert.ok(detailImage, `missing detail image: ${project.id}`);
-    assert.match(detailImage[0], /\bloading="eager"/);
-    assert.match(detailImage[0], /\bfetchpriority="high"/);
+    assert.match(detailImage[0], /\bloading="lazy"/);
+    assert.doesNotMatch(detailImage[0], /\bfetchpriority=/);
     assert.match(detailImage[0], /\bdecoding="async"/);
-    assert.ok(detailImage[0].includes(`src="../${project.image}"`), `detail page should keep full image: ${project.id}`);
-    assertImageDimensions(detailImage[0], project.image);
+    const detailSource = project.cardImage || project.image;
+    assert.ok(detailImage[0].includes(`src="../${detailSource}"`), `detail page should use its responsive source: ${project.id}`);
+    assertImageDimensions(detailImage[0], detailSource);
+    if (project.cardImage) {
+      const cardWidth = imageDimensions(path.join(root, project.cardImage)).width;
+      const fullWidth = imageDimensions(path.join(root, project.image)).width;
+      assert.ok(detailImage[0].includes(`srcset="../${project.cardImage} ${cardWidth}w, ../${project.image} ${fullWidth}w"`));
+      assert.match(detailImage[0], /\bsizes="\(max-width: 767px\) calc\(100vw - 4\.5rem\), 35vw"/);
+    }
   });
 
   const portrait = read("index.html").match(/<img\b[^>]*class="portrait-placeholder__image"[^>]*>/);
   assert.ok(portrait, "homepage portrait should exist");
   assertImageDimensions(portrait[0], "assets/images/youssef-seleem.webp");
+  assert.match(portrait[0], /\bloading="eager"/);
   assert.match(portrait[0], /\bfetchpriority="high"/);
-  assert.match(portrait[0], /\bsrcset="[^"]*youssef-seleem-480\.webp 480w[^"]*youssef-seleem-960\.webp 960w[^"]*youssef-seleem-1280\.webp 1280w[^"]*"/);
-  assert.match(portrait[0], /\bsizes="[^"]*"/);
-  [480, 960, 1280].forEach(function (width) {
+  assert.match(portrait[0], /\bsrcset="[^"]*youssef-seleem-480\.webp 480w[^"]*youssef-seleem-720\.webp 720w[^"]*youssef-seleem-960\.webp 960w[^"]*youssef-seleem-1280\.webp 1280w[^"]*"/);
+  assert.match(portrait[0], /\bsizes="\(min-width: 1024px\) 32rem, \(min-width: 672px\) 38rem, calc\(100vw - 4rem\)"/);
+  [480, 720, 960, 1280].forEach(function (width) {
     const responsivePortrait = path.join(root, `assets/images/youssef-seleem-${width}.webp`);
     assert.ok(fs.existsSync(responsivePortrait), `missing responsive portrait: ${width}px`);
     assert.equal(imageDimensions(responsivePortrait).width, width);
   });
-  assert.ok(fs.statSync(path.join(root, "assets/fonts/material-symbols-outlined.woff2")).size < 200 * 1024, "icon font should remain subset to used ligatures");
+  const sourceCss = read("tailwind.input.css");
+  assert.match(sourceCss, /assets\/fonts\/material-symbols-ui\.woff2/);
+  assert.match(sourceCss, /assets\/fonts\/newsreader-italic-quote\.woff2/);
+  assert.ok(fs.statSync(path.join(root, "assets/fonts/material-symbols-ui.woff2")).size < 10 * 1024, "icon font should only contain the symbols used by the UI");
+  assert.ok(fs.statSync(path.join(root, "assets/fonts/newsreader-italic-quote.woff2")).size < 16 * 1024, "quote font should only contain glyphs used by its homepage text");
+  ["assets/projects/roi-sheet/images/roi-calculators-cover-card.webp", "assets/projects/network-utilities-notes/images/network-utilities-card.webp"].forEach(function (cardPath) {
+    const originalPath = cardPath.replace(/-card\.webp$/, ".webp");
+    assert.ok(fs.statSync(path.join(root, cardPath)).size < fs.statSync(path.join(root, originalPath)).size, `responsive project card should be smaller than its original: ${cardPath}`);
+    assert.equal(imageDimensions(path.join(root, cardPath)).width, 840);
+  });
 
   assert.doesNotMatch(read("main.js"), /(?:innerHTML|outerHTML)\s*=|replaceChildren\s*\(|insertAdjacentHTML\s*\(/);
 });
