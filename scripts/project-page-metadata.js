@@ -10,7 +10,7 @@ function absoluteAssetUrl(origin, assetPath) {
 function buildProjectPageMetadata(project, siteConfig) {
   const imagePath = project.image || siteConfig.socialPreviewImage;
   return {
-    title: project.title + " | Youssef Hesham",
+    title: project.title + " | Youssef Seleem",
     description: project.description,
     canonicalUrl: absoluteUrl(siteConfig.origin, "/project-details/" + encodeURIComponent(project.id) + ".html"),
     imageUrl: absoluteAssetUrl(siteConfig.origin, imagePath),

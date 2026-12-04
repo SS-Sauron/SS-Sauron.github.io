@@ -13,6 +13,18 @@ function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
 }
 
+function listHtmlFiles(directory = root, relativeDirectory = "") {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap(function (entry) {
+    if (entry.isDirectory()) {
+      if (entry.name === ".git" || entry.name === "node_modules") return [];
+      return listHtmlFiles(path.join(directory, entry.name), path.join(relativeDirectory, entry.name));
+    }
+    return entry.isFile() && entry.name.endsWith(".html")
+      ? [path.join(relativeDirectory, entry.name)]
+      : [];
+  });
+}
+
 function htmlEscape(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -106,7 +118,7 @@ test("every generated project page has unique, escaped canonical and social meta
   catalog.projects.forEach(function (project) {
     const relativeUrl = `/project-details/${encodeURIComponent(project.id)}.html`;
     const expectedUrl = new URL(relativeUrl, siteConfig.origin).href;
-    const title = project.title + " | Youssef Hesham";
+    const title = project.title + " | Youssef Seleem";
     const imagePath = project.image || siteConfig.socialPreviewImage;
     const imageUrl = new URL("/" + imagePath.split("/").map(encodeURIComponent).join("/"), siteConfig.origin).href;
     const html = read(`project-details/${project.id}.html`);
@@ -140,6 +152,64 @@ test("generated detail-page files stay synchronized with the catalog", function 
   const actual = fs.readdirSync(path.join(root, "project-details")).filter(function (file) { return file.endsWith(".html"); }).sort();
   const expected = catalog.projects.map(function (project) { return project.id + ".html"; }).sort();
   assert.deepEqual(actual, expected);
+});
+
+test("HTML uses the canonical name and the renamed CV file", function () {
+  const htmlFiles = listHtmlFiles();
+  htmlFiles.forEach(function (file) {
+    const html = read(file);
+    assert.doesNotMatch(html, /Youssef Hesham/);
+    assert.doesNotMatch(html, /Youssef(?:%20| )Seleem(?:%20| )CSR(?:%20| )CV\.pdf/i);
+    if (html.includes("Youssef-Seleem-Resume-2026.pdf")) {
+      assert.match(html, /href="[^"]*Youssef-Seleem-Resume-2026\.pdf"/);
+    }
+  });
+  assert.ok(fs.existsSync(path.join(root, "Youssef-Seleem-Resume-2026.pdf")));
+});
+
+test("contact details are obfuscated in source and links retain accessible labels", function () {
+  const html = read("index.html");
+  const emailPattern = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+  assert.doesNotMatch(html, emailPattern);
+  const mailto = html.match(/mailto:([^"]+)/);
+  assert.ok(mailto, "missing email link");
+  assert.match(mailto[1], /^(?:&#x[0-9a-f]{2};)+$/i);
+  const decodedEmail = mailto[1].replace(/&#x([0-9a-f]{2});/gi, function (_match, hex) {
+    return String.fromCharCode(parseInt(hex, 16));
+  });
+  assert.match(decodedEmail, emailPattern);
+
+  const phoneLinks = Array.from(html.matchAll(/<a\b[^>]*data-phone-contact="([^"]+)"[^>]*>/g), function (match) { return match[0]; });
+  assert.ok(phoneLinks.length >= 2);
+  phoneLinks.forEach(function (tag) {
+    const values = ["country", "part-a", "part-b", "part-c"].map(function (part) {
+      const match = tag.match(new RegExp(`data-phone-${part}="(\\d+)"`));
+      assert.ok(match, `missing phone part ${part}`);
+      return match[1];
+    });
+    assert.doesNotMatch(html, new RegExp(values.join("")));
+  });
+  assert.match(html, /parts\.join\(''\)/);
+
+  ["LinkedIn", "GitHub", "Instagram"].forEach(function (label) {
+    assert.equal((html.match(new RegExp(`aria-label="${label}"`, "g")) || []).length, 2);
+    assert.equal((html.match(new RegExp(`<span>${label}<\\/span>`, "g")) || []).length, 2);
+  });
+});
+
+test("mobile nav is hidden before deferred JavaScript and icon ligatures cannot flash as text", function () {
+  const htmlFiles = listHtmlFiles();
+  const navPages = htmlFiles.filter(function (file) { return read(file).includes('id="mobile-menu-btn"'); });
+  assert.ok(navPages.length >= 5);
+  navPages.forEach(function (file) {
+    const html = read(file);
+    const bootstrap = html.indexOf("document.documentElement.classList.replace('no-js', 'js')");
+    const stylesheet = html.indexOf('rel="stylesheet"');
+    assert.ok(bootstrap >= 0 && stylesheet > bootstrap, `early JS class bootstrap missing from ${file}`);
+  });
+  const css = read("tailwind.input.css");
+  assert.match(css, /\.no-js \.material-symbols-outlined[\s\S]*?visibility:\s*hidden/);
+  assert.match(css, /\.js:not\(\.icons-ready\) \.material-symbols-outlined[\s\S]*?visibility:\s*hidden/);
 });
 
 test("projects without a cover use the existing site social-preview image", function () {

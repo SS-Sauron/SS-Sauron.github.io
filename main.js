@@ -3,6 +3,12 @@
   if (root.dataset.portfolioInitialized === 'true') return;
   root.dataset.portfolioInitialized = 'true';
 
+  if (document.fonts && typeof document.fonts.load === 'function') {
+    document.fonts.load('400 16px "Material Symbols Outlined"')
+      .then(function () { root.classList.add('icons-ready'); })
+      .catch(function () {});
+  }
+
   const menuButton = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   const menuIcon = document.getElementById('mobile-menu-icon');
