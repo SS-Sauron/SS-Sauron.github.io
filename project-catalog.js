@@ -548,7 +548,13 @@
         presentation: "archive",
         image: "assets/projects/old-snacks-photos/images/university-snack-memory.webp",
         cardImage: "assets/projects/old-snacks-photos/images/old-snacks-photos-card.webp",
-        imageAlt: "A packaged savory snack and dessert photographed during university days."
+        imageAlt: "A packaged savory snack and dessert photographed during university days.",
+        resources: [
+          {
+            label: "View the full snack photo gallery on Google Drive",
+            url: "https://drive.google.com/drive/u/0/folders/1A9N7bCDXHXPM9Gnil5PI0q7YfjQafk08"
+          }
+        ]
       },
       {
         id: "military-days-photo",
