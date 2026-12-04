@@ -69,7 +69,7 @@ All published image copies are WebP with EXIF metadata removed.
 - `files/advanceStartWorkV2.py` → Code, Firmware & OS Mods / Work Launcher. It depends on local configuration and environment credentials.
 - `files/Quote Distributer code.gs` → Code, Firmware & OS Mods / Quote Distributor. It is configured for personal spreadsheets and should remain private.
 - `files/intelligence-report-template-library.pdf` → Spreadsheets, Tools & Guides / Third-party Intelligence Templates. The file names an external publisher and is not redistributed.
-- `images/Cool guy.jpg` remains in `_INBOX` until its source and intended project are known.
+- `images/Cool guy.jpg` was previously held without source or project context; it is not present in the current `_INBOX` inventory.
 
 All inbox originals remain unchanged. The website links only to reviewed derivatives.
 
