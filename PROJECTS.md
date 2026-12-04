@@ -1,15 +1,19 @@
 # Project catalog workflow
 
-project-catalog.js is the public source of truth for project titles, categories, summaries, tags, and optional cover images. Both index.html and landing_page_projects.html read it, so the home-page collection links and project cards stay in sync.
+`project-catalog.js` is the single content source for the project index. The build reads it to generate the homepage collection links, the featured and full project lists, the category filter buttons, a static detail page for each project, and the directory used by older project links.
+
+The generated project cards and detail pages are plain HTML. They remain readable and navigable without JavaScript. `main.js` only enhances the category filters, mobile navigation, and redirects old `project-detail.html?id=...` links to the new static pages.
 
 ## Add or update an entry
 
-Edit the matching record in project-catalog.js or add a new record using one of the five category IDs already defined there. Give each project a stable lowercase id, title, subsection, kind, summary, tags, and a Material Symbols icon. Every catalog card links to its project detail page. Add image and imageAlt when a public cover is ready. Add resources as an array of public file links when you have reviewed them. Spreadsheet and document resources should be sanitized public copies with private sample inputs, identifiers, and metadata removed.
+Edit `project-catalog.js`. Give each project a stable lowercase id, title, category id, subsection, kind, description, tags, and icon. Keep descriptions factual and use the kind and optional `presentation` value to distinguish guides, builds, experiments, repair attempts, photo records, and archives. Use `featured: true` only for projects selected for the short featured section; every project still appears in the full catalog.
 
-Run npm run build after changing catalog data. It regenerates the static HTML fallback from the shared catalog and rebuilds the stylesheet. Commit the catalog, generated HTML, and CSS together.
+Add an `image` and accurate `imageAlt` when a public cover is ready. Use an empty `imageAlt` only for a decorative image. Add public resources with clear labels and repository-relative paths. Use `download: true` only for downloadable local files. External links open in a new tab with safe `rel` attributes and are labeled accordingly.
 
-## Add a project image
+Run `npm run build` after changing catalog data. The build checks category and project IDs, image dimensions, image alt text, local resources, and download targets before generating the pages. It also rebuilds `styles.css`. Do not edit generated project cards or files under `project-details/` directly; change the catalog or `project-details-template.html`, then rebuild. Commit the catalog, generated HTML, CSS, and any public assets together.
 
-Create assets/projects/<project-id>/, add a web-ready image, then set image to its relative path from the website root and write an accurate imageAlt. Add reviewed downloadable files to resources using relative paths. See assets/projects/README.md.
+## Add a project image or file
 
-Do not copy the local Personal projects staging folder wholesale into the public website repository. Publish only selected descriptions and media that are ready to be public.
+Create `assets/projects/<project-id>/`, add the reviewed web-ready image or file, then reference it from the matching catalog entry. The build reads image dimensions from the actual asset and writes them to the generated `<img>` element. See [assets/projects/README.md](assets/projects/README.md).
+
+Do not copy the local `Personal projects` staging folder wholesale into the public website repository. Publish only selected descriptions and media that are ready to be public.

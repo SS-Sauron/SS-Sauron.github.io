@@ -53,7 +53,7 @@
       <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="timeline.html">Timeline</a>
     </nav>
     <div class="flex items-center gap-2 shrink-0">
-      <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
+      <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
         <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
         <span>CV / Resume</span>
       </a>
@@ -68,6 +68,7 @@
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
     <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="landing_page_projects.html" aria-current="page">Projects</a>
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="timeline.html">Timeline</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer">CV / Resume (PDF)</a>
   </nav>
 </header>
 <!-- END: Top Navigation Bar -->
@@ -85,18 +86,83 @@
         </p>
       </div>
 
-      <div class="project-filter-bar mt-9" data-project-filters hidden>
-        <div class="project-filter-list" role="group" aria-label="Filter projects by collection" data-project-filter-list>
-          <button class="project-filter-button" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+      <section class="project-featured-section mt-10 sm:mt-12" aria-labelledby="featured-projects-title" data-featured-projects>
+        <div class="project-section-heading">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">A small selection</p>
+            <h2 id="featured-projects-title" class="font-display font-bold text-2xl sm:text-3xl text-ink-primary mt-2">Featured projects</h2>
+          </div>
+          <p class="text-sm text-ink-secondary leading-relaxed">Examples spanning a reusable workbook, a documented PC build, and network reference materials.</p>
         </div>
-      </div>
+        <ul class="project-featured-grid" aria-label="Featured projects">
+          <!-- FEATURED_PROJECTS_START -->
+        <li class="project-feature-item">
+          <article class="project-feature-card">
+            <img class="project-feature-image" src="assets/projects/roi-sheet/images/roi-calculators-cover.webp" alt="Illustrated return-on-investment calculator graphic with investment, sales, and return symbols." width="1400" height="1050" loading="lazy" decoding="async">
+            <div class="project-feature-copy">
+              <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+              <h3><a href="project-details/roi-sheet.html">ROI Sheet</a></h3>
+              <p class="project-feature-kind project-kind">Spreadsheet calculator</p>
+              <a class="project-card-link" href="project-details/roi-sheet.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="project-feature-item">
+          <article class="project-feature-card">
+            <img class="project-feature-image" src="assets/projects/network-utilities-notes/images/network-utilities.webp" alt="Networking hardware and an Ethernet connector with a blank label." width="1400" height="1050" loading="lazy" decoding="async">
+            <div class="project-feature-copy">
+              <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
+              <h3><a href="project-details/network-utilities-notes.html">Network Utilities &amp; Notes</a></h3>
+              <p class="project-feature-kind project-kind">Technical references</p>
+              <a class="project-card-link" href="project-details/network-utilities-notes.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="project-feature-item">
+          <article class="project-feature-card">
+            <img class="project-feature-image" src="assets/projects/personal-pc-build/images/bios-update.webp" alt="Custom RGB desktop PC beside a monitor showing a BIOS update in progress." width="1440" height="1080" loading="lazy" decoding="async">
+            <div class="project-feature-copy">
+              <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
+              <h3><a href="project-details/personal-pc-build.html">Personal PC Build</a></h3>
+              <p class="project-feature-kind project-kind">Custom workstation</p>
+              <a class="project-card-link" href="project-details/personal-pc-build.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </article>
+        </li>
+<!-- FEATURED_PROJECTS_END -->
+        </ul>
+      </section>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 mt-5 mb-6">
-        <p class="font-mono text-xs text-ink-muted" data-project-status aria-live="polite">28 projects across 5 collections</p>
-        <p class="font-mono text-[10px] text-ink-muted">Open a card to read its summary and see available project materials.</p>
-      </div>
+      <section class="project-catalog-section mt-12 sm:mt-16" aria-labelledby="all-projects-title">
+        <div class="project-section-heading project-section-heading--catalog">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-teal-hover">Full catalog</p>
+            <h2 id="all-projects-title" class="font-display font-bold text-2xl sm:text-3xl text-ink-primary mt-2">All projects</h2>
+          </div>
+          <p class="text-sm text-ink-secondary leading-relaxed">Open a project for its overview, type, focus areas, images, and available materials.</p>
+        </div>
 
-      <ol class="project-card-list" id="project-list" aria-label="Selected projects" data-project-list>
+        <div class="project-filter-bar mt-5" data-project-filters hidden>
+          <div class="project-filter-list" role="group" aria-label="Filter projects by collection" data-project-filter-list>
+            <!-- PROJECT_FILTERS_START -->
+<button class="project-filter-button" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+          <button class="project-filter-button" type="button" data-project-filter="spreadsheets-tools-guides" aria-pressed="false">Spreadsheets, Tools &amp; Guides</button>
+          <button class="project-filter-button" type="button" data-project-filter="hardware-tinkering-mods" aria-pressed="false">Hardware, Tinkering &amp; Mods</button>
+          <button class="project-filter-button" type="button" data-project-filter="code-firmware-os-mods" aria-pressed="false">Code, Firmware &amp; OS Mods</button>
+          <button class="project-filter-button" type="button" data-project-filter="sketchbook-visual-notes" aria-pressed="false">Sketchbook &amp; Visual Notes</button>
+          <button class="project-filter-button" type="button" data-project-filter="archives-curated-lists" aria-pressed="false">Archives &amp; Curated Lists</button>
+<!-- PROJECT_FILTERS_END -->
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 mb-6">
+          <p class="font-mono text-xs text-ink-muted" data-project-status role="status" aria-live="polite" aria-atomic="true"><!-- PROJECT_STATUS_START -->
+All 28 projects are listed below. Collection filters require JavaScript.
+<!-- PROJECT_STATUS_END --></p>
+          <noscript><p class="font-mono text-[10px] text-ink-muted">All project cards and detail links remain available without JavaScript.</p></noscript>
+        </div>
+
+        <ol class="project-card-list" id="project-list" aria-label="All projects" data-project-list>
         <!-- PROJECT_CARDS_START -->
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
           <article class="project-card">
@@ -105,17 +171,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Financial Tools · Spreadsheet calculator</span>
               </div>
-              <h2><a href="project-detail.html?id=roi-sheet">ROI Sheet</a></h2>
+              <h2><a href="project-details/roi-sheet.html">ROI Sheet</a></h2>
               <p>A multi-calculator workbook for estimating stock buy/sell profit and percentage gain, dividends, net asset value, target sale price, and investment-fund scenarios. It opens with blank transactions and zero-default editable yield and fee assumptions.</p>
               <div class="project-tags"><span>ROI</span><span>Cost planning</span><span>Profitability</span></div>
-              <a class="project-card-link" href="project-detail.html?id=roi-sheet">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/roi-sheet.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="ROI Sheet project image">
-              <img class="project-art-image" src="assets/projects/roi-sheet/images/roi-calculators-cover.webp" alt="Illustrated return-on-investment calculator graphic with investment, sales, and return symbols." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">monitoring</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/roi-sheet/images/roi-calculators-cover.webp" alt="Illustrated return-on-investment calculator graphic with investment, sales, and return symbols." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -125,17 +189,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Financial Tools · E-commerce calculator</span>
               </div>
-              <h2><a href="project-detail.html?id=amazon-sheet">Amazon Sheet</a></h2>
+              <h2><a href="project-details/amazon-sheet.html">Amazon Sheet</a></h2>
               <p>A pricing and unit-economics workbook for product sourcing and reselling, including Amazon FBA and FBM fees and profitability scenarios.</p>
               <div class="project-tags"><span>Amazon FBA / FBM</span><span>Pricing</span><span>Unit economics</span></div>
-              <a class="project-card-link" href="project-detail.html?id=amazon-sheet">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/amazon-sheet.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Amazon Sheet project image">
-              <img class="project-art-image" src="assets/projects/amazon-sheet/images/amazon-sheet-cover.webp" alt="Graphic titled Amazon Product Listing showing a spreadsheet on a desktop computer." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">calculate</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/amazon-sheet/images/amazon-sheet-cover.webp" alt="Graphic titled Amazon Product Listing showing a spreadsheet on a desktop computer." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -145,17 +207,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Financial Tools · Amortization workbook</span>
               </div>
-              <h2><a href="project-detail.html?id=personal-loan-calculator">Personal Loan Calculator</a></h2>
+              <h2><a href="project-details/personal-loan-calculator.html">Personal Loan Calculator</a></h2>
               <p>An amortization workbook for estimating scheduled payments, tracking principal and interest, and comparing the effect of additional payments.</p>
               <div class="project-tags"><span>Amortization</span><span>Payment scenarios</span><span>Excel</span></div>
-              <a class="project-card-link" href="project-detail.html?id=personal-loan-calculator">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/personal-loan-calculator.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Personal Loan Calculator project image">
-              <img class="project-art-image" src="assets/projects/personal-loan-calculator/images/loan-calculator.webp" alt="Illustration of a calculator and banknotes, representing loan calculations." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">payments</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/personal-loan-calculator/images/loan-calculator.webp" alt="Illustration of a calculator and banknotes, representing loan calculations." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -165,17 +225,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Financial References · Personal reference guide</span>
               </div>
-              <h2><a href="project-detail.html?id=credit-card-reference-guide">Credit Card Reference Guide</a></h2>
+              <h2><a href="project-details/credit-card-reference-guide.html">Credit Card Reference Guide</a></h2>
               <p>A plain-language guide to billing cycles, statement balances, fees, and installment plans, with worked EGP examples and notes to check current bank terms.</p>
               <div class="project-tags"><span>Credit cards</span><span>Egypt</span><span>Financial literacy</span></div>
-              <a class="project-card-link" href="project-detail.html?id=credit-card-reference-guide">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/credit-card-reference-guide.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Credit Card Reference Guide project image">
-              <img class="project-art-image" src="assets/projects/credit-card-reference-guide/images/credit-card-reference.webp" alt="Generic credit-card illustration with placeholder account details." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">credit_card</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/credit-card-reference-guide/images/credit-card-reference.webp" alt="Generic credit-card illustration with placeholder account details." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -185,17 +243,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Common Problems &amp; Troubleshooting · Technical guide</span>
               </div>
-              <h2><a href="project-detail.html?id=printer-troubleshooting-guide">Printer Troubleshooting Guide</a></h2>
+              <h2><a href="project-details/printer-troubleshooting-guide.html">Printer Troubleshooting Guide</a></h2>
               <p>Step-by-step diagnostic and resolution notes for common printer hardware, driver, USB, Wi-Fi, Ethernet, and sharing issues.</p>
               <div class="project-tags"><span>Printer setup</span><span>Connectivity</span><span>Troubleshooting</span></div>
-              <a class="project-card-link" href="project-detail.html?id=printer-troubleshooting-guide">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/printer-troubleshooting-guide.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Printer Troubleshooting Guide project image">
-              <img class="project-art-image" src="assets/projects/printer-troubleshooting-guide/images/printer-guide.webp" alt="Illustration of a desktop printer with repair tools." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">print</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/printer-troubleshooting-guide/images/printer-guide.webp" alt="Illustration of a desktop printer with repair tools." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -205,17 +261,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Office Guides &amp; Templates · Blank document template</span>
               </div>
-              <h2><a href="project-detail.html?id=personal-info-template">Personal Info Template</a></h2>
+              <h2><a href="project-details/personal-info-template.html">Personal Info Template</a></h2>
               <p>A reusable blank form for organizing profile details, preferences, appearance notes, and personality traits.</p>
               <div class="project-tags"><span>Word template</span><span>Personal organization</span><span>Profile notes</span></div>
-              <a class="project-card-link" href="project-detail.html?id=personal-info-template">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/personal-info-template.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Personal Info Template project image">
-              <img class="project-art-image" src="assets/projects/personal-info-template/images/personal-info-template.webp" alt="Illustration about protecting sensitive personal information." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">person</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/personal-info-template/images/personal-info-template.webp" alt="Illustration about protecting sensitive personal information." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -225,17 +279,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Everyday Guides · Interactive recipe</span>
               </div>
-              <h2><a href="project-detail.html?id=homemade-milk-guide">Creamy Homemade Milk Guide</a></h2>
+              <h2><a href="project-details/homemade-milk-guide.html">Creamy Homemade Milk Guide</a></h2>
               <p>A step-by-step milk-powder recipe with adjustable servings, ingredient quantities, preparation notes, and a rest timer.</p>
               <div class="project-tags"><span>Recipe</span><span>Serving calculator</span><span>Kitchen guide</span></div>
-              <a class="project-card-link" href="project-detail.html?id=homemade-milk-guide">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/homemade-milk-guide.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Creamy Homemade Milk Guide project image">
-              <img class="project-art-image" src="assets/projects/homemade-milk-guide/images/milk-cow.webp" alt="Several cows standing together in a grassy field." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">local_cafe</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/homemade-milk-guide/images/milk-cow.webp" alt="Several cows standing together in a grassy field." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -245,17 +297,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Everyday Guides · Training reference</span>
               </div>
-              <h2><a href="project-detail.html?id=insurance-basics-101">Auto Insurance Basics 101</a></h2>
+              <h2><a href="project-details/insurance-basics-101.html">Auto Insurance Basics 101</a></h2>
               <p>U.S.-focused training notes on auto policy structure, common coverage terms, cancellation, and discount examples. Laws and policy terms vary, so check current state guidance and the policy contract.</p>
               <div class="project-tags"><span>Insurance</span><span>Training notes</span><span>United States</span></div>
-              <a class="project-card-link" href="project-detail.html?id=insurance-basics-101">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/insurance-basics-101.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Auto Insurance Basics 101 project image">
-              <img class="project-art-image" src="assets/projects/insurance-basics-101/images/auto-insurance.webp" alt="Illustration titled Auto Insurance Basics, showing a car, a shield, and two people." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">policy</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/insurance-basics-101/images/auto-insurance.webp" alt="Illustration titled Auto Insurance Basics, showing a car, a shield, and two people." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -265,17 +315,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Network &amp; Trackers · Technical references</span>
               </div>
-              <h2><a href="project-detail.html?id=network-utilities-notes">Network Utilities &amp; Notes</a></h2>
+              <h2><a href="project-details/network-utilities-notes.html">Network Utilities &amp; Notes</a></h2>
               <p>A collection of practical setup notes and configuration references: wireless analysis, adapter and signal guides, authorized security lab planning, Hashcat safety, and Wireshark deauthentication detection.</p>
               <div class="project-tags"><span>Wireless analysis</span><span>Linux tools</span><span>Security references</span></div>
-              <a class="project-card-link" href="project-detail.html?id=network-utilities-notes">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/network-utilities-notes.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Network Utilities &amp; Notes project image">
-              <img class="project-art-image" src="assets/projects/network-utilities-notes/images/network-utilities.webp" alt="Networking hardware and an Ethernet connector with a blank label." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">wifi_tethering</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/network-utilities-notes/images/network-utilities.webp" alt="Networking hardware and an Ethernet connector with a blank label." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -285,17 +333,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Network &amp; Trackers · Home networking guide</span>
               </div>
-              <h2><a href="project-detail.html?id=wake-on-wan-guide">Wake-on-WAN Guide</a></h2>
+              <h2><a href="project-details/wake-on-wan-guide.html">Wake-on-WAN Guide</a></h2>
               <p>A guide to waking a computer remotely, comparing router-based, relay, and hybrid approaches alongside their setup trade-offs.</p>
               <div class="project-tags"><span>Wake-on-LAN</span><span>Home networking</span><span>ESP32 relay</span></div>
-              <a class="project-card-link" href="project-detail.html?id=wake-on-wan-guide">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/wake-on-wan-guide.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Wake-on-WAN Guide project image">
-              <img class="project-art-image" src="assets/projects/wake-on-wan-guide/images/esp32-board.webp" alt="ESP32 development board connected to jumper wires and a breadboard." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">router</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/wake-on-wan-guide/images/esp32-board.webp" alt="ESP32 development board connected to jumper wires and a breadboard." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -305,17 +351,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Operations &amp; Workflow Guides · Communication toolkit</span>
               </div>
-              <h2><a href="project-detail.html?id=supplier-communication-toolkit">Supplier Communication Toolkit</a></h2>
+              <h2><a href="project-details/supplier-communication-toolkit.html">Supplier Communication Toolkit</a></h2>
               <p>Reusable message templates and decision notes for supplier inquiries, sampling, pricing discussions, and order confirmation.</p>
               <div class="project-tags"><span>Supplier communication</span><span>Sourcing</span><span>Templates</span></div>
-              <a class="project-card-link" href="project-detail.html?id=supplier-communication-toolkit">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/supplier-communication-toolkit.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Supplier Communication Toolkit project image">
-              <img class="project-art-image" src="assets/projects/supplier-communication-toolkit/images/supplier-communication.webp" alt="Illustration of a supplier and customer shaking hands, surrounded by words about trust and quality." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">inventory_2</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/supplier-communication-toolkit/images/supplier-communication.webp" alt="Illustration of a supplier and customer shaking hands, surrounded by words about trust and quality." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -325,17 +369,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Operations &amp; Workflow Guides · Reference guides</span>
               </div>
-              <h2><a href="project-detail.html?id=logistics-reference-guides">Logistics Reference Guides</a></h2>
+              <h2><a href="project-details/logistics-reference-guides.html">Logistics Reference Guides</a></h2>
               <p>Quick references for shipping terminology, email abbreviations, industry organizations, and Egypt-specific logistics authorities.</p>
               <div class="project-tags"><span>Shipping</span><span>Reference</span><span>English &amp; Arabic</span></div>
-              <a class="project-card-link" href="project-detail.html?id=logistics-reference-guides">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/logistics-reference-guides.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Logistics Reference Guides project image">
-              <img class="project-art-image" src="assets/projects/logistics-reference-guides/images/logistics-reference-guides.webp" alt="Road freight trucks and an aircraft representing logistics." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">local_shipping</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/logistics-reference-guides/images/logistics-reference-guides.webp" alt="Road freight trucks and an aircraft representing logistics." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="spreadsheets-tools-guides">
@@ -345,17 +387,15 @@
                 <span class="project-category-label">Spreadsheets, Tools &amp; Guides</span>
                 <span class="project-kind">Network &amp; Trackers · Learning plan</span>
               </div>
-              <h2><a href="project-detail.html?id=ethical-hacking-lab-plan">Ethical Hacking Lab Plan</a></h2>
+              <h2><a href="project-details/ethical-hacking-lab-plan.html">Ethical Hacking Lab Plan</a></h2>
               <p>A phased home-lab study plan covering networking foundations, Linux, wireless analysis, web security, and defensive detection, with an emphasis on authorized learning.</p>
               <div class="project-tags"><span>Home lab</span><span>Network security</span><span>Learning plan</span></div>
-              <a class="project-card-link" href="project-detail.html?id=ethical-hacking-lab-plan">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/ethical-hacking-lab-plan.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--spreadsheets-tools-guides has-image" aria-label="Ethical Hacking Lab Plan project image">
-              <img class="project-art-image" src="assets/projects/ethical-hacking-lab-plan/images/ethical-hacking-lab-plan.webp" alt="Illustration of a person reviewing cybersecurity practices on a laptop." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">radar</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--spreadsheets-tools-guides has-image">
+  <img class="project-art-image" src="assets/projects/ethical-hacking-lab-plan/images/ethical-hacking-lab-plan.webp" alt="Illustration of a person reviewing cybersecurity practices on a laptop." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -365,17 +405,15 @@
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
                 <span class="project-kind">Hardware Builds &amp; Salvage · DIY mechanism</span>
               </div>
-              <h2><a href="project-detail.html?id=phone-jiggler">Phone Jiggler</a></h2>
+              <h2><a href="project-details/phone-jiggler.html">Phone Jiggler</a></h2>
               <p>A homemade cardboard-and-motor mechanism designed to keep a phone&#39;s touch surface active through repeated movement.</p>
               <div class="project-tags"><span>DIY build</span><span>Phone accessory</span><span>Prototype</span></div>
-              <a class="project-card-link" href="project-detail.html?id=phone-jiggler">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/phone-jiggler.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="Phone Jiggler project image">
-              <img class="project-art-image" src="assets/projects/phone-jiggler/images/phone-jiggler.webp" alt="Handmade cardboard phone-jiggler mechanism assembled from repurposed packaging." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">smartphone</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/phone-jiggler/images/phone-jiggler.webp" alt="Handmade cardboard phone-jiggler mechanism assembled from repurposed packaging." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -385,17 +423,15 @@
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
                 <span class="project-kind">Hardware Builds &amp; Salvage · Custom workstation</span>
               </div>
-              <h2><a href="project-detail.html?id=personal-pc-build">Personal PC Build</a></h2>
+              <h2><a href="project-details/personal-pc-build.html">Personal PC Build</a></h2>
               <p>A custom desktop workstation build documenting component selection, assembly, and hardware configuration.</p>
               <div class="project-tags"><span>PC hardware</span><span>Assembly</span><span>Workstation</span></div>
-              <a class="project-card-link" href="project-detail.html?id=personal-pc-build">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/personal-pc-build.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="Personal PC Build project image">
-              <img class="project-art-image" src="assets/projects/personal-pc-build/images/bios-update.webp" alt="Custom RGB desktop PC beside a monitor showing a BIOS update in progress." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">computer</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/personal-pc-build/images/bios-update.webp" alt="Custom RGB desktop PC beside a monitor showing a BIOS update in progress." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -405,17 +441,15 @@
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
                 <span class="project-kind">Repurposing &amp; Repair · Hardware repurposing</span>
               </div>
-              <h2><a href="project-detail.html?id=old-laptop-as-server">Old Laptop as a Server</a></h2>
+              <h2><a href="project-details/old-laptop-as-server.html">Old Laptop as a Server</a></h2>
               <p>A retired laptop repurposed as a Linux home server, documented with a status-screen photo sanitized for privacy.</p>
               <div class="project-tags"><span>Laptop</span><span>Reuse</span><span>Home server</span></div>
-              <a class="project-card-link" href="project-detail.html?id=old-laptop-as-server">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/old-laptop-as-server.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="Old Laptop as a Server project image">
-              <img class="project-art-image" src="assets/projects/old-laptop-as-server/images/old-laptop-server-sanitized.webp" alt="Retired laptop used as a Linux home server, with its terminal display blurred to hide network details." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">laptop</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/old-laptop-as-server/images/old-laptop-server-sanitized.webp" alt="Retired laptop used as a Linux home server, with its terminal display blurred to hide network details." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -423,19 +457,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
-                <span class="project-kind">Repurposing &amp; Repair · Maintenance photo record</span>
+                <span class="project-kind project-kind--record">Repurposing &amp; Repair · Maintenance photo record</span>
               </div>
-              <h2><a href="project-detail.html?id=laptop-cleaning">Laptop Cleaning</a></h2>
+              <h2><a href="project-details/laptop-cleaning.html">Laptop Cleaning</a></h2>
               <p>Photo documentation of a laptop opened for internal cleaning and inspection.</p>
               <div class="project-tags"><span>Laptop maintenance</span><span>Disassembly</span><span>Cleaning</span></div>
-              <a class="project-card-link" href="project-detail.html?id=laptop-cleaning">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/laptop-cleaning.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="Laptop Cleaning project image">
-              <img class="project-art-image" src="assets/projects/laptop-cleaning/images/laptop-cleaning.webp" alt="Laptop opened on a work surface to show its internal components during cleaning and inspection." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">laptop_chromebook</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/laptop-cleaning/images/laptop-cleaning.webp" alt="Laptop opened on a work surface to show its internal components during cleaning and inspection." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -443,19 +475,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
-                <span class="project-kind">Repurposing &amp; Repair · Repair attempt</span>
+                <span class="project-kind project-kind--attempt">Repurposing &amp; Repair · Repair attempt</span>
               </div>
-              <h2><a href="project-detail.html?id=led-bulb-teardown">LED Bulb Teardown</a></h2>
+              <h2><a href="project-details/led-bulb-teardown.html">LED Bulb Teardown</a></h2>
               <p>A small hardware repair attempt documenting an LED bulb opened for inspection of its LED array and internal driver board.</p>
               <div class="project-tags"><span>LED lighting</span><span>Teardown</span><span>Hardware repair</span></div>
-              <a class="project-card-link" href="project-detail.html?id=led-bulb-teardown">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/led-bulb-teardown.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="LED Bulb Teardown project image">
-              <img class="project-art-image" src="assets/projects/led-bulb-teardown/images/led-bulb-teardown.webp" alt="An intact LED bulb beside its opened housing and exposed LED array." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">lightbulb</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/led-bulb-teardown/images/led-bulb-teardown.webp" alt="An intact LED bulb beside its opened housing and exposed LED array." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="hardware-tinkering-mods">
@@ -463,19 +493,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Hardware, Tinkering &amp; Mods</span>
-                <span class="project-kind">Repurposing &amp; Repair · Electronics inspection</span>
+                <span class="project-kind project-kind--record">Repurposing &amp; Repair · Electronics inspection</span>
               </div>
-              <h2><a href="project-detail.html?id=soundcore-r50i-pcb-inspection">Soundcore R50i PCB Inspection</a></h2>
+              <h2><a href="project-details/soundcore-r50i-pcb-inspection.html">Soundcore R50i PCB Inspection</a></h2>
               <p>A close-up inspection record of the Soundcore R50i charging-case circuit board and USB connector; no repair outcome is claimed.</p>
               <div class="project-tags"><span>PCB</span><span>Electronics</span><span>Inspection</span></div>
-              <a class="project-card-link" href="project-detail.html?id=soundcore-r50i-pcb-inspection">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/soundcore-r50i-pcb-inspection.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--hardware-tinkering-mods has-image" aria-label="Soundcore R50i PCB Inspection project image">
-              <img class="project-art-image" src="assets/projects/soundcore-r50i-pcb-inspection/images/board-detail.webp" alt="Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">memory</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--hardware-tinkering-mods has-image">
+  <img class="project-art-image" src="assets/projects/soundcore-r50i-pcb-inspection/images/board-detail.webp" alt="Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
@@ -485,17 +513,15 @@
                 <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
                 <span class="project-kind">Software &amp; UI Components · Code collection</span>
               </div>
-              <h2><a href="project-detail.html?id=github-repositories">GitHub Repositories</a></h2>
+              <h2><a href="project-details/github-repositories.html">GitHub Repositories</a></h2>
               <p>A curated entry point for personal repositories, open-source scripts, automation tools, and software experiments.</p>
               <div class="project-tags"><span>GitHub</span><span>Open source</span><span>Automation</span></div>
-              <a class="project-card-link" href="project-detail.html?id=github-repositories">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-              <a class="project-card-external-link" href="https://github.com/SS-Sauron" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+              <a class="project-card-link" href="project-details/github-repositories.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-external-link" href="https://github.com/SS-Sauron" target="_blank" rel="noopener noreferrer">View GitHub profile <span class="project-link-context">(opens in a new tab)</span></a>
             </div>
-            <figure class="project-art project-art--code-firmware-os-mods has-image" aria-label="GitHub Repositories project image">
-              <img class="project-art-image" src="assets/projects/github-repositories/images/github-repositories.webp" alt="Illustration of a GitHub code repository and developer tools." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">code</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--code-firmware-os-mods has-image">
+  <img class="project-art-image" src="assets/projects/github-repositories/images/github-repositories.webp" alt="Illustration of a GitHub code repository and developer tools." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
@@ -503,19 +529,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
-                <span class="project-kind">Email &amp; Spreadsheet Automation · Google Apps Script prototype</span>
+                <span class="project-kind project-kind--prototype">Email &amp; Spreadsheet Automation · Google Apps Script prototype</span>
               </div>
-              <h2><a href="project-detail.html?id=tracking-pixel">Tracking Pixel</a></h2>
+              <h2><a href="project-details/tracking-pixel.html">Tracking Pixel</a></h2>
               <p>An email analytics prototype that records image-fetch and link-click events in Google Sheets, with duplicate suppression and bot filtering.</p>
               <div class="project-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Email analytics</span></div>
-              <a class="project-card-link" href="project-detail.html?id=tracking-pixel">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/tracking-pixel.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--code-firmware-os-mods has-image" aria-label="Tracking Pixel project image">
-              <img class="project-art-image" src="assets/projects/tracking-pixel/images/tracking-pixel.webp" alt="Simple illustration of an email tracking pixel and eye icon." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">track_changes</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--code-firmware-os-mods has-image">
+  <img class="project-art-image" src="assets/projects/tracking-pixel/images/tracking-pixel.webp" alt="Simple illustration of an email tracking pixel and eye icon." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="code-firmware-os-mods">
@@ -525,17 +549,15 @@
                 <span class="project-category-label">Code, Firmware &amp; OS Mods</span>
                 <span class="project-kind">Systems &amp; Custom Firmware · Mobile systems project</span>
               </div>
-              <h2><a href="project-detail.html?id=custom-phone-os-flashing">Custom Phone OS Flashing</a></h2>
+              <h2><a href="project-details/custom-phone-os-flashing.html">Custom Phone OS Flashing</a></h2>
               <p>A device-software project covering bootloader unlocking and custom Android ROM installation on legacy phones.</p>
               <div class="project-tags"><span>Android</span><span>Custom ROM</span><span>Device setup</span></div>
-              <a class="project-card-link" href="project-detail.html?id=custom-phone-os-flashing">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/custom-phone-os-flashing.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--code-firmware-os-mods has-image" aria-label="Custom Phone OS Flashing project image">
-              <img class="project-art-image" src="assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp" alt="Smartphone displaying a system setup screen against a world map." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">smartphone</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--code-firmware-os-mods has-image">
+  <img class="project-art-image" src="assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp" alt="Smartphone displaying a system setup screen against a world map." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
@@ -545,17 +567,15 @@
                 <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
                 <span class="project-kind">Illustrated Bilingual Reference Charts · English &amp; Arabic chart</span>
               </div>
-              <h2><a href="project-detail.html?id=solar-system-milky-way-diagram">Solar System &amp; Milky Way Diagram</a></h2>
+              <h2><a href="project-details/solar-system-milky-way-diagram.html">Solar System &amp; Milky Way Diagram</a></h2>
               <p>A hand-drawn astronomy map of the Sun, planets, the Moon, Io, Europa, Ganymede, Callisto, Titan, and Rhea; the Asteroid and Kuiper belts; Ceres, Pluto, Makemake, and Eris; comets; and an annotated solar orbital velocity of 70,000 km/hr.</p>
               <div class="project-tags"><span>Astronomy</span><span>Bilingual reference</span><span>Hand-drawn</span></div>
-              <a class="project-card-link" href="project-detail.html?id=solar-system-milky-way-diagram">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/solar-system-milky-way-diagram.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--sketchbook-visual-notes has-image" aria-label="Solar System &amp; Milky Way Diagram project image">
-              <img class="project-art-image" src="assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-cover.webp" alt="Photograph of a hand-drawn solar system and astronomy reference chart." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">public</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--sketchbook-visual-notes has-image">
+  <img class="project-art-image" src="assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-cover.webp" alt="Photograph of a hand-drawn solar system and astronomy reference chart." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
@@ -565,17 +585,15 @@
                 <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
                 <span class="project-kind">Illustrated Bilingual Reference Charts · English &amp; Arabic chart</span>
               </div>
-              <h2><a href="project-detail.html?id=electrical-plugs-sockets-guide">International Electrical Plugs &amp; Sockets Guide</a></h2>
+              <h2><a href="project-details/electrical-plugs-sockets-guide.html">International Electrical Plugs &amp; Sockets Guide</a></h2>
               <p>A technical comparison of plug types A, B, C, E, F, and G, regional usage, 100–120V and 220–240V ranges, grounding, fuse safety, and amperage warnings.</p>
               <div class="project-tags"><span>Electrical safety</span><span>Type A–G</span><span>English &amp; Arabic</span></div>
-              <a class="project-card-link" href="project-detail.html?id=electrical-plugs-sockets-guide">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/electrical-plugs-sockets-guide.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--sketchbook-visual-notes has-image" aria-label="International Electrical Plugs &amp; Sockets Guide project image">
-              <img class="project-art-image" src="assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart.webp" alt="Photograph of a hand-drawn bilingual electrical plug and socket chart." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">electrical_services</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--sketchbook-visual-notes has-image">
+  <img class="project-art-image" src="assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart.webp" alt="Photograph of a hand-drawn bilingual electrical plug and socket chart." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="sketchbook-visual-notes">
@@ -585,17 +603,15 @@
                 <span class="project-category-label">Sketchbook &amp; Visual Notes</span>
                 <span class="project-kind">Illustrated Bilingual Reference Charts · Cipher reference</span>
               </div>
-              <h2><a href="project-detail.html?id=morse-code-pigpen-reference">Morse Code &amp; Pigpen Cipher Reference</a></h2>
+              <h2><a href="project-details/morse-code-pigpen-reference.html">Morse Code &amp; Pigpen Cipher Reference</a></h2>
               <p>A hand-drawn lookup chart for Morse code letters, numbers, and punctuation alongside grid-based Pigpen cipher keys.</p>
               <div class="project-tags"><span>Morse code</span><span>Pigpen cipher</span><span>Reference chart</span></div>
-              <a class="project-card-link" href="project-detail.html?id=morse-code-pigpen-reference">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/morse-code-pigpen-reference.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--sketchbook-visual-notes has-image" aria-label="Morse Code &amp; Pigpen Cipher Reference project image">
-              <img class="project-art-image" src="assets/projects/morse-code-pigpen-reference/images/morse-pigpen-cover.webp" alt="Photograph of handwritten Morse code and Pigpen cipher reference notes." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">key</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--sketchbook-visual-notes has-image">
+  <img class="project-art-image" src="assets/projects/morse-code-pigpen-reference/images/morse-pigpen-cover.webp" alt="Photograph of handwritten Morse code and Pigpen cipher reference notes." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="archives-curated-lists">
@@ -603,19 +619,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Archives &amp; Curated Lists</span>
-                <span class="project-kind">Personal Archives · Nostalgia collection</span>
+                <span class="project-kind project-kind--archive">Personal Archives · Nostalgia collection</span>
               </div>
-              <h2><a href="project-detail.html?id=old-snacks-photos">Old Snacks Photos</a></h2>
+              <h2><a href="project-details/old-snacks-photos.html">Old Snacks Photos</a></h2>
               <p>A visual archive preserving packaging, memories, and notes about classic snacks.</p>
               <div class="project-tags"><span>Photos</span><span>Nostalgia</span><span>Personal archive</span></div>
-              <a class="project-card-link" href="project-detail.html?id=old-snacks-photos">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/old-snacks-photos.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--archives-curated-lists has-image" aria-label="Old Snacks Photos project image">
-              <img class="project-art-image" src="assets/projects/old-snacks-photos/images/university-snack-memory.webp" alt="A packaged savory snack and dessert photographed during university days." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">photo_library</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--archives-curated-lists has-image">
+  <img class="project-art-image" src="assets/projects/old-snacks-photos/images/university-snack-memory.webp" alt="A packaged savory snack and dessert photographed during university days." width="1440" height="1080" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="archives-curated-lists">
@@ -623,19 +637,17 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Archives &amp; Curated Lists</span>
-                <span class="project-kind">Personal Archives · Personal photo</span>
+                <span class="project-kind project-kind--archive">Personal Archives · Personal photo</span>
               </div>
-              <h2><a href="project-detail.html?id=military-days-photo">Military Days Photo Archive</a></h2>
+              <h2><a href="project-details/military-days-photo.html">Military Days Photo Archive</a></h2>
               <p>A preserved personal photo from the Military Days archive, showing a scale model aircraft. The image is presented as a memory, not as evidence of a hardware build.</p>
               <div class="project-tags"><span>Personal archive</span><span>Model aircraft</span><span>Photo memory</span></div>
-              <a class="project-card-link" href="project-detail.html?id=military-days-photo">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/military-days-photo.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--archives-curated-lists has-image" aria-label="Military Days Photo Archive project image">
-              <img class="project-art-image" src="assets/projects/military-days-photo/images/model-aircraft.webp" alt="A scale model aircraft photographed indoors." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">photo_library</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--archives-curated-lists has-image">
+  <img class="project-art-image" src="assets/projects/military-days-photo/images/model-aircraft.webp" alt="A scale model aircraft photographed indoors." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
         <li class="project-item" data-project-entry data-project-categories="archives-curated-lists">
@@ -643,24 +655,22 @@
             <div class="project-card-copy">
               <div class="project-card-meta">
                 <span class="project-category-label">Archives &amp; Curated Lists</span>
-                <span class="project-kind">Curated Lists · Gaming catalog</span>
+                <span class="project-kind project-kind--archive">Curated Lists · Gaming catalog</span>
               </div>
-              <h2><a href="project-detail.html?id=pc-games-list">PC Games List</a></h2>
+              <h2><a href="project-details/pc-games-list.html">PC Games List</a></h2>
               <p>A curated catalog of favorite and notable PC games, with room for personal notes and discoveries.</p>
               <div class="project-tags"><span>PC gaming</span><span>Curated list</span><span>Archive</span></div>
-              <a class="project-card-link" href="project-detail.html?id=pc-games-list">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="project-card-link" href="project-details/pc-games-list.html">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
 
             </div>
-            <figure class="project-art project-art--archives-curated-lists has-image" aria-label="PC Games List project image">
-              <img class="project-art-image" src="assets/projects/pc-games-list/images/pc-gaming.webp" alt="Screenshot of a PC game library showing a grid of game titles." loading="lazy" decoding="async">
-              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">stadia_controller</span></div>
-              <figcaption>PROJECT VISUAL</figcaption>
-            </figure>
+            <figure class="project-art project-art--archives-curated-lists has-image">
+  <img class="project-art-image" src="assets/projects/pc-games-list/images/pc-gaming.webp" alt="Screenshot of a PC game library showing a grid of game titles." width="1400" height="1050" loading="lazy" decoding="async">
+</figure>
           </article>
         </li>
 <!-- PROJECT_CARDS_END -->
       </ol>
-      <noscript><p class="mt-6 text-sm text-ink-secondary">Enable JavaScript to browse the shared project catalog.</p></noscript>
+      </section>
     </div>
   </section>
 </main>
@@ -676,7 +686,6 @@
   </div>
 </footer>
 
-<script src="project-catalog.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

@@ -57,7 +57,7 @@
     </nav>
     <!-- Right: CV / Resume CTA & Mobile Menu Toggle -->
     <div class="flex items-center gap-2 shrink-0">
-      <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
+      <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
         <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
         <span>CV / Resume</span>
       </a>
@@ -72,6 +72,7 @@
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#about" data-section="about">About</a>
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="#projects" data-section="projects">Projects</a>
     <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="timeline.html">Timeline</a>
+    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="Youssef%20Seleem%20CSR%20CV.pdf" target="_blank" rel="noopener noreferrer">CV / Resume (PDF)</a>
   </nav>
 </header>
 <!-- END: Top Navigation Bar -->
@@ -111,7 +112,6 @@
         </div>
         </div>
       </div>
-    </div>
 
     <!-- Bottom Social Icons and Scroll Indicator -->
     <div class="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-hairline/80">
@@ -249,7 +249,9 @@
               Guides, builds, software, illustrated charts, and personal archives, organized into five collections.
             </p>
           </div>
-          <p class="font-mono text-xs text-ink-muted" data-project-category-count>28 Items · 05 Collections</p>
+          <p class="font-mono text-xs text-ink-muted" data-project-category-count><!-- PROJECT_CATEGORY_COUNT_START -->
+28 Items · 05 Collections
+<!-- PROJECT_CATEGORY_COUNT_END --></p>
           <a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[6px] bg-paper border border-hairline hover:border-teal-accent hover:bg-nested text-sm font-mono text-ink-primary hover:text-teal-hover font-semibold transition-colors" href="landing_page_projects.html">
             <span>Browse all projects</span>
             <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
@@ -259,8 +261,8 @@
           <ul class="divide-y divide-hairline" data-project-category-list>
             <!-- PROJECT_CATEGORIES_START -->
             <li>
-              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=spreadsheets-tools-guides#project-list">
-                <span class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=spreadsheets-tools-guides#project-list">
+                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">
                   <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">01/05</span>
                   <span class="min-w-0">
                     <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">Spreadsheets, Tools &amp; Guides</span>
@@ -271,8 +273,8 @@
               </a>
             </li>
             <li>
-              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=hardware-tinkering-mods#project-list">
-                <span class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=hardware-tinkering-mods#project-list">
+                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">
                   <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">02/05</span>
                   <span class="min-w-0">
                     <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">Hardware, Tinkering &amp; Mods</span>
@@ -283,8 +285,8 @@
               </a>
             </li>
             <li>
-              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=code-firmware-os-mods#project-list">
-                <span class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=code-firmware-os-mods#project-list">
+                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">
                   <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">03/05</span>
                   <span class="min-w-0">
                     <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">Code, Firmware &amp; OS Mods</span>
@@ -295,8 +297,8 @@
               </a>
             </li>
             <li>
-              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=sketchbook-visual-notes#project-list">
-                <span class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=sketchbook-visual-notes#project-list">
+                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">
                   <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">04/05</span>
                   <span class="min-w-0">
                     <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">Sketchbook &amp; Visual Notes</span>
@@ -307,8 +309,8 @@
               </a>
             </li>
             <li>
-              <a class="group flex items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=archives-curated-lists#project-list">
-                <span class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="landing_page_projects.html?category=archives-curated-lists#project-list">
+                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">
                   <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">05/05</span>
                   <span class="min-w-0">
                     <span class="block font-display font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-hover transition-colors">Archives &amp; Curated Lists</span>
@@ -410,7 +412,6 @@
 </footer>
 <!-- END: Compact Contact Footer -->
 
-<script src="project-catalog.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

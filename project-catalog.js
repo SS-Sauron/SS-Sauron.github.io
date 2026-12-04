@@ -43,6 +43,7 @@
         description: "A multi-calculator workbook for estimating stock buy/sell profit and percentage gain, dividends, net asset value, target sale price, and investment-fund scenarios. It opens with blank transactions and zero-default editable yield and fee assumptions.",
         tags: ["ROI", "Cost planning", "Profitability"],
         icon: "monitoring",
+        featured: true,
         image: "assets/projects/roi-sheet/images/roi-calculators-cover.webp",
         imageAlt: "Illustrated return-on-investment calculator graphic with investment, sales, and return symbols.",
         resources: [
@@ -194,6 +195,7 @@
         description: "A collection of practical setup notes and configuration references: wireless analysis, adapter and signal guides, authorized security lab planning, Hashcat safety, and Wireshark deauthentication detection.",
         tags: ["Wireless analysis", "Linux tools", "Security references"],
         icon: "wifi_tethering",
+        featured: true,
         image: "assets/projects/network-utilities-notes/images/network-utilities.webp",
         imageAlt: "Networking hardware and an Ethernet connector with a blank label.",
         resources: [
@@ -343,6 +345,7 @@
         description: "A custom desktop workstation build documenting component selection, assembly, and hardware configuration.",
         tags: ["PC hardware", "Assembly", "Workstation"],
         icon: "computer",
+        featured: true,
         image: "assets/projects/personal-pc-build/images/bios-update.webp",
         imageAlt: "Custom RGB desktop PC beside a monitor showing a BIOS update in progress.",
         resources: [
@@ -373,6 +376,7 @@
         description: "Photo documentation of a laptop opened for internal cleaning and inspection.",
         tags: ["Laptop maintenance", "Disassembly", "Cleaning"],
         icon: "laptop_chromebook",
+        presentation: "record",
         image: "assets/projects/laptop-cleaning/images/laptop-cleaning.webp",
         imageAlt: "Laptop opened on a work surface to show its internal components during cleaning and inspection."
       },
@@ -385,6 +389,7 @@
         description: "A small hardware repair attempt documenting an LED bulb opened for inspection of its LED array and internal driver board.",
         tags: ["LED lighting", "Teardown", "Hardware repair"],
         icon: "lightbulb",
+        presentation: "attempt",
         image: "assets/projects/led-bulb-teardown/images/led-bulb-teardown.webp",
         imageAlt: "An intact LED bulb beside its opened housing and exposed LED array."
       },
@@ -397,6 +402,7 @@
         description: "A close-up inspection record of the Soundcore R50i charging-case circuit board and USB connector; no repair outcome is claimed.",
         tags: ["PCB", "Electronics", "Inspection"],
         icon: "memory",
+        presentation: "record",
         image: "assets/projects/soundcore-r50i-pcb-inspection/images/board-detail.webp",
         imageAlt: "Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out."
       },
@@ -423,6 +429,7 @@
         description: "An email analytics prototype that records image-fetch and link-click events in Google Sheets, with duplicate suppression and bot filtering.",
         tags: ["Google Apps Script", "Google Sheets", "Email analytics"],
         icon: "track_changes",
+        presentation: "prototype",
         image: "assets/projects/tracking-pixel/images/tracking-pixel.webp",
         imageAlt: "Simple illustration of an email tracking pixel and eye icon.",
         resources: [
@@ -507,6 +514,7 @@
         description: "A visual archive preserving packaging, memories, and notes about classic snacks.",
         tags: ["Photos", "Nostalgia", "Personal archive"],
         icon: "photo_library",
+        presentation: "archive",
         image: "assets/projects/old-snacks-photos/images/university-snack-memory.webp",
         imageAlt: "A packaged savory snack and dessert photographed during university days."
       },
@@ -519,6 +527,7 @@
         description: "A preserved personal photo from the Military Days archive, showing a scale model aircraft. The image is presented as a memory, not as evidence of a hardware build.",
         tags: ["Personal archive", "Model aircraft", "Photo memory"],
         icon: "photo_library",
+        presentation: "archive",
         image: "assets/projects/military-days-photo/images/model-aircraft.webp",
         imageAlt: "A scale model aircraft photographed indoors."
       },
@@ -531,6 +540,7 @@
         description: "A curated catalog of favorite and notable PC games, with room for personal notes and discoveries.",
         tags: ["PC gaming", "Curated list", "Archive"],
         icon: "stadia_controller",
+        presentation: "archive",
         image: "assets/projects/pc-games-list/images/pc-gaming.webp",
         imageAlt: "Screenshot of a PC game library showing a grid of game titles.",
         resources: [
