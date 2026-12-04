@@ -190,6 +190,34 @@ test("the static catalog keeps all project cards and links available without Jav
   });
 });
 
+test("project-card and generated detail images lazy-load and decode asynchronously", function () {
+  const projectPage = read("landing_page_projects.html");
+  const cardImages = Array.from(projectPage.matchAll(/<img\b[^>]*class="project-art-image"[^>]*>/g), function (match) { return match[0]; });
+  const pageImages = Array.from(projectPage.matchAll(/<img\b[^>]*class="(?:project-art-image|project-feature-image)"[^>]*>/g), function (match) { return match[0]; });
+  const imageProjects = catalog.projects.filter(function (project) { return Boolean(project.image); });
+  assert.equal(cardImages.length, imageProjects.length);
+  assert.equal(pageImages.length, imageProjects.length + catalog.projects.filter(function (project) { return project.featured; }).length);
+  pageImages.forEach(function (tag) {
+    assert.match(tag, /\bloading="lazy"/);
+    assert.match(tag, /\bdecoding="async"/);
+  });
+
+  imageProjects.forEach(function (project) {
+    const cardImage = cardImages.find(function (tag) { return tag.includes(`src="${project.image}"`); });
+    assert.ok(cardImage, `missing static card image: ${project.id}`);
+    assert.match(cardImage, /\bloading="lazy"/);
+    assert.match(cardImage, /\bdecoding="async"/);
+
+    const detailHtml = read(`project-details/${project.id}.html`);
+    const detailImage = detailHtml.match(/<img\b[^>]*class="project-art-image"[^>]*>/);
+    assert.ok(detailImage, `missing detail image: ${project.id}`);
+    assert.match(detailImage[0], /\bloading="lazy"/);
+    assert.match(detailImage[0], /\bdecoding="async"/);
+  });
+
+  assert.doesNotMatch(read("main.js"), /(?:innerHTML|outerHTML)\s*=|replaceChildren\s*\(|insertAdjacentHTML\s*\(/);
+});
+
 test("a bookmarked valid category loads and restores the project-list anchor", function () {
   const page = createProjectPage("https://ss-sauron.github.io/landing_page_projects.html?category=hardware-tinkering-mods");
   assert.equal(new URL(page.window.location.href).hash, "#project-list");

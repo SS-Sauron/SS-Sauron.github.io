@@ -255,7 +255,7 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
   const className = detailPage ? "project-art project-detail-art project-art--" : "project-art project-art--";
   return [
     '<figure class="' + className + escapeHtml(project.category) + ' has-image">',
-    '  <img class="project-art-image" src="' + escapeHtml(localHref(project.image, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="' + (detailPage ? "eager" : "lazy") + '" decoding="async">',
+    '  <img class="project-art-image" src="' + escapeHtml(localHref(project.image, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="lazy" decoding="async">',
     "</figure>"
   ].join("\n");
 }
