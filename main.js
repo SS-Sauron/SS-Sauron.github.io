@@ -3,10 +3,12 @@
   if (root.dataset.portfolioInitialized === 'true') return;
   root.dataset.portfolioInitialized = 'true';
 
-  if (document.fonts && typeof document.fonts.load === 'function') {
-    document.fonts.load('400 16px "Material Symbols Outlined"')
-      .then(function () { root.classList.add('icons-ready'); })
-      .catch(function () {});
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(function () {
+      if (typeof document.fonts.check !== 'function' || document.fonts.check('400 16px "Material Symbols Outlined"')) {
+        root.classList.add('icons-ready');
+      }
+    }).catch(function () {});
   }
 
   const menuButton = document.getElementById('mobile-menu-btn');

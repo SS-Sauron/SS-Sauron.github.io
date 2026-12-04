@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{TITLE}}</title>
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta name="author" content="Youssef Seleem">
+  <meta name="author" content="{{OWNER_NAME}}">
   <meta name="theme-color" content="#0F766E">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="canonical" href="{{CANONICAL_URL}}">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="{{CANONICAL_URL}}">
   <meta property="og:title" content="{{TITLE}}">
   <meta property="og:description" content="{{DESCRIPTION}}">
-  <meta property="og:site_name" content="Youssef Seleem">
+  <meta property="og:site_name" content="{{OWNER_NAME}}">
   <meta property="og:image" content="{{IMAGE_URL}}">
   <meta property="og:image:alt" content="{{IMAGE_ALT}}">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,6 @@
   <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
@@ -35,7 +34,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
     <a class="flex min-w-0 items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="../index.html">
       <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
-      <span>Youssef Seleem</span>
+      <span>{{OWNER_NAME}}</span>
     </a>
     <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-3 lg:gap-6 text-sm font-medium tracking-wide">
       <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../index.html">Home</a>
@@ -73,7 +72,7 @@
 
 <footer class="bg-alabaster border-t border-hairline py-8 px-6 lg:px-12">
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-    <span>&copy; 2026 Youssef Seleem. All Rights Reserved.</span>
+    <span>&copy; 2026 {{OWNER_NAME}}. All Rights Reserved.</span>
     <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="../landing_page_projects.html">
       <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
       <span>All Projects</span>

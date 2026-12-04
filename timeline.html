@@ -20,7 +20,6 @@
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
@@ -233,13 +232,23 @@
   const list = document.querySelector('.timeline-list');
   const wrapper = document.querySelector('.timeline-list-wrap');
   if (!list || !wrapper) return;
+
   const svg = wrapper.querySelector('.timeline-spine');
+  if (!svg) return;
   const track = svg.querySelector('.timeline-spine__track');
   const progress = svg.querySelector('.timeline-spine__progress');
+  if (!track || !progress) return;
+
   const items = Array.from(list.querySelectorAll('[data-timeline-item]'));
   const nodes = items.map((item) => item.querySelector('.timeline-node'));
+  if (items.length === 0 || nodes.some((node) => !node)) return;
+
+  const motionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  let reduceMotion = Boolean(motionQuery && motionQuery.matches);
   let pathLength = 0;
-  let frame = 0;
+  let framePending = false;
 
   function drawSpine() {
     const wrapperRect = wrapper.getBoundingClientRect();
@@ -268,20 +277,28 @@
     svg.setAttribute('height', height);
     track.setAttribute('d', d);
     progress.setAttribute('d', d);
-    pathLength = track.getTotalLength();
+    try {
+      pathLength = typeof track.getTotalLength === 'function' ? track.getTotalLength() : 0;
+    } catch (_error) {
+      pathLength = 0;
+    }
     progress.style.strokeDasharray = `${pathLength}`;
-    progress.style.strokeDashoffset = `${pathLength}`;
-    updateProgress();
+    progress.style.strokeDashoffset = `${reduceMotion ? 0 : pathLength}`;
+    progress.style.display = reduceMotion || !pathLength ? 'none' : '';
+    if (!reduceMotion && pathLength) updateProgress();
   }
 
   function updateProgress() {
-    const wrapperTop = window.scrollY + wrapper.getBoundingClientRect().top;
-    const marker = window.scrollY + window.innerHeight * 0.62;
+    if (reduceMotion) return;
+    const scrollTop = Number(window.scrollY || window.pageYOffset || 0);
+    const viewportHeight = Number(window.innerHeight || document.documentElement.clientHeight || 0);
+    const wrapperTop = scrollTop + wrapper.getBoundingClientRect().top;
+    const marker = scrollTop + viewportHeight * 0.62;
     const ratio = Math.min(1, Math.max(0, (marker - wrapperTop) / Math.max(1, wrapper.offsetHeight)));
     if (pathLength) progress.style.strokeDashoffset = `${pathLength * (1 - ratio)}`;
 
     let current = 0;
-    const threshold = window.innerHeight * 0.62;
+    const threshold = viewportHeight * 0.62;
     items.forEach((item, index) => {
       const rect = item.getBoundingClientRect();
       if (rect.top <= threshold) current = index;
@@ -291,18 +308,39 @@
   }
 
   function scheduleUpdate(redraw = false) {
-    if (frame) return;
-    frame = window.requestAnimationFrame(() => {
-      frame = 0;
+    if (framePending) return;
+    framePending = true;
+    const run = () => {
+      framePending = false;
       if (redraw) drawSpine();
       else updateProgress();
-    });
+    };
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
+    else if (typeof window.setTimeout === 'function') window.setTimeout(run, 16);
+    else run();
   }
 
-  window.addEventListener('scroll', () => scheduleUpdate(), { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!reduceMotion) scheduleUpdate();
+  }, { passive: true });
   window.addEventListener('resize', () => scheduleUpdate(true), { passive: true });
-  if ('ResizeObserver' in window) new ResizeObserver(() => scheduleUpdate(true)).observe(list);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleUpdate(true));
+  if (typeof window.ResizeObserver === 'function') {
+    new window.ResizeObserver(() => scheduleUpdate(true)).observe(list);
+  }
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(() => scheduleUpdate(true)).catch(() => {});
+  }
+
+  if (motionQuery) {
+    const onMotionPreferenceChange = (event) => {
+      reduceMotion = event.matches;
+      progress.style.display = reduceMotion ? 'none' : '';
+      if (!reduceMotion) scheduleUpdate(true);
+    };
+    if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionPreferenceChange);
+    else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionPreferenceChange);
+  }
+
   drawSpine();
 })();
 </script>

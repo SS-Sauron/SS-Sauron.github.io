@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, "..");
 const catalog = require("../project-catalog.js");
 const siteConfig = require("../site-config.json");
 const { buildProjectPageMetadata } = require("../scripts/project-page-metadata.js");
+const { imageDimensions } = require("../scripts/build-project-pages.js");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -32,6 +33,32 @@ function htmlEscape(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function decodeHtmlEntities(value) {
+  return value.replace(/&#x([0-9a-f]+);/gi, function (_match, hex) {
+    return String.fromCharCode(parseInt(hex, 16));
+  });
+}
+
+function assertImageDimensions(tag, imagePath) {
+  const actual = imageDimensions(path.join(root, imagePath));
+  const width = tag.match(/\bwidth="(\d+)"/);
+  const height = tag.match(/\bheight="(\d+)"/);
+  assert.ok(width && height, `missing intrinsic image dimensions for ${imagePath}`);
+  assert.equal(Number(width[1]), actual.width, `incorrect image width for ${imagePath}`);
+  assert.equal(Number(height[1]), actual.height, `incorrect image height for ${imagePath}`);
+}
+
+function getTimelineScript() {
+  const scripts = Array.from(read("timeline.html").matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g));
+  const match = scripts.find(function (script) { return script[2].includes("const list = document.querySelector('.timeline-list')"); });
+  assert.ok(match, "timeline animation script should be present before shared navigation code");
+  return match[2];
+}
+
+function runTimelineScript(document, window) {
+  vm.runInNewContext(getTimelineScript(), { document, window });
 }
 
 function metaContent(html, attribute, key) {
@@ -118,7 +145,7 @@ test("every generated project page has unique, escaped canonical and social meta
   catalog.projects.forEach(function (project) {
     const relativeUrl = `/project-details/${encodeURIComponent(project.id)}.html`;
     const expectedUrl = new URL(relativeUrl, siteConfig.origin).href;
-    const title = project.title + " | Youssef Seleem";
+    const title = project.title + " | " + siteConfig.ownerName;
     const imagePath = project.image || siteConfig.socialPreviewImage;
     const imageUrl = new URL("/" + imagePath.split("/").map(encodeURIComponent).join("/"), siteConfig.origin).href;
     const html = read(`project-details/${project.id}.html`);
@@ -156,15 +183,23 @@ test("generated detail-page files stay synchronized with the catalog", function 
 
 test("HTML uses the canonical name and the renamed CV file", function () {
   const htmlFiles = listHtmlFiles();
+  const staleName = ["Youssef", "Hesham"].join(" ");
   htmlFiles.forEach(function (file) {
     const html = read(file);
-    assert.doesNotMatch(html, /Youssef Hesham/);
+    assert.ok(!html.includes(staleName), `stale owner name in ${file}`);
     assert.doesNotMatch(html, /Youssef(?:%20| )Seleem(?:%20| )CSR(?:%20| )CV\.pdf/i);
     if (html.includes("Youssef-Seleem-Resume-2026.pdf")) {
       assert.match(html, /href="[^"]*Youssef-Seleem-Resume-2026\.pdf"/);
     }
   });
   assert.ok(fs.existsSync(path.join(root, "Youssef-Seleem-Resume-2026.pdf")));
+  assert.equal(require("../package.json").name, "youssef-seleem-portfolio");
+  assert.equal(siteConfig.ownerName, "Youssef Seleem");
+  const homepage = read("index.html");
+  assert.match(homepage, /<title>Youssef Seleem\b/);
+  assert.match(homepage, /<meta name="author" content="Youssef Seleem">/);
+  assert.match(homepage, /<meta property="og:title" content="Youssef Seleem\b/);
+  assert.match(homepage, /<meta name="twitter:title" content="Youssef Seleem\b/);
 });
 
 test("contact details are obfuscated in source and links retain accessible labels", function () {
@@ -174,21 +209,32 @@ test("contact details are obfuscated in source and links retain accessible label
   const mailto = html.match(/mailto:([^"]+)/);
   assert.ok(mailto, "missing email link");
   assert.match(mailto[1], /^(?:&#x[0-9a-f]{2};)+$/i);
-  const decodedEmail = mailto[1].replace(/&#x([0-9a-f]{2});/gi, function (_match, hex) {
-    return String.fromCharCode(parseInt(hex, 16));
-  });
+  const decodedEmail = decodeHtmlEntities(mailto[1]);
   assert.match(decodedEmail, emailPattern);
+  assert.match(html, new RegExp('>' + mailto[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '<'));
 
   const phoneLinks = Array.from(html.matchAll(/<a\b[^>]*data-phone-contact="([^"]+)"[^>]*>/g), function (match) { return match[0]; });
   assert.ok(phoneLinks.length >= 2);
   phoneLinks.forEach(function (tag) {
+    const kind = tag.match(/data-phone-contact="([^"]+)"/)[1];
     const values = ["country", "part-a", "part-b", "part-c"].map(function (part) {
       const match = tag.match(new RegExp(`data-phone-${part}="(\\d+)"`));
       assert.ok(match, `missing phone part ${part}`);
       return match[1];
     });
-    assert.doesNotMatch(html, new RegExp(values.join("")));
+    const phone = values.join("");
+    assert.doesNotMatch(html, new RegExp(phone));
+    const href = tag.match(/href="([^"]+)"/)[1];
+    const decodedHref = decodeHtmlEntities(href);
+    assert.equal(decodedHref, kind === "whatsapp" ? "https://wa.me/" + phone : "tel:+" + phone);
   });
+  const phoneDisplay = html.match(/<span data-phone-display[^>]*>([^<]+)<\/span>/);
+  assert.ok(phoneDisplay, "phone should be readable even when JavaScript is disabled");
+  const phoneParts = ["country", "part-a", "part-b", "part-c"].map(function (part) {
+    const match = phoneLinks[0].match(new RegExp(`data-phone-${part}="(\\d+)"`));
+    return match[1];
+  });
+  assert.equal(decodeHtmlEntities(phoneDisplay[1]), "+" + phoneParts.join(" "));
   assert.match(html, /parts\.join\(''\)/);
 
   ["LinkedIn", "GitHub", "Instagram"].forEach(function (label) {
@@ -210,6 +256,74 @@ test("mobile nav is hidden before deferred JavaScript and icon ligatures cannot 
   const css = read("tailwind.input.css");
   assert.match(css, /\.no-js \.material-symbols-outlined[\s\S]*?visibility:\s*hidden/);
   assert.match(css, /\.js:not\(\.icons-ready\) \.material-symbols-outlined[\s\S]*?visibility:\s*hidden/);
+  assert.match(css, /font-family:\s*"Material Symbols Outlined";[\s\S]*?font-display:\s*swap/);
+  assert.doesNotMatch(read("main.js"), /document\.fonts\.load\s*\(/);
+  assert.doesNotMatch(htmlFiles.map(read).join("\n"), /preload[^\n]+material-symbols-outlined/);
+});
+
+test("timeline script handles missing elements and optional APIs, and respects reduced motion", function () {
+  const emptyWindow = { addEventListener() {} };
+  assert.doesNotThrow(function () {
+    runTimelineScript({ querySelector() { return null; } }, emptyWindow);
+  });
+
+  const list = { querySelectorAll() { return []; } };
+  const wrapperWithoutSvg = { querySelector() { return null; } };
+  assert.doesNotThrow(function () {
+    runTimelineScript({ querySelector(selector) { return selector === ".timeline-list" ? list : wrapperWithoutSvg; } }, emptyWindow);
+  });
+
+  const scrollListeners = new Map();
+  let trackDrawCount = 0;
+  const track = { setAttribute() { trackDrawCount += 1; }, getTotalLength() { return 120; } };
+  const progress = { setAttribute() {}, style: {} };
+  const svg = {
+    setAttribute() {},
+    querySelector(selector) { return selector === ".timeline-spine__track" ? track : progress; }
+  };
+  const node = { getBoundingClientRect() { return { left: 30, top: 40, width: 32, height: 32 }; } };
+  const item = {
+    getBoundingClientRect() { return { top: 40, bottom: 300 }; },
+    querySelector() { return node; },
+    classList: { toggle() {} }
+  };
+  const completeList = { querySelectorAll() { return [item]; } };
+  const wrapper = {
+    clientWidth: 100,
+    offsetHeight: 400,
+    getBoundingClientRect() { return { left: 0, top: 0 }; },
+    querySelector() { return svg; }
+  };
+  const window = {
+    scrollY: 0,
+    innerHeight: 800,
+    addEventListener(type, callback) { scrollListeners.set(type, callback); },
+    matchMedia() { return { matches: true }; }
+  };
+  const document = {
+    documentElement: { clientHeight: 800 },
+    querySelector(selector) { return selector === ".timeline-list" ? completeList : wrapper; }
+  };
+
+  assert.doesNotThrow(function () { runTimelineScript(document, window); });
+  assert.equal(progress.style.display, "none");
+  const geometryDraws = trackDrawCount;
+  assert.doesNotThrow(function () { scrollListeners.get("scroll")(); });
+  assert.equal(trackDrawCount, geometryDraws, "scroll updates should not rebuild the SVG path");
+
+  const optionalApiListeners = new Map();
+  const olderWindow = {
+    scrollY: 0,
+    innerHeight: 800,
+    addEventListener(type, callback) { optionalApiListeners.set(type, callback); },
+    setTimeout(callback) { callback(); return 0; }
+  };
+  assert.doesNotThrow(function () { runTimelineScript(document, olderWindow); });
+  const olderBrowserDraws = trackDrawCount;
+  assert.doesNotThrow(function () { optionalApiListeners.get("scroll")(); });
+  assert.equal(trackDrawCount, olderBrowserDraws, "fallback scroll scheduling should update progress without redrawing geometry");
+  assert.match(read("tailwind.input.css"), /prefers-reduced-motion:\s*reduce/);
+  assert.match(read("tailwind.input.css"), /\.no-js \.timeline-list-wrap::before/);
 });
 
 test("projects without a cover use the existing site social-preview image", function () {
@@ -260,32 +374,58 @@ test("the static catalog keeps all project cards and links available without Jav
   });
 });
 
-test("project-card and generated detail images lazy-load and decode asynchronously", function () {
+test("project-card and generated detail images use measured dimensions and appropriate loading", function () {
   const projectPage = read("landing_page_projects.html");
   const cardImages = Array.from(projectPage.matchAll(/<img\b[^>]*class="project-art-image"[^>]*>/g), function (match) { return match[0]; });
-  const pageImages = Array.from(projectPage.matchAll(/<img\b[^>]*class="(?:project-art-image|project-feature-image)"[^>]*>/g), function (match) { return match[0]; });
+  const featureImages = Array.from(projectPage.matchAll(/<img\b[^>]*class="project-feature-image"[^>]*>/g), function (match) { return match[0]; });
   const imageProjects = catalog.projects.filter(function (project) { return Boolean(project.image); });
+  const featuredProjects = catalog.projects.filter(function (project) { return project.featured; });
   assert.equal(cardImages.length, imageProjects.length);
-  assert.equal(pageImages.length, imageProjects.length + catalog.projects.filter(function (project) { return project.featured; }).length);
-  pageImages.forEach(function (tag) {
-    assert.match(tag, /\bloading="lazy"/);
+  assert.equal(featureImages.length, featuredProjects.length);
+
+  featureImages.forEach(function (tag, index) {
+    assert.match(tag, /\bloading="eager"/);
     assert.match(tag, /\bdecoding="async"/);
+    if (index === 0) assert.match(tag, /\bfetchpriority="high"/);
+    else assert.doesNotMatch(tag, /\bfetchpriority=/);
+    const project = featuredProjects[index];
+    const imagePath = project.cardImage || project.image;
+    assert.ok(tag.includes(`src="${imagePath}"`));
+    assertImageDimensions(tag, imagePath);
   });
 
   imageProjects.forEach(function (project) {
-    const cardImage = cardImages.find(function (tag) { return tag.includes(`src="${project.image}"`); });
+    const cardImagePath = project.cardImage || project.image;
+    const cardImage = cardImages.find(function (tag) { return tag.includes(`src="${cardImagePath}"`); });
     assert.ok(cardImage, `missing static card image: ${project.id}`);
     assert.match(cardImage, /\bloading="lazy"/);
     assert.match(cardImage, /\bdecoding="async"/);
+    assertImageDimensions(cardImage, cardImagePath);
 
     const detailHtml = read(`project-details/${project.id}.html`);
     const detailImage = detailHtml.match(/<img\b[^>]*class="project-art-image"[^>]*>/);
     assert.ok(detailImage, `missing detail image: ${project.id}`);
-    assert.match(detailImage[0], /\bloading="lazy"/);
+    assert.match(detailImage[0], /\bloading="eager"/);
     assert.match(detailImage[0], /\bdecoding="async"/);
+    assert.ok(detailImage[0].includes(`src="../${project.image}"`), `detail page should keep full image: ${project.id}`);
+    assertImageDimensions(detailImage[0], project.image);
   });
 
+  const portrait = read("index.html").match(/<img\b[^>]*class="portrait-placeholder__image"[^>]*>/);
+  assert.ok(portrait, "homepage portrait should exist");
+  assertImageDimensions(portrait[0], "assets/images/youssef-seleem.webp");
+  assert.match(portrait[0], /\bfetchpriority="high"/);
+
   assert.doesNotMatch(read("main.js"), /(?:innerHTML|outerHTML)\s*=|replaceChildren\s*\(|insertAdjacentHTML\s*\(/);
+});
+
+test("filter initialization preserves the static project card nodes", function () {
+  const page = createProjectPage("https://ss-sauron.github.io/landing_page_projects.html");
+  const cardNodes = page.entries.slice();
+  page.buttons[2].click();
+  page.buttons[1].click();
+  assert.equal(page.entries.length, cardNodes.length);
+  cardNodes.forEach(function (node, index) { assert.equal(page.entries[index], node); });
 });
 
 test("a bookmarked valid category loads and restores the project-list anchor", function () {

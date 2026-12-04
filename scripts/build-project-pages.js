@@ -39,8 +39,8 @@ function validateSiteConfig() {
   if (siteOrigin.protocol !== "https:" || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash) {
     throw new Error("site-config.json origin must be an HTTPS site origin without a path, query, or fragment.");
   }
-  if (!siteConfig.socialPreviewImage || !siteConfig.socialPreviewAlt) {
-    throw new Error("site-config.json must define the fallback social preview image and its alt text.");
+  if (!siteConfig.ownerName || !siteConfig.socialPreviewImage || !siteConfig.socialPreviewAlt) {
+    throw new Error("site-config.json must define the owner name and fallback social preview image metadata.");
   }
   localFileForUrl(siteConfig.socialPreviewImage);
   if (!Array.isArray(siteConfig.sitemapPages) || siteConfig.sitemapPages.length === 0) {
@@ -197,6 +197,16 @@ function validateCatalog() {
       const imagePath = localFileForUrl(project.image);
       dimensions.set(project.image, imageDimensions(imagePath));
     }
+    if (project.cardImage) {
+      if (!project.image) throw new Error("A project card image needs its full project image: " + project.id);
+      const cardImagePath = localFileForUrl(project.cardImage);
+      const cardDimensions = imageDimensions(cardImagePath);
+      const fullDimensions = dimensions.get(project.image);
+      if (cardDimensions.width > fullDimensions.width || cardDimensions.height > fullDimensions.height) {
+        throw new Error("Project card image must not exceed the full image dimensions: " + project.id);
+      }
+      dimensions.set(project.cardImage, cardDimensions);
+    }
     if (project.featured && !project.image) throw new Error("Featured project needs a cover image: " + project.id);
 
     const links = Array.isArray(project.resources) ? project.resources.slice() : [];
@@ -251,11 +261,13 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
     return '<figure class="project-art project-art--' + escapeHtml(project.category) + '" aria-hidden="true"><div class="project-art-frame"><span class="material-symbols-outlined">' + escapeHtml(project.icon || category.icon) + "</span></div></figure>";
   }
 
-  const dimensions = imageDimensions(localFileForUrl(project.image));
+  const imageUrl = detailPage ? project.image : (project.cardImage || project.image);
+  const dimensions = imageDimensions(localFileForUrl(imageUrl));
   const className = detailPage ? "project-art project-detail-art project-art--" : "project-art project-art--";
+  const loading = detailPage ? "eager" : "lazy";
   return [
     '<figure class="' + className + escapeHtml(project.category) + ' has-image">',
-    '  <img class="project-art-image" src="' + escapeHtml(localHref(project.image, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="lazy" decoding="async">',
+    '  <img class="project-art-image" src="' + escapeHtml(localHref(imageUrl, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="' + loading + '" decoding="async">',
     "</figure>"
   ].join("\n");
 }
@@ -293,14 +305,15 @@ function renderProject(project, category) {
   ].join("\n");
 }
 
-function renderFeaturedProject(project, category, dimensions) {
+function renderFeaturedProject(project, category, dimensions, index) {
   const detail = detailUrl(project);
-  const imageDimensionsForCard = dimensions.get(project.image);
+  const imageUrl = project.cardImage || project.image;
+  const imageDimensionsForCard = dimensions.get(imageUrl);
   const kindClass = project.presentation ? " project-kind--" + project.presentation : "";
   return [
     '        <li class="project-feature-item">',
     '          <article class="project-feature-card">',
-    '            <img class="project-feature-image" src="' + escapeHtml(project.image) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + imageDimensionsForCard.width + '" height="' + imageDimensionsForCard.height + '" loading="lazy" decoding="async">',
+    '            <img class="project-feature-image" src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + imageDimensionsForCard.width + '" height="' + imageDimensionsForCard.height + '" loading="eager" decoding="async"' + (index === 0 ? ' fetchpriority="high"' : "") + ">",
     '            <div class="project-feature-copy">',
     '              <span class="project-category-label">' + escapeHtml(category.name) + "</span>",
     '              <h3><a href="' + escapeHtml(detail) + '">' + escapeHtml(project.title) + "</a></h3>",
@@ -450,6 +463,7 @@ function writeProjectDetails() {
     const category = catalog.categories.find(function (item) { return item.id === project.category; });
     const metadata = buildProjectPageMetadata(project, siteConfig);
     const page = template
+      .replaceAll("{{OWNER_NAME}}", escapeHtml(siteConfig.ownerName))
       .replaceAll("{{TITLE}}", escapeHtml(metadata.title))
       .replaceAll("{{DESCRIPTION}}", escapeHtml(metadata.description))
       .replaceAll("{{CANONICAL_URL}}", escapeHtml(metadata.canonicalUrl))
@@ -480,57 +494,63 @@ function writeSitemap() {
   fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + absoluteSiteUrl("/sitemap.xml") + "\n");
 }
 
-validateSiteConfig();
-const imageSizeByUrl = validateCatalog();
-const categoryById = new Map(catalog.categories.map(function (category) { return [category.id, category]; }));
+function buildProjectPages() {
+  validateSiteConfig();
+  const imageSizeByUrl = validateCatalog();
+  const categoryById = new Map(catalog.categories.map(function (category) { return [category.id, category]; }));
 
-replaceMarkedBlock(
-  "index.html",
-  "<!-- PROJECT_CATEGORIES_START -->",
-  "<!-- PROJECT_CATEGORIES_END -->",
-  catalog.categories.map(renderHomeCategory).join("\n")
-);
-replaceMarkedBlock(
-  "index.html",
-  "<!-- PROJECT_CATEGORY_COUNT_START -->",
-  "<!-- PROJECT_CATEGORY_COUNT_END -->",
-  escapeHtml(catalog.projects.length + " Items · " + String(catalog.categories.length).padStart(2, "0") + " Collections")
-);
+  replaceMarkedBlock(
+    "index.html",
+    "<!-- PROJECT_CATEGORIES_START -->",
+    "<!-- PROJECT_CATEGORIES_END -->",
+    catalog.categories.map(renderHomeCategory).join("\n")
+  );
+  replaceMarkedBlock(
+    "index.html",
+    "<!-- PROJECT_CATEGORY_COUNT_START -->",
+    "<!-- PROJECT_CATEGORY_COUNT_END -->",
+    escapeHtml(catalog.projects.length + " Items · " + String(catalog.categories.length).padStart(2, "0") + " Collections")
+  );
 
-replaceMarkedBlock(
-  "landing_page_projects.html",
-  "<!-- FEATURED_PROJECTS_START -->",
-  "<!-- FEATURED_PROJECTS_END -->",
-  catalog.projects.filter(function (project) { return project.featured; }).map(function (project) {
-    return renderFeaturedProject(project, categoryById.get(project.category), imageSizeByUrl);
-  }).join("\n")
-);
-replaceMarkedBlock(
-  "landing_page_projects.html",
-  "<!-- PROJECT_FILTERS_START -->",
-  "<!-- PROJECT_FILTERS_END -->",
-  renderFilterButtons()
-);
-replaceMarkedBlock(
-  "landing_page_projects.html",
-  "<!-- PROJECT_CARDS_START -->",
-  "<!-- PROJECT_CARDS_END -->",
-  catalog.projects.map(function (project) { return renderProject(project, categoryById.get(project.category)); }).join("\n")
-);
-replaceMarkedBlock(
-  "landing_page_projects.html",
-  "<!-- PROJECT_STATUS_START -->",
-  "<!-- PROJECT_STATUS_END -->",
-  escapeHtml("All " + catalog.projects.length + " projects are listed below. Collection filters require JavaScript.")
-);
+  replaceMarkedBlock(
+    "landing_page_projects.html",
+    "<!-- FEATURED_PROJECTS_START -->",
+    "<!-- FEATURED_PROJECTS_END -->",
+    catalog.projects.filter(function (project) { return project.featured; }).map(function (project, index) {
+      return renderFeaturedProject(project, categoryById.get(project.category), imageSizeByUrl, index);
+    }).join("\n")
+  );
+  replaceMarkedBlock(
+    "landing_page_projects.html",
+    "<!-- PROJECT_FILTERS_START -->",
+    "<!-- PROJECT_FILTERS_END -->",
+    renderFilterButtons()
+  );
+  replaceMarkedBlock(
+    "landing_page_projects.html",
+    "<!-- PROJECT_CARDS_START -->",
+    "<!-- PROJECT_CARDS_END -->",
+    catalog.projects.map(function (project) { return renderProject(project, categoryById.get(project.category)); }).join("\n")
+  );
+  replaceMarkedBlock(
+    "landing_page_projects.html",
+    "<!-- PROJECT_STATUS_START -->",
+    "<!-- PROJECT_STATUS_END -->",
+    escapeHtml("All " + catalog.projects.length + " projects are listed below. Collection filters require JavaScript.")
+  );
 
-replaceMarkedBlock(
-  "project-detail.html",
-  "<!-- LEGACY_PROJECT_LINKS_START -->",
-  "<!-- LEGACY_PROJECT_LINKS_END -->",
-  renderLegacyProjectLinks(categoryById)
-);
-writeProjectDetails();
-writeSitemap();
+  replaceMarkedBlock(
+    "project-detail.html",
+    "<!-- LEGACY_PROJECT_LINKS_START -->",
+    "<!-- LEGACY_PROJECT_LINKS_END -->",
+    renderLegacyProjectLinks(categoryById)
+  );
+  writeProjectDetails();
+  writeSitemap();
 
-console.log("Generated " + catalog.projects.length + " static project detail pages, sitemap.xml, robots.txt, and refreshed catalog pages.");
+  console.log("Generated " + catalog.projects.length + " static project detail pages, sitemap.xml, robots.txt, and refreshed catalog pages.");
+}
+
+if (require.main === module) buildProjectPages();
+
+module.exports = { buildProjectPages, imageDimensions };

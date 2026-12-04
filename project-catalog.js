@@ -165,6 +165,7 @@
         tags: ["Recipe", "Serving calculator", "Kitchen guide"],
         icon: "local_cafe",
         image: "assets/projects/homemade-milk-guide/images/milk-cow.webp",
+        cardImage: "assets/projects/homemade-milk-guide/images/homemade-milk-guide-card.webp",
         imageAlt: "Several cows standing together in a grassy field.",
         resources: [
           {
@@ -183,6 +184,7 @@
         tags: ["Insurance", "Training notes", "United States"],
         icon: "policy",
         image: "assets/projects/insurance-basics-101/images/auto-insurance.webp",
+        cardImage: "assets/projects/insurance-basics-101/images/insurance-basics-101-card.webp",
         imageAlt: "Illustration titled Auto Insurance Basics, showing a car, a shield, and two people.",
         resources: [
           {
@@ -262,6 +264,7 @@
         tags: ["Wake-on-LAN", "Home networking", "ESP32 relay"],
         icon: "router",
         image: "assets/projects/wake-on-wan-guide/images/esp32-board.webp",
+        cardImage: "assets/projects/wake-on-wan-guide/images/wake-on-wan-guide-card.webp",
         imageAlt: "ESP32 development board connected to jumper wires and a breadboard.",
         resources: [
           {
@@ -300,6 +303,7 @@
         tags: ["Shipping", "Reference", "English & Arabic"],
         icon: "local_shipping",
         image: "assets/projects/logistics-reference-guides/images/logistics-reference-guides.webp",
+        cardImage: "assets/projects/logistics-reference-guides/images/logistics-reference-guides-card.webp",
         imageAlt: "Road freight trucks and an aircraft representing logistics.",
         resources: [
           {
@@ -346,6 +350,7 @@
         tags: ["DIY build", "Phone accessory", "Prototype"],
         icon: "smartphone",
         image: "assets/projects/phone-jiggler/images/phone-jiggler.webp",
+        cardImage: "assets/projects/phone-jiggler/images/phone-jiggler-card.webp",
         imageAlt: "Handmade cardboard phone-jiggler mechanism assembled from repurposed packaging."
       },
       {
@@ -359,6 +364,7 @@
         icon: "computer",
         featured: true,
         image: "assets/projects/personal-pc-build/images/bios-update.webp",
+        cardImage: "assets/projects/personal-pc-build/images/personal-pc-build-card.webp",
         imageAlt: "Custom RGB desktop PC beside a monitor showing a BIOS update in progress.",
         resources: [
           {
@@ -390,6 +396,7 @@
         icon: "laptop_chromebook",
         presentation: "record",
         image: "assets/projects/laptop-cleaning/images/laptop-cleaning.webp",
+        cardImage: "assets/projects/laptop-cleaning/images/laptop-cleaning-card.webp",
         imageAlt: "Laptop opened on a work surface to show its internal components during cleaning and inspection."
       },
       {
@@ -403,6 +410,7 @@
         icon: "lightbulb",
         presentation: "attempt",
         image: "assets/projects/led-bulb-teardown/images/led-bulb-teardown.webp",
+        cardImage: "assets/projects/led-bulb-teardown/images/led-bulb-teardown-card.webp",
         imageAlt: "An intact LED bulb beside its opened housing and exposed LED array."
       },
       {
@@ -416,6 +424,7 @@
         icon: "memory",
         presentation: "record",
         image: "assets/projects/soundcore-r50i-pcb-inspection/images/board-detail.webp",
+        cardImage: "assets/projects/soundcore-r50i-pcb-inspection/images/soundcore-r50i-pcb-inspection-card.webp",
         imageAlt: "Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out."
       },
       {
@@ -468,6 +477,7 @@
         tags: ["Android", "Custom ROM", "Device setup"],
         icon: "smartphone",
         image: "assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp",
+        cardImage: "assets/projects/custom-phone-os-flashing/images/custom-phone-os-flashing-card.webp",
         imageAlt: "Smartphone displaying a system setup screen against a world map."
       },
       {
@@ -480,6 +490,7 @@
         tags: ["Astronomy", "Bilingual reference", "Hand-drawn"],
         icon: "public",
         image: "assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-cover.webp",
+        cardImage: "assets/projects/solar-system-milky-way-diagram/images/solar-system-milky-way-diagram-card.webp",
         imageAlt: "Photograph of a hand-drawn solar system and astronomy reference chart.",
         resources: [
           {
@@ -498,6 +509,7 @@
         tags: ["Electrical safety", "Type A–G", "English & Arabic"],
         icon: "electrical_services",
         image: "assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-chart.webp",
+        cardImage: "assets/projects/electrical-plugs-sockets-guide/images/electrical-plugs-sockets-guide-card.webp",
         imageAlt: "Photograph of a hand-drawn bilingual electrical plug and socket chart.",
         resources: [
           {
@@ -535,6 +547,7 @@
         icon: "photo_library",
         presentation: "archive",
         image: "assets/projects/old-snacks-photos/images/university-snack-memory.webp",
+        cardImage: "assets/projects/old-snacks-photos/images/old-snacks-photos-card.webp",
         imageAlt: "A packaged savory snack and dessert photographed during university days."
       },
       {
@@ -548,6 +561,7 @@
         icon: "photo_library",
         presentation: "archive",
         image: "assets/projects/military-days-photo/images/model-aircraft.webp",
+        cardImage: "assets/projects/military-days-photo/images/military-days-photo-card.webp",
         imageAlt: "A scale model aircraft photographed indoors."
       },
       {
@@ -561,6 +575,7 @@
         icon: "stadia_controller",
         presentation: "archive",
         image: "assets/projects/pc-games-list/images/pc-gaming.webp",
+        cardImage: "assets/projects/pc-games-list/images/pc-games-list-card.webp",
         imageAlt: "Screenshot of a PC game library showing a grid of game titles.",
         resources: [
           {
