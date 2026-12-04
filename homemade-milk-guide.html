@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creamy Homemade Milk</title>
+  <style>
+    :root {
+      --bg:          #EEF3FA;
+      --surface:     #FFFFFF;
+      --navy:        #0C3660;
+      --blue:        #1565A8;
+      --blue-light:  #D4E6F7;
+      --blue-pale:   #EBF4FC;
+      --text:        #0F1923;
+      --muted:       #677488;
+      --border:      #D8E5F0;
+      --done-col:    #94A3B8;
+      --done-bg:     #F1F5F9;
+      --timer-done-bg:  #DCFCE7;
+      --timer-done-brd: #86EFAC;
+      --timer-done-txt: #166534;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:          #07192E;
+        --surface:     #0D2440;
+        --navy:        #1A5799;
+        --blue:        #60A5FA;
+        --blue-light:  #1A3D60;
+        --blue-pale:   #102035;
+        --text:        #E2EDF8;
+        --muted:       #7B9AB5;
+        --border:      #1C3A58;
+        --done-col:    #4A6680;
+        --done-bg:     #0F2033;
+        --timer-done-bg:  #064E3B;
+        --timer-done-brd: #059669;
+        --timer-done-txt: #6EE7B7;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    .header {
+      background: var(--navy);
+      padding: 3rem 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* "1 L" ghost watermark — the one bold visual moment */
+    .header::before {
+      content: '1 L';
+      position: absolute;
+      right: -0.05em;
+      bottom: -0.15em;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.045);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.02em;
+    }
+
+    .portfolio-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: #A5C8E6;
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .portfolio-link:hover, .portfolio-link:focus-visible { color: #FFFFFF; }
+
+    .header-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .header-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #7EB8E8;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .header-desc {
+      font-size: 1rem;
+      color: #A5C8E6;
+      max-width: 480px;
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    /* ── Meta bar ────────────────────────────────────────────── */
+    .meta-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .meta-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+    }
+
+    .meta-item {
+      flex: 1;
+      padding: 0.85rem 0.75rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .meta-item:last-child { border-right: none; }
+
+    .meta-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-value {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── Main layout ─────────────────────────────────────────── */
+    .main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .col-left  { grid-column: 1; }
+    .col-right { grid-column: 2; }
+    .col-full  { grid-column: 1 / -1; }
+
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+
+    /* ── Ingredients card ────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+
+    .servings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .servings-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .servings-unit {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .servings-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .s-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+      line-height: 1;
+      padding: 0;
+    }
+    .s-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
+    .s-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    .s-count {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue);
+      min-width: 1.75ch;
+      text-align: center;
+    }
+
+    /* Ingredient list */
+    .ing-list { list-style: none; }
+
+    .ing-divider {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      padding: 0.85rem 0 0.3rem;
+    }
+
+    .ing-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+    .ing-item:last-child { border-bottom: none; }
+
+    .ing-name {
+      font-size: 0.9rem;
+      color: var(--text);
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .ing-note {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .ing-amount {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── Steps ───────────────────────────────────────────────── */
+    .steps-wrap { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      cursor: pointer;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .step:hover { border-color: var(--blue); }
+    .step.done  { background: var(--done-bg); border-color: var(--border); }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .step.done .step-num { background: var(--done-col); }
+
+    .step-body { flex: 1; min-width: 0; }
+
+    .step-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      transition: color 0.2s;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      transition: opacity 0.2s;
+    }
+
+    .step.done .step-title,
+    .step.done .step-desc {
+      text-decoration: line-through;
+      color: var(--done-col);
+    }
+
+    /* Timer pill */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--blue-pale);
+      border: 1px solid var(--blue-light);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .timer-pill:hover   { background: var(--blue-light); }
+    .timer-pill.running { background: var(--blue-light); color: var(--navy); }
+    .timer-pill.done    {
+      background: var(--timer-done-bg);
+      border-color: var(--timer-done-brd);
+      color: var(--timer-done-txt);
+    }
+    .timer-num { font-variant-numeric: tabular-nums; }
+
+    /* ── Notes ───────────────────────────────────────────────── */
+    .notes-card {
+      background: var(--blue-pale);
+      border: 1px solid var(--blue-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .note {
+      display: flex;
+      gap: 0.65rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .note-icon { flex-shrink: 0; }
+    .note strong { color: var(--navy); font-weight: 700; }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 620px) {
+      .header { padding: 2rem 1.25rem 1.75rem; }
+      .header::before { font-size: 8rem; }
+
+      .main {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem 4rem;
+        gap: 1.5rem;
+      }
+
+      .col-left, .col-right, .col-full { grid-column: 1; }
+
+      .meta-item { padding: 0.6rem 0.4rem; }
+      .meta-value { font-size: 0.85rem; }
+      .meta-label { font-size: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <a class="portfolio-link" href="landing_page_projects.html?category=spreadsheets-tools-guides#project-list">← Back to Projects &amp; Guides</a>
+    <p class="header-eyebrow">Homemade Recipe</p>
+    <h1>Creamy Homemade Milk</h1>
+    <p class="header-desc">Rich, smooth milk made from scratch — customizable, budget-friendly, and ready in minutes.</p>
+  </div>
+</header>
+
+<!-- ── Meta bar ───────────────────────────────────────────────── -->
+<div class="meta-bar">
+  <div class="meta-inner">
+    <div class="meta-item">
+      <span class="meta-label">Yield</span>
+      <span class="meta-value" id="yield-val">1 litre</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Prep</span>
+      <span class="meta-value">5 min</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Rest</span>
+      <span class="meta-value">30–60 min</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Keeps</span>
+      <span class="meta-value">3–4 days</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Ingredients -->
+  <div class="col-left">
+    <h2>Ingredients</h2>
+    <div class="card">
+      <div class="servings-row">
+        <div>
+          <span class="servings-label">Glasses</span>
+          <span class="servings-unit">250 mL / 1 cup each</span>
+        </div>
+        <div class="servings-ctrl">
+          <button class="s-btn" id="btn-minus" onclick="adjust(-1)" aria-label="Fewer glasses" disabled>−</button>
+          <span class="s-count" id="s-num">4</span>
+          <button class="s-btn" id="btn-plus"  onclick="adjust(1)"  aria-label="More glasses">+</button>
+        </div>
+      </div>
+
+      <ul class="ing-list" id="ing-list"></ul>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="col-right">
+    <h2>Instructions</h2>
+    <div class="steps-wrap">
+
+      <div class="step" onclick="toggleDone(this)">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Warm the base</div>
+          <div class="step-desc">Heat a quarter of the total water until warm to the touch — never boiling. Hot water causes the powder to clump and scorch.</div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleDone(this)">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Dissolve the powder</div>
+          <div class="step-desc">Gradually whisk the milk powder into the warm water, adding it little by little until completely smooth and lump-free.</div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleDone(this)">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Add flavorings</div>
+          <div class="step-desc">Stir in the sugar, vanilla, salt, and optional butter or cream until fully combined into the warm base.</div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleDone(this)">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Dilute and mix</div>
+          <div class="step-desc">Pour in the remaining cold water and stir until the mixture is completely uniform and silky.</div>
+        </div>
+      </div>
+
+      <div class="step" onclick="toggleDone(this)">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Chill and rest</div>
+          <div class="step-desc">Transfer to a sealed pitcher and refrigerate. Rest for at least 30–60 min — this lets the milk proteins hydrate fully for a richer taste.</div>
+          <span class="timer-pill" id="timer" onclick="event.stopPropagation(); tickTimer()">
+            ⏱ <span class="timer-num" id="timer-txt">Start 1-hr timer</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="col-full">
+    <h2>Tips &amp; Notes</h2>
+    <div class="notes-card">
+      <div class="note">
+        <span class="note-icon">🧈</span>
+        <span><strong>For extra creaminess:</strong> Add 1 tbsp melted butter for a fuller body, or 2 tbsp heavy cream for a lush, indulgent result. Leave both out for a lighter everyday milk.</span>
+      </div>
+      <div class="note">
+        <span class="note-icon">🌡️</span>
+        <span><strong>Rest time matters:</strong> The 30–60 minute chill isn't just about temperature — the proteins hydrate as it rests, noticeably improving the taste and mouthfeel.</span>
+      </div>
+      <div class="note">
+        <span class="note-icon">☕</span>
+        <span><strong>Versatile:</strong> Enjoy cold, pour over cereal, or froth for coffee and tea. It foams well for lattes.</span>
+      </div>
+      <div class="note">
+        <span class="note-icon">📅</span>
+        <span><strong>Storage:</strong> Keep refrigerated in an airtight container, up to 3–4 days. Always shake or stir before serving.</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ── Ingredient data ─────────────────────────────────────────
+  const BASE = 4;
+  const INGS = [
+    { group: 'base',   name: 'Warm water',       note: 'not boiling',           amt: 250,  unit: 'ml'    },
+    { group: 'base',   name: 'Cold water',        note: '',                      amt: 750,  unit: 'ml'    },
+    { group: 'base',   name: 'Whole milk powder', note: '≈ 11–12 tbsp, packed', amt: 135,  unit: 'g'     },
+    { group: 'flavor', name: 'Sugar',             note: 'optional',              amt: 1.5,  unit: 'tsp'   },
+    { group: 'flavor', name: 'Vanilla extract',   note: 'optional',              amt: 0.5,  unit: 'tsp'   },
+    { group: 'flavor', name: 'Salt',              note: 'optional',              amt: 1,    unit: 'pinch' },
+    { group: 'cream',  name: 'Butter, melted',    note: 'optional — or use 2 tbsp heavy cream', amt: 1, unit: 'tbsp' },
+  ];
+
+  let servings = 4;
+
+  function fmt(a, u) {
+    if (u === 'ml') {
+      if (a >= 1000) {
+        const v = a / 1000;
+        return (v === Math.floor(v) ? v : +v.toFixed(2)) + ' L';
+      }
+      return Math.round(a) + ' ml';
+    }
+    if (u === 'g') {
+      if (a >= 1000) return +(a / 1000).toFixed(2) + ' kg';
+      return Math.round(a * 10) / 10 + ' g';
+    }
+    if (u === 'tsp') {
+      const r = Math.round(a * 4) / 4;
+      if (r >= 3) {
+        const t = r / 3;
+        return (t === Math.floor(t) ? t : +t.toFixed(2)) + ' tbsp';
+      }
+      return r + ' tsp';
+    }
+    if (u === 'tbsp') {
+      return (Math.round(a * 4) / 4) + ' tbsp';
+    }
+    if (u === 'pinch') {
+      const n = Math.max(1, Math.round(a));
+      return n === 1 ? '1 pinch' : n + ' pinches';
+    }
+    return a + ' ' + u;
+  }
+
+  function render() {
+    const r = servings / BASE;
+    let html = '', lastGroup = null;
+
+    INGS.forEach(ing => {
+      if (ing.group !== lastGroup) {
+        if (ing.group === 'flavor') html += `<li class="ing-divider">Flavorings</li>`;
+        if (ing.group === 'cream')  html += `<li class="ing-divider">For creaminess</li>`;
+        lastGroup = ing.group;
+      }
+      const display = fmt(ing.amt * r, ing.unit);
+      html += `<li class="ing-item">
+        <span class="ing-name">${ing.name}${ing.note ? `<span class="ing-note">${ing.note}</span>` : ''}</span>
+        <span class="ing-amount">${display}</span>
+      </li>`;
+    });
+
+    document.getElementById('ing-list').innerHTML = html;
+
+    const totalMl = 1000 * r;
+    const yv = document.getElementById('yield-val');
+    if (totalMl < 1000) {
+      yv.textContent = totalMl + ' mL';
+    } else {
+      const L = totalMl / 1000;
+      yv.textContent = (L === Math.floor(L) ? L : +L.toFixed(2)) + ' litre' + (L !== 1 ? 's' : '');
+    }
+  }
+
+  function adjust(d) {
+    const n = servings + d;
+    if (n < 1 || n > 12) return;
+    servings = n;
+    document.getElementById('s-num').textContent = servings;
+    document.getElementById('btn-minus').disabled = servings === 1;
+    document.getElementById('btn-plus').disabled  = servings === 12;
+    render();
+  }
+
+  function toggleDone(el) { el.classList.toggle('done'); }
+
+  // ── Timer ───────────────────────────────────────────────────
+  let remaining = 3600, ticking = false, done = false, iv = null;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function fmtTime(s) { return Math.floor(s / 60) + ':' + pad(s % 60); }
+
+  function tickTimer() {
+    if (done) {
+      // reset
+      done = false; ticking = false; remaining = 3600; clearInterval(iv);
+      const el = document.getElementById('timer');
+      el.className = 'timer-pill';
+      document.getElementById('timer-txt').textContent = 'Start 1-hr timer';
+      return;
+    }
+    if (ticking) {
+      clearInterval(iv); ticking = false;
+      document.getElementById('timer').classList.remove('running');
+      document.getElementById('timer-txt').textContent = 'Resume — ' + fmtTime(remaining);
+    } else {
+      ticking = true;
+      document.getElementById('timer').classList.add('running');
+      iv = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(iv); ticking = false; done = true;
+          const el = document.getElementById('timer');
+          el.className = 'timer-pill done';
+          document.getElementById('timer-txt').textContent = 'Done — tap to reset';
+        } else {
+          document.getElementById('timer-txt').textContent = fmtTime(remaining) + ' left';
+        }
+      }, 1000);
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ category: "Spreadsheets, Tools & Guides"
 section: "Operations & Workflow Guides"
 year: ""
 status: "Draft"
-cover_image: ""
+cover_image: "assets/projects/supplier-communication-toolkit/images/supplier-communication.webp"
 ---
 
 # Supplier Communication Toolkit
@@ -34,8 +34,7 @@ A sequence of supplier communication templates for product inquiries, samples, q
 
 ## Images
 
-- Cover photo: not added yet.
-- Add scans or photos to `images/` and include a short description for each.
+- Cover photo: `../../_INBOX/images/Supplier Communication` (reviewed WebP copy on the website).
 
 ## Project files or links
 

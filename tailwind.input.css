@@ -473,13 +473,11 @@ body {
 
 .project-filter-list {
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
   gap: 0.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overflow: visible;
   padding: 0.25rem 0.25rem 0.75rem;
-  scrollbar-color: var(--color-hairline) transparent;
-  scrollbar-width: thin;
 }
 
 .project-filter-button {
@@ -553,6 +551,7 @@ body {
 }
 
 .project-card-list {
+  scroll-margin-top: 5.5rem;
   display: grid;
   gap: 1.5rem;
   list-style: none;
@@ -706,32 +705,6 @@ body {
 
 .project-art-frame .material-symbols-outlined {
   font-size: 4rem;
-}
-
-.project-art--systems .project-art-frame {
-  border-radius: 1rem;
-  transform: rotate(-3deg);
-}
-
-.project-art--systems .project-art-frame::before {
-  border-radius: 0.5rem;
-}
-
-.project-art--operations .project-art-frame {
-  border-radius: 1.25rem;
-  transform: rotate(3deg);
-}
-
-.project-art--operations .project-art-frame::before {
-  border-radius: 0.75rem;
-}
-
-.project-art--tools .project-art-frame {
-  border-radius: 0.5rem;
-}
-
-.project-art--tools .project-art-frame::before {
-  border-radius: 0.25rem;
 }
 
 .project-detail-card {

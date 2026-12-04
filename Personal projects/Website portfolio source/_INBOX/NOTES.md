@@ -19,11 +19,9 @@ Original files stay in this inbox. The website uses separate optimized copies un
 - `images/Electric Blugs.png` → earlier source for the **International Electrical Plugs & Sockets Guide**; the website now uses the improved scan listed below.
 - `images/University days.jpg` → cover for **Old Snacks Photos**.
 
-## Held locally; not published
+## Earlier items held locally
 
-- `images/Military Days.jpg` — context is unclear; the photo alone does not establish what project or event it represents.
-- `images/PC Background.jpg` — desktop wallpaper, not project evidence.
-- `images/VPN Explained.png` — includes a sparkle watermark and simplified technical claims; hold until its source and accuracy are checked.
+- `images/Cool guy.jpg` — no matching project or source/usage context has been identified; do not publish until clarified.
 
 
 ## New materials reviewed — 4 December 2026
@@ -53,3 +51,24 @@ Original files remain in `_INBOX`; the website uses optimized copies.
 - `images/New/Tracking Pixel` → Tracking Pixel cover illustration; the private source and endpoint remain unpublished.
 
 All published image copies are WebP with EXIF metadata removed.
+
+## Additional inbox items reviewed — 4 December 2026
+
+### Added to the website
+
+- `images/Supplier Communication` → **Supplier Communication Toolkit** cover.
+- `images/Github repos` → **GitHub Repositories** cover.
+- `images/Laptop Cleaning.jpg` → new **Laptop Cleaning** card under Hardware, Tinkering & Mods. It documents an opened laptop for cleaning and inspection; the public copy has camera metadata removed.
+- `images/Military Days.jpg` → **Military Days Photo Archive** under Archives & Curated Lists. It shows a scale model aircraft; the public copy has camera and GPS metadata removed and is presented as a memory, not a build.
+- `files/Gaming list.txt` → download linked from **PC Games List**.
+- `files/Creamy_Homemade_Milk.html` → **Creamy Homemade Milk Guide**. The hosted copy removes external font requests and links back to the Projects page.
+- `files/Insurance_Basics_101_Auto(Training).docx` → **Auto Insurance Basics 101**. Only a separate reviewed training copy is public; the original remains unchanged.
+
+### Sorted for local reference; not public website downloads
+
+- `files/advanceStartWorkV2.py` → Code, Firmware & OS Mods / Work Launcher. It depends on local configuration and environment credentials.
+- `files/Quote Distributer code.gs` → Code, Firmware & OS Mods / Quote Distributor. It is configured for personal spreadsheets and should remain private.
+- `files/intelligence-report-template-library.pdf` → Spreadsheets, Tools & Guides / Third-party Intelligence Templates. The file names an external publisher and is not redistributed.
+- `images/Cool guy.jpg` remains in `_INBOX` until its source and intended project are known.
+
+All inbox originals remain unchanged. The website links only to reviewed derivatives.

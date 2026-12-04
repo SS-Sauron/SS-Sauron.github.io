@@ -6,7 +6,7 @@
         id: "spreadsheets-tools-guides",
         name: "Spreadsheets, Tools & Guides",
         icon: "table_chart",
-        description: "Calculators, troubleshooting guides, and practical reference guides."
+        description: "Calculators, troubleshooting notes, everyday guides, and practical references."
       },
       {
         id: "hardware-tinkering-mods",
@@ -24,13 +24,13 @@
         id: "sketchbook-visual-notes",
         name: "Sketchbook & Visual Notes",
         icon: "draw",
-        description: "Drawings, practice studies, and illustrated bilingual charts."
+        description: "Hand-drawn bilingual reference charts and visual notes."
       },
       {
         id: "archives-curated-lists",
         name: "Archives & Curated Lists",
         icon: "inventory_2",
-        description: "Personal photo archives and curated gaming lists."
+        description: "Personal photo memories and curated gaming lists."
       }
     ],
     projects: [
@@ -149,6 +149,39 @@
         ]
       },
       {
+        id: "homemade-milk-guide",
+        title: "Creamy Homemade Milk Guide",
+        category: "spreadsheets-tools-guides",
+        section: "Everyday Guides",
+        kind: "Interactive recipe",
+        description: "A step-by-step milk-powder recipe with adjustable servings, ingredient quantities, preparation notes, and a rest timer.",
+        tags: ["Recipe", "Serving calculator", "Kitchen guide"],
+        icon: "local_cafe",
+        resources: [
+          {
+            label: "Open the interactive recipe",
+            url: "homemade-milk-guide.html"
+          }
+        ]
+      },
+      {
+        id: "insurance-basics-101",
+        title: "Auto Insurance Basics 101",
+        category: "spreadsheets-tools-guides",
+        section: "Everyday Guides",
+        kind: "Training reference",
+        description: "U.S.-focused training notes on auto policy structure, common coverage terms, cancellation, and discount examples. Laws and policy terms vary, so check current state guidance and the policy contract.",
+        tags: ["Insurance", "Training notes", "United States"],
+        icon: "policy",
+        resources: [
+          {
+            label: "Download reviewed training notes (DOCX)",
+            url: "assets/projects/insurance-basics-101/files/Insurance_Basics_101_Auto_Public.docx",
+            download: true
+          }
+        ]
+      },
+      {
         id: "network-utilities-notes",
         title: "Network Utilities & Notes",
         category: "spreadsheets-tools-guides",
@@ -229,6 +262,8 @@
         description: "Reusable message templates and decision notes for supplier inquiries, sampling, pricing discussions, and order confirmation.",
         tags: ["Supplier communication", "Sourcing", "Templates"],
         icon: "inventory_2",
+        image: "assets/projects/supplier-communication-toolkit/images/supplier-communication.webp",
+        imageAlt: "Illustration of a supplier and customer shaking hands, surrounded by words about trust and quality.",
         resources: [
           {
             label: "Download supplier communication toolkit (DOCX)",
@@ -326,6 +361,18 @@
         imageAlt: "Retired laptop used as a Linux home server, with its terminal display blurred to hide network details."
       },
       {
+        id: "laptop-cleaning",
+        title: "Laptop Cleaning",
+        category: "hardware-tinkering-mods",
+        section: "Repurposing & Repair",
+        kind: "Maintenance photo record",
+        description: "Photo documentation of a laptop opened for internal cleaning and inspection.",
+        tags: ["Laptop maintenance", "Disassembly", "Cleaning"],
+        icon: "laptop_chromebook",
+        image: "assets/projects/laptop-cleaning/images/laptop-cleaning.webp",
+        imageAlt: "Laptop opened on a work surface to show its internal components during cleaning and inspection."
+      },
+      {
         id: "led-bulb-teardown",
         title: "LED Bulb Teardown",
         category: "hardware-tinkering-mods",
@@ -358,6 +405,8 @@
         description: "A curated entry point for personal repositories, open-source scripts, automation tools, and software experiments.",
         tags: ["GitHub", "Open source", "Automation"],
         icon: "code",
+        image: "assets/projects/github-repositories/images/github-repositories.webp",
+        imageAlt: "Illustration of a GitHub code repository and developer tools.",
         url: "https://github.com/SS-Sauron",
         linkLabel: "View GitHub profile"
       },
@@ -390,56 +439,6 @@
         icon: "smartphone",
         image: "assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp",
         imageAlt: "Smartphone displaying a system setup screen against a world map."
-      },
-      {
-        id: "workspace-hardware-sketches",
-        title: "Workspace & Hardware Sketches",
-        category: "sketchbook-visual-notes",
-        section: "Still Life & Everyday Tech Studies",
-        kind: "Pencil studies",
-        description: "Observational drawings of a desk setup, an Acer desktop tower with an HP printer, a Katron CRT television, and a bedside lamp.",
-        tags: ["Workspace", "Hardware", "Still life"],
-        icon: "desktop_windows"
-      },
-      {
-        id: "objects-and-apparel",
-        title: "Objects & Apparel",
-        category: "sketchbook-visual-notes",
-        section: "Still Life & Everyday Tech Studies",
-        kind: "Pencil studies",
-        description: "Detailed studies of custom Air Force-style sneakers and familiar household objects.",
-        tags: ["Sneaker study", "Household objects", "Observation"],
-        icon: "checkroom"
-      },
-      {
-        id: "portraits-and-figures",
-        title: "Portraits & Figures",
-        category: "sketchbook-visual-notes",
-        section: "Characters, Creatures & Surreal Concepts",
-        kind: "Character sketches",
-        description: "Character studies, expressive faces, and anime-inspired portraits exploring pose and expression.",
-        tags: ["Portraits", "Figures", "Character design"],
-        icon: "face"
-      },
-      {
-        id: "surreal-imaginative-doodles",
-        title: "Surreal & Imaginative Doodles",
-        category: "sketchbook-visual-notes",
-        section: "Characters, Creatures & Surreal Concepts",
-        kind: "Concept sketches",
-        description: "Playful concepts including a skeleton and banana study, a mechanical claw tending a flower, imaginative creatures, insects, and animal studies of a penguin, cat, and dog.",
-        tags: ["Concept art", "Creatures", "Animal studies"],
-        icon: "pets"
-      },
-      {
-        id: "art-fundamentals-practice-sheets",
-        title: "Art Fundamentals & Practice Sheets",
-        category: "sketchbook-visual-notes",
-        section: "Art Fundamentals & Practice Sheets",
-        kind: "Drawing exercises",
-        description: "Practice sheets for B, H, and HB graphite grades, rule-of-thirds grids, light and dark contrast, shaded 3D forms, and geometric shape breakdowns.",
-        tags: ["Graphite grades", "Composition", "Shading"],
-        icon: "grid_4x4"
       },
       {
         id: "solar-system-milky-way-diagram",
@@ -508,6 +507,18 @@
         imageAlt: "A packaged savory snack and dessert photographed during university days."
       },
       {
+        id: "military-days-photo",
+        title: "Military Days Photo Archive",
+        category: "archives-curated-lists",
+        section: "Personal Archives",
+        kind: "Personal photo",
+        description: "A preserved personal photo from the Military Days archive, showing a scale model aircraft. The image is presented as a memory, not as evidence of a hardware build.",
+        tags: ["Personal archive", "Model aircraft", "Photo memory"],
+        icon: "photo_library",
+        image: "assets/projects/military-days-photo/images/model-aircraft.webp",
+        imageAlt: "A scale model aircraft photographed indoors."
+      },
+      {
         id: "pc-games-list",
         title: "PC Games List",
         category: "archives-curated-lists",
@@ -515,7 +526,14 @@
         kind: "Gaming catalog",
         description: "A curated catalog of favorite and notable PC games, with room for personal notes and discoveries.",
         tags: ["PC gaming", "Curated list", "Archive"],
-        icon: "stadia_controller"
+        icon: "stadia_controller",
+        resources: [
+          {
+            label: "Download the curated PC games list (TXT)",
+            url: "assets/projects/pc-games-list/files/PC_Games_List.txt",
+            download: true
+          }
+        ]
       }
     ]
   };

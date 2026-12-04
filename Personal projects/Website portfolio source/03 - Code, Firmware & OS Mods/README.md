@@ -2,8 +2,8 @@
 
 Projects listed on the website:
 
-- GitHub Repositories
-- Tracking Pixel — only a sanitized project overview is public. The original source file remains local because it contains credential and personal-data handling that needs review.
+- GitHub Repositories — now has a reviewed project-cover image and links to the public GitHub profile.
+- Tracking Pixel — website links only to the sanitized overview, never the raw source or live endpoint.
 - Custom Phone OS Flashing
 
-Carousel Divider & Button and Old PC as a Server are not listed because no supporting proof was found. The Tracking Pixel source code is not included in the public repository.
+Inbox automation sources (`Quote Distributer code.gs` and `advanceStartWorkV2.py`) are sorted into local project folders for reference. Keep them out of public downloads until spreadsheet configuration, dependencies, and credentials are reviewed.

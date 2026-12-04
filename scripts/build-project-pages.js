@@ -58,7 +58,7 @@ function renderProject(project, category) {
     ? '<a class="project-card-external-link" href="' + escapeHtml(project.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(project.linkLabel) + "</a>"
     : "";
   const imageClass = project.image ? " has-image" : "";
-  const imageLabel = project.image ? " project image" : " image placeholder";
+  const imageLabel = project.image ? " project image" : " project icon";
   const image = project.image
     ? '<img class="project-art-image" src="' + escapeHtml(project.image) + '" alt="' + escapeHtml(project.imageAlt || "") + '" loading="lazy" decoding="async">'
     : "";
@@ -80,7 +80,7 @@ function renderProject(project, category) {
     '            <figure class="project-art project-art--' + escapeHtml(project.category) + imageClass + '" aria-label="' + escapeHtml(project.title + imageLabel) + '">',
     image ? "              " + image : "",
     '              <div class="project-art-frame" aria-hidden="true"><span class="material-symbols-outlined">' + escapeHtml(project.icon || category.icon) + "</span></div>",
-    "              <figcaption>" + (project.image ? "PROJECT PHOTO" : "PHOTO / SCAN TO ADD") + "</figcaption>",
+    "              <figcaption>" + (project.image ? "PROJECT VISUAL" : "ICON PREVIEW") + "</figcaption>",
     "            </figure>",
     "          </article>",
     "        </li>"
@@ -90,15 +90,10 @@ function renderProject(project, category) {
 const categoryById = new Map(catalog.categories.map(function (category) {
   return [category.id, category];
 }));
-const counts = new Map(catalog.categories.map(function (category) {
-  return [category.id, 0];
-}));
-
 catalog.projects.forEach(function (project) {
   if (!categoryById.has(project.category)) {
     throw new Error("Unknown category for project " + project.id + ": " + project.category);
   }
-  counts.set(project.category, counts.get(project.category) + 1);
 });
 
 const homeCategories = catalog.categories.map(function (category, index) {

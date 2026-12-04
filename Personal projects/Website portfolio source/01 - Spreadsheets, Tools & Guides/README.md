@@ -1,16 +1,19 @@
 # Spreadsheets, Tools & Guides
 
-Projects in this collection:
+Projects listed on the website:
 
-- ROI Sheet — public workbook with stock profit/return, dividend, NAV, target-price, and investment-fund scenario calculators. Its public copy has blank transactions and zero-default editable assumptions.
+- ROI Sheet
 - Amazon Sheet
 - Personal Loan Calculator
-- Credit Card Reference Guide — reviewed public edition linked from the website; original remains in `_INBOX/files/`.
+- Credit Card Reference Guide
 - Printer Troubleshooting Guide
+- Personal Info Template
+- Creamy Homemade Milk Guide — interactive recipe and serving calculator.
+- Auto Insurance Basics 101 — reviewed U.S.-focused training notes with state and policy caveats.
 - Network Utilities & Notes
-- Wake-on-WAN Guide — includes an ESP32 setup photo.
-- Supplier Communication Toolkit
+- Wake-on-WAN Guide
+- Supplier Communication Toolkit — now has a reviewed website cover image.
 - Logistics Reference Guides
 - Ethical Hacking Lab Plan
 
-Hobby Tracker is not listed on the website because no supporting project file or screenshot was found. Add evidence to a project folder before publishing it.
+Keep source documents in their project folders or `_INBOX`; publish only reviewed copies.

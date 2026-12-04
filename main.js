@@ -115,7 +115,7 @@
 
     const figure = document.createElement('figure');
     figure.className = 'project-art project-art--' + project.category;
-    figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' image placeholder');
+    figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' project icon');
 
     if (project.image) {
       const image = document.createElement('img');
@@ -137,7 +137,7 @@
     frame.setAttribute('aria-hidden', 'true');
     frame.appendChild(makeTextElement('span', 'material-symbols-outlined', project.icon || category.icon));
     figure.appendChild(frame);
-    figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT PHOTO' : 'PHOTO / SCAN TO ADD'));
+    figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT VISUAL' : 'ICON PREVIEW'));
 
     article.appendChild(copy);
     article.appendChild(figure);
@@ -147,16 +147,8 @@
 
   if (catalog && Array.isArray(catalog.categories) && Array.isArray(catalog.projects)) {
     const categoriesById = new Map();
-    const countsByCategory = new Map();
     catalog.categories.forEach(function (category) {
       categoriesById.set(category.id, category);
-      countsByCategory.set(category.id, 0);
-    });
-
-    catalog.projects.forEach(function (project) {
-      if (countsByCategory.has(project.category)) {
-        countsByCategory.set(project.category, countsByCategory.get(project.category) + 1);
-      }
     });
 
     if (categoryList) {
@@ -359,7 +351,7 @@
 
       const figure = document.createElement('figure');
       figure.className = 'project-art project-detail-art project-art--' + project.category;
-      figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' image placeholder');
+      figure.setAttribute('aria-label', project.image ? project.title + ' project image' : project.title + ' project icon');
 
       if (project.image) {
         const image = document.createElement('img');
@@ -381,7 +373,7 @@
       frame.setAttribute('aria-hidden', 'true');
       frame.appendChild(makeTextElement('span', 'material-symbols-outlined', project.icon || category.icon));
       figure.appendChild(frame);
-      figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT PHOTO' : 'PHOTO / SCAN TO ADD'));
+      figure.appendChild(makeTextElement('figcaption', '', project.image ? 'PROJECT VISUAL' : 'ICON PREVIEW'));
 
       article.appendChild(copy);
       article.appendChild(figure);
