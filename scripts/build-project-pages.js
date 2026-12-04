@@ -267,7 +267,7 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
   const loading = detailPage ? "eager" : "lazy";
   return [
     '<figure class="' + className + escapeHtml(project.category) + ' has-image">',
-    '  <img class="project-art-image" src="' + escapeHtml(localHref(imageUrl, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="' + loading + '" decoding="async">',
+    '  <img class="project-art-image" src="' + escapeHtml(localHref(imageUrl, pagePrefix)) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + dimensions.width + '" height="' + dimensions.height + '" loading="' + loading + '" decoding="async"' + (detailPage ? ' fetchpriority="high"' : '') + '>',
     "</figure>"
   ].join("\n");
 }
@@ -313,7 +313,7 @@ function renderFeaturedProject(project, category, dimensions, index) {
   return [
     '        <li class="project-feature-item">',
     '          <article class="project-feature-card">',
-    '            <img class="project-feature-image" src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + imageDimensionsForCard.width + '" height="' + imageDimensionsForCard.height + '" loading="eager" decoding="async"' + (index === 0 ? ' fetchpriority="high"' : "") + ">",
+    '            <img class="project-feature-image" src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(project.imageAlt) + '" width="' + imageDimensionsForCard.width + '" height="' + imageDimensionsForCard.height + '" loading="' + (index === 0 ? 'eager' : 'lazy') + '" decoding="async"' + (index === 0 ? ' fetchpriority="high"' : "") + ">",
     '            <div class="project-feature-copy">',
     '              <span class="project-category-label">' + escapeHtml(category.name) + "</span>",
     '              <h3><a href="' + escapeHtml(detail) + '">' + escapeHtml(project.title) + "</a></h3>",

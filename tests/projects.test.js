@@ -384,7 +384,7 @@ test("project-card and generated detail images use measured dimensions and appro
   assert.equal(featureImages.length, featuredProjects.length);
 
   featureImages.forEach(function (tag, index) {
-    assert.match(tag, /\bloading="eager"/);
+    assert.match(tag, index === 0 ? /\bloading="eager"/ : /\bloading="lazy"/);
     assert.match(tag, /\bdecoding="async"/);
     if (index === 0) assert.match(tag, /\bfetchpriority="high"/);
     else assert.doesNotMatch(tag, /\bfetchpriority=/);
@@ -406,6 +406,7 @@ test("project-card and generated detail images use measured dimensions and appro
     const detailImage = detailHtml.match(/<img\b[^>]*class="project-art-image"[^>]*>/);
     assert.ok(detailImage, `missing detail image: ${project.id}`);
     assert.match(detailImage[0], /\bloading="eager"/);
+    assert.match(detailImage[0], /\bfetchpriority="high"/);
     assert.match(detailImage[0], /\bdecoding="async"/);
     assert.ok(detailImage[0].includes(`src="../${project.image}"`), `detail page should keep full image: ${project.id}`);
     assertImageDimensions(detailImage[0], project.image);
@@ -415,6 +416,14 @@ test("project-card and generated detail images use measured dimensions and appro
   assert.ok(portrait, "homepage portrait should exist");
   assertImageDimensions(portrait[0], "assets/images/youssef-seleem.webp");
   assert.match(portrait[0], /\bfetchpriority="high"/);
+  assert.match(portrait[0], /\bsrcset="[^"]*youssef-seleem-480\.webp 480w[^"]*youssef-seleem-960\.webp 960w[^"]*youssef-seleem-1280\.webp 1280w[^"]*"/);
+  assert.match(portrait[0], /\bsizes="[^"]*"/);
+  [480, 960, 1280].forEach(function (width) {
+    const responsivePortrait = path.join(root, `assets/images/youssef-seleem-${width}.webp`);
+    assert.ok(fs.existsSync(responsivePortrait), `missing responsive portrait: ${width}px`);
+    assert.equal(imageDimensions(responsivePortrait).width, width);
+  });
+  assert.ok(fs.statSync(path.join(root, "assets/fonts/material-symbols-outlined.woff2")).size < 200 * 1024, "icon font should remain subset to used ligatures");
 
   assert.doesNotMatch(read("main.js"), /(?:innerHTML|outerHTML)\s*=|replaceChildren\s*\(|insertAdjacentHTML\s*\(/);
 });
