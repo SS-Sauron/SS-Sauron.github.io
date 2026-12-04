@@ -1,6 +1,6 @@
 # Project catalog workflow
 
-`project-catalog.js` is the single content source for the project index. The build reads it to generate the homepage collection links, the featured and full project lists, the category filter buttons, a static detail page for each project, and the directory used by older project links.
+`project-catalog.js` is the single content source for the project index. The build reads it to generate the homepage collection links, the featured and full project lists, category filter buttons, a static detail page for each project, and the directory used by older project links. Optional `caseStudy` fields add only documented purpose, approach, tools or disciplines, outcome, and lessons to selected detail pages.
 
 The generated project cards and detail pages are plain HTML. They remain readable and navigable without JavaScript. `main.js` only enhances the category filters, mobile navigation, and redirects old `project-detail.html?id=...` links to the new static pages.
 
@@ -10,7 +10,9 @@ Edit `project-catalog.js`. Give each project a stable lowercase id, title, categ
 
 Add an `image` and accurate `imageAlt` when a public cover is ready. Use an empty `imageAlt` only for a decorative image. Add public resources with clear labels and repository-relative paths. Use `download: true` only for downloadable local files. External links open in a new tab with safe `rel` attributes and are labeled accordingly.
 
-Run `npm run build` after changing catalog data. The build checks category and project IDs, image dimensions, image alt text, local resources, and download targets before generating the pages. It also rebuilds `styles.css`. Do not edit generated project cards or files under `project-details/` directly; change the catalog or `project-details-template.html`, then rebuild. Commit the catalog, generated HTML, CSS, and any public assets together.
+Run `npm run build` after changing catalog data. The build checks category and project IDs, image dimensions, image alt text, local resources, and download targets before generating pages. It writes canonical and social metadata into detail pages, rebuilds `sitemap.xml` and `robots.txt`, and rebuilds `styles.css`. `site-config.json` is the source for the deployed site origin, social-preview fallback, and the explicit list of public main pages. The sitemap includes the `project-detail.html` directory as a public fallback but omits query-based legacy URLs. Templates and local staging files are excluded.
+
+Do not edit generated project cards, sitemap files, or files under `project-details/` directly; change the catalog, `project-details-template.html`, or `site-config.json`, then rebuild. The build removes obsolete generated detail files whose project IDs are no longer in the catalog. `npm test` runs dependency-free Node tests for generated SEO metadata, sitemap entries, static fallback, resources, and filter URL/history behavior. A browser check with JavaScript disabled remains useful when changing the page markup. Commit source files and regenerated HTML, sitemap, robots, and CSS together.
 
 ## Add a project image or file
 

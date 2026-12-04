@@ -1,9 +1,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const catalog = require("../project-catalog.js");
+const siteConfig = require("../site-config.json");
+const { buildProjectPageMetadata } = require("./project-page-metadata.js");
 
 const root = path.resolve(__dirname, "..");
 const detailsDirectory = path.join(root, "project-details");
+const siteOrigin = new URL(siteConfig.origin);
 const allowedPresentations = new Set(["archive", "record", "attempt", "prototype"]);
 const downloadableExtensions = new Set([
   ".csv", ".doc", ".docx", ".pdf", ".png", ".jpg", ".jpeg", ".webp",
@@ -17,6 +20,43 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function absoluteSiteUrl(pathname) {
+  return new URL(pathname, siteOrigin).href;
+}
+
+function validateSiteConfig() {
+  if (siteOrigin.protocol !== "https:" || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash) {
+    throw new Error("site-config.json origin must be an HTTPS site origin without a path, query, or fragment.");
+  }
+  if (!siteConfig.socialPreviewImage || !siteConfig.socialPreviewAlt) {
+    throw new Error("site-config.json must define the fallback social preview image and its alt text.");
+  }
+  localFileForUrl(siteConfig.socialPreviewImage);
+  if (!Array.isArray(siteConfig.sitemapPages) || siteConfig.sitemapPages.length === 0) {
+    throw new Error("site-config.json must list the public main pages for the sitemap.");
+  }
+
+  const seen = new Set();
+  siteConfig.sitemapPages.forEach(function (pageUrl) {
+    if (typeof pageUrl !== "string" || !pageUrl.startsWith("/") || pageUrl.startsWith("//") || /[?#]/.test(pageUrl)) {
+      throw new Error("Invalid sitemap page URL: " + pageUrl);
+    }
+    if (seen.has(pageUrl)) throw new Error("Duplicate sitemap page URL: " + pageUrl);
+    seen.add(pageUrl);
+    const relativePath = pageUrl === "/" ? "index.html" : decodeURIComponent(pageUrl.slice(1));
+    localFileForUrl(relativePath);
+  });
 }
 
 function replaceMarkedBlock(fileName, startMarker, endMarker, content) {
@@ -138,6 +178,18 @@ function validateCatalog() {
     }
     if (project.presentation && !allowedPresentations.has(project.presentation)) {
       throw new Error("Unknown presentation style for project " + project.id + ": " + project.presentation);
+    }
+    if (project.caseStudy) {
+      const caseStudyFields = ["purpose", "approach", "disciplines", "outcome", "lessonsLearned"];
+      caseStudyFields.forEach(function (field) {
+        const value = project.caseStudy[field];
+        if (value !== undefined && value !== null && typeof value !== "string" && !(Array.isArray(value) && value.every(function (item) { return typeof item === "string"; }))) {
+          throw new Error("Invalid case-study field " + field + " for project " + project.id);
+        }
+      });
+      if (Object.keys(project.caseStudy).some(function (field) { return !caseStudyFields.includes(field); })) {
+        throw new Error("Unknown case-study field for project " + project.id);
+      }
     }
 
     if (project.image) {
@@ -286,6 +338,34 @@ function renderResource(resource, pagePrefix) {
   return '<li><a class="project-resource-link" href="' + escapeHtml(localHref(resource.url, pagePrefix)) + '" ' + attributes.join(" ") + '>' + escapeHtml(resource.label) + (context ? " " + context : "") + "</a></li>";
 }
 
+function renderCaseStudy(project) {
+  if (!project.caseStudy) return "";
+  const fields = [
+    ["Purpose", project.caseStudy.purpose],
+    ["Approach", project.caseStudy.approach],
+    ["Tools & disciplines", project.caseStudy.disciplines],
+    ["Outcome", project.caseStudy.outcome],
+    ["Lessons learned", project.caseStudy.lessonsLearned]
+  ].filter(function (entry) {
+    return Array.isArray(entry[1]) ? entry[1].length > 0 : Boolean(entry[1]);
+  });
+  if (fields.length === 0) return "";
+
+  return [
+    '<section class="project-detail-case-study" aria-labelledby="project-case-study-title">',
+    '  <h2 id="project-case-study-title">Project notes</h2>',
+    '  <dl>',
+    fields.map(function (entry) {
+      const content = Array.isArray(entry[1])
+        ? "<ul>" + entry[1].map(function (item) { return "<li>" + escapeHtml(item) + "</li>"; }).join("") + "</ul>"
+        : "<p>" + escapeHtml(entry[1]) + "</p>";
+      return "    <div><dt>" + escapeHtml(entry[0]) + "</dt><dd>" + content + "</dd></div>";
+    }).join("\n"),
+    "  </dl>",
+    "</section>"
+  ].join("\n");
+}
+
 function renderProjectDetail(project, category) {
   const resources = resourcesFor(project);
   const kindClass = project.presentation ? " project-kind--" + project.presentation : "";
@@ -318,6 +398,7 @@ function renderProjectDetail(project, category) {
     '      <h2 id="project-overview-title">Overview</h2>',
     '      <p class="project-detail-summary">' + escapeHtml(project.description) + "</p>",
     "    </section>",
+    renderCaseStudy(project),
     '    <dl class="project-detail-facts">',
     '      <div><dt>Collection</dt><dd>' + escapeHtml(category.name) + "</dd></div>",
     '      <div><dt>Section</dt><dd>' + escapeHtml(project.section) + "</dd></div>",
@@ -359,17 +440,47 @@ function writeProjectDetails() {
   const templatePath = path.join(root, "project-details-template.html");
   const template = fs.readFileSync(templatePath, "utf8");
   fs.mkdirSync(detailsDirectory, { recursive: true });
+  const generatedNames = new Set(catalog.projects.map(function (project) { return project.id + ".html"; }));
+  fs.readdirSync(detailsDirectory, { withFileTypes: true }).forEach(function (entry) {
+    if (entry.isFile() && entry.name.endsWith(".html") && !generatedNames.has(entry.name)) {
+      fs.unlinkSync(path.join(detailsDirectory, entry.name));
+    }
+  });
   catalog.projects.forEach(function (project) {
     const category = catalog.categories.find(function (item) { return item.id === project.category; });
+    const metadata = buildProjectPageMetadata(project, siteConfig);
     const page = template
-      .replaceAll("{{TITLE}}", escapeHtml(project.title + " | Youssef Hesham"))
-      .replaceAll("{{DESCRIPTION}}", escapeHtml(project.description))
+      .replaceAll("{{TITLE}}", escapeHtml(metadata.title))
+      .replaceAll("{{DESCRIPTION}}", escapeHtml(metadata.description))
+      .replaceAll("{{CANONICAL_URL}}", escapeHtml(metadata.canonicalUrl))
+      .replaceAll("{{IMAGE_URL}}", escapeHtml(metadata.imageUrl))
+      .replaceAll("{{IMAGE_ALT}}", escapeHtml(metadata.imageAlt))
       .replace("{{PROJECT_CONTENT}}", renderProjectDetail(project, category));
     if (/\{\{[A-Z_]+\}\}/.test(page)) throw new Error("Unreplaced project page marker: " + project.id);
     fs.writeFileSync(path.join(detailsDirectory, project.id + ".html"), page);
   });
 }
 
+function writeSitemap() {
+  const mainPages = siteConfig.sitemapPages.map(function (page) { return absoluteSiteUrl(page); });
+  const projectPages = catalog.projects.map(function (project) {
+    return absoluteSiteUrl("/" + detailUrl(project));
+  });
+  const urls = mainPages.concat(projectPages);
+  if (new Set(urls).size !== urls.length) throw new Error("Duplicate URL in sitemap source.");
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urls.map(function (url) { return "  <url><loc>" + escapeXml(url) + "</loc></url>"; }).join("\n"),
+    "</urlset>",
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(root, "sitemap.xml"), xml);
+  fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + absoluteSiteUrl("/sitemap.xml") + "\n");
+}
+
+validateSiteConfig();
 const imageSizeByUrl = validateCatalog();
 const categoryById = new Map(catalog.categories.map(function (category) { return [category.id, category]; }));
 
@@ -420,5 +531,6 @@ replaceMarkedBlock(
   renderLegacyProjectLinks(categoryById)
 );
 writeProjectDetails();
+writeSitemap();
 
-console.log("Generated " + catalog.projects.length + " static project detail pages and refreshed catalog pages.");
+console.log("Generated " + catalog.projects.length + " static project detail pages, sitemap.xml, robots.txt, and refreshed catalog pages.");

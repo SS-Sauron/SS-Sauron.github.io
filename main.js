@@ -92,16 +92,15 @@
       const requestedFilter = url.searchParams.get('category');
       if (!requestedFilter) return 'all';
 
-      if (requestedFilter === 'all') {
+      if (requestedFilter === 'all' || !buttonForCategory.has(requestedFilter)) {
         url.searchParams.delete('category');
-        window.history.replaceState(window.history.state, '', url);
+        if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
         return 'all';
       }
 
-      if (!buttonForCategory.has(requestedFilter)) {
-        url.searchParams.delete('category');
+      if (!url.hash) {
+        url.hash = 'project-list';
         window.history.replaceState(window.history.state, '', url);
-        return 'all';
       }
 
       return requestedFilter;

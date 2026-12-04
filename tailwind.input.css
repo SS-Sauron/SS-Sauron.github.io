@@ -1282,6 +1282,66 @@ body {
   padding-block: 0.875rem;
 }
 
+.project-detail-case-study {
+  margin-top: 1.25rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.625rem;
+  background: var(--color-nested);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.project-detail-case-study > h2 {
+  color: var(--color-ink-primary);
+  font-family: Montserrat, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.project-detail-case-study dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.project-detail-case-study dl > div {
+  min-width: 0;
+}
+
+.project-detail-case-study dt {
+  color: var(--color-ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-detail-case-study dd {
+  margin-top: 0.35rem;
+  color: var(--color-ink-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.project-detail-case-study dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-detail-case-study dd li {
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+  padding: 0.2rem 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.625rem;
+}
+
 .project-detail-facts > div {
   min-width: 0;
 }
@@ -1371,6 +1431,7 @@ body {
   .project-featured-grid,
   .legacy-project-list,
   .project-detail-facts,
+  .project-detail-case-study dl,
   .project-detail-resources ul {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -46,6 +46,12 @@
         featured: true,
         image: "assets/projects/roi-sheet/images/roi-calculators-cover.webp",
         imageAlt: "Illustrated return-on-investment calculator graphic with investment, sales, and return symbols.",
+        caseStudy: {
+          purpose: "Estimate stock transactions and compare several investment-related scenarios in one workbook.",
+          approach: "Separate calculators cover stock profit and percentage gain, dividends, net asset value, target sale price, and investment-fund tracking.",
+          disciplines: ["Spreadsheet modeling", "Investment tracking"],
+          outcome: "The public workbook has blank transactions and starts editable annual-yield and fee assumptions at 0%."
+        },
         resources: [
           {
             label: "Download blank ROI & calculator workbook (XLSX)",
@@ -198,6 +204,12 @@
         featured: true,
         image: "assets/projects/network-utilities-notes/images/network-utilities.webp",
         imageAlt: "Networking hardware and an Ethernet connector with a blank label.",
+        caseStudy: {
+          purpose: "Collect references for wireless signal measurement, adapter setup, network analysis, and defensive monitoring.",
+          approach: "The public materials cover wireless signal and adapter checks, network observation in an authorized lab, Wireshark-based detection, and Hashcat safety.",
+          disciplines: ["Linux wireless utilities", "Wireshark packet analysis", "Authorized lab documentation"],
+          outcome: "Sanitized public guides and an HTML overview document the collection for network work the reader owns or is authorized to assess."
+        },
         resources: [
           {
             label: "Download wireless signal testing guide (DOCX)",
@@ -432,6 +444,13 @@
         presentation: "prototype",
         image: "assets/projects/tracking-pixel/images/tracking-pixel.webp",
         imageAlt: "Simple illustration of an email tracking pixel and eye icon.",
+        caseStudy: {
+          purpose: "Explore how email image loads and link clicks could be summarized in a spreadsheet.",
+          approach: "The prototype records image-fetch and link-click events and includes duplicate suppression and bot filtering.",
+          disciplines: ["Google Apps Script", "Google Sheets", "Email analytics"],
+          outcome: "A non-executable project overview is public; the original implementation is withheld pending credential and personal-data review.",
+          lessonsLearned: "Email image loads and link inspections can come from email services or automated scanners, so engagement events may be unreliable and need clear privacy safeguards."
+        },
         resources: [
           {
             label: "View sanitized project overview",
