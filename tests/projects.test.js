@@ -228,18 +228,40 @@ test("contact details are obfuscated in source and links retain accessible label
     const decodedHref = decodeHtmlEntities(href);
     assert.equal(decodedHref, kind === "whatsapp" ? "https://wa.me/" + phone : "tel:+" + phone);
   });
-  const phoneDisplay = html.match(/<span data-phone-display[^>]*>([^<]+)<\/span>/);
-  assert.ok(phoneDisplay, "phone should be readable even when JavaScript is disabled");
-  const phoneParts = ["country", "part-a", "part-b", "part-c"].map(function (part) {
-    const match = phoneLinks[0].match(new RegExp(`data-phone-${part}="(\\d+)"`));
-    return match[1];
+  const phoneDisplays = Array.from(html.matchAll(/<span data-phone-display[^>]*>([^<]+)<\/span>/g), function (match) {
+    return decodeHtmlEntities(match[1]);
   });
-  assert.equal(decodeHtmlEntities(phoneDisplay[1]), "+" + phoneParts.join(" "));
+  assert.deepEqual(phoneDisplays, ["+20 120 461 2138", "+20 108 036 2535"], "both phone numbers should be readable without JavaScript");
+  const secondaryWhatsapp = phoneLinks.some(function (tag) {
+    return tag.includes('data-phone-contact="whatsapp"') && tag.includes('data-phone-part-a="108"');
+  });
+  assert.equal(secondaryWhatsapp, false, "secondary CV phone number must be call-only");
   assert.match(html, /parts\.join\(''\)/);
+  assert.match(read("favicon.svg"), />YS<\/text>/);
+  assert.doesNotMatch(read("favicon.svg"), />YH<\/text>/);
 
   ["LinkedIn", "GitHub", "Instagram"].forEach(function (label) {
     assert.equal((html.match(new RegExp(`aria-label="${label}"`, "g")) || []).length, 2);
     assert.equal((html.match(new RegExp(`<span>${label}<\\/span>`, "g")) || []).length, 2);
+  });
+});
+
+test("main navigation links consistently include Contact before Timeline and timeline routes to the Projects catalog", function () {
+  const indexHtml = read("index.html");
+  assert.match(indexHtml, /href="#contact"\s+data-section="contact">Contact<\/a>/);
+  assert.doesNotMatch(indexHtml, /max-w-\[90rem\]/);
+
+  const timelineHtml = read("timeline.html");
+  assert.match(timelineHtml, /href="landing_page_projects\.html">Projects<\/a>/);
+  assert.match(timelineHtml, /href="index\.html#contact">Contact<\/a>/);
+  assert.match(timelineHtml, /id="mobile-nav"[\s\S]*?Youssef-Seleem-Resume-2026\.pdf/);
+
+  const projectsHtml = read("landing_page_projects.html");
+  assert.match(projectsHtml, /href="index\.html#contact">Contact<\/a>/);
+
+  ["index.html", "landing_page_projects.html", "timeline.html", "project-detail.html", "project-details/roi-sheet.html"].forEach(function (file) {
+    const html = read(file);
+    assert.match(html, /Projects<\/a>[\s\S]*?Contact<\/a>[\s\S]*?Timeline<\/a>/, `expected Contact before Timeline in ${file}`);
   });
 });
 
@@ -262,7 +284,7 @@ test("mobile nav is hidden before deferred JavaScript and icon ligatures cannot 
 });
 
 test("timeline script handles missing elements and optional APIs, and respects reduced motion", function () {
-  const emptyWindow = { addEventListener() {} };
+  const emptyWindow = { addEventListener() { } };
   assert.doesNotThrow(function () {
     runTimelineScript({ querySelector() { return null; } }, emptyWindow);
   });
@@ -276,16 +298,16 @@ test("timeline script handles missing elements and optional APIs, and respects r
   const scrollListeners = new Map();
   let trackDrawCount = 0;
   const track = { setAttribute() { trackDrawCount += 1; }, getTotalLength() { return 120; } };
-  const progress = { setAttribute() {}, style: {} };
+  const progress = { setAttribute() { }, style: {} };
   const svg = {
-    setAttribute() {},
+    setAttribute() { },
     querySelector(selector) { return selector === ".timeline-spine__track" ? track : progress; }
   };
   const node = { getBoundingClientRect() { return { left: 30, top: 40, width: 32, height: 32 }; } };
   const item = {
     getBoundingClientRect() { return { top: 40, bottom: 300 }; },
     querySelector() { return node; },
-    classList: { toggle() {} }
+    classList: { toggle() { } }
   };
   const completeList = { querySelectorAll() { return [item]; } };
   const wrapper = {
@@ -425,7 +447,7 @@ test("project-card and generated detail images use measured dimensions and appro
   assert.match(portrait[0], /\bloading="eager"/);
   assert.match(portrait[0], /\bfetchpriority="high"/);
   assert.match(portrait[0], /\bsrcset="[^"]*youssef-seleem-480\.webp 480w[^"]*youssef-seleem-720\.webp 720w[^"]*youssef-seleem-960\.webp 960w[^"]*youssef-seleem-1280\.webp 1280w[^"]*"/);
-  assert.match(portrait[0], /\bsizes="\(min-width: 1024px\) 32rem, \(min-width: 672px\) 38rem, calc\(100vw - 4rem\)"/);
+  assert.match(portrait[0], /\bsizes="\(min-width: 1024px\) 27rem, \(min-width: 576px\) 30rem, calc\(100vw - 4rem\)"/);
   [480, 720, 960, 1280].forEach(function (width) {
     const responsivePortrait = path.join(root, `assets/images/youssef-seleem-${width}.webp`);
     assert.ok(fs.existsSync(responsivePortrait), `missing responsive portrait: ${width}px`);
@@ -498,4 +520,144 @@ test("filter buttons update URL, aria state, visible count, and browser Back/For
   assert.equal(new URL(page.window.location.href).searchParams.has("category"), false);
   assert.equal(new URL(page.window.location.href).hash, "#project-list");
   assert.deepEqual(page.entries.map(function (entry) { return entry.hidden; }), [false, false, false]);
+});
+
+test("homepage scrollspy highlights Contact at page bottom and mobile nav closes on outside click", async function () {
+  function makeClassList(initial = []) {
+    const classes = new Set(initial);
+    return {
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); },
+      toggle(name, force) {
+        if (force === undefined) {
+          if (classes.has(name)) classes.delete(name);
+          else classes.add(name);
+        } else if (force) classes.add(name);
+        else classes.delete(name);
+      },
+      has(name) { return classes.has(name); }
+    };
+  }
+
+  function makeNavLink(section) {
+    return {
+      dataset: { section },
+      attributes: {},
+      classList: makeClassList(["nav-link"]),
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; }
+    };
+  }
+
+  const navLinks = ["hero", "about", "projects", "contact"].map(makeNavLink);
+  const tops = { hero: 0, about: 900, projects: 1800, contact: 2500 };
+  const sections = new Map(Object.keys(tops).map(function (id) {
+    return [id, { id, getBoundingClientRect() { return { top: tops[id] - windowState.scrollY }; } }];
+  }));
+
+  const docListeners = new Map();
+  const winListeners = new Map();
+  const windowState = { scrollY: 0, innerHeight: 900 };
+  const headerEl = { contains(target) { return target === menuBtn || target === mobileNav; } };
+  const menuListeners = new Map();
+  const menuBtn = {
+    attributes: { "aria-expanded": "false" },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    getAttribute(name) { return this.attributes[name]; },
+    addEventListener(type, cb) { menuListeners.set(type, cb); },
+    closest() { return headerEl; },
+    focus() {}
+  };
+  const mobileNav = {
+    dataset: { open: "false" },
+    querySelectorAll() { return []; },
+    contains(target) { return target === mobileNav; }
+  };
+
+  let copiedValue = "";
+  const copyLabel = { textContent: "Copy" };
+  const copyStatus = { textContent: "" };
+  const copyListeners = new Map();
+  const copyButton = {
+    hidden: true,
+    dataset: { emailUser: "Youssefseleem47", emailDomain: "gmail.com" },
+    attributes: {},
+    querySelector(sel) { return sel === "[data-copy-label]" ? copyLabel : null; },
+    addEventListener(type, cb) { copyListeners.set(type, cb); },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+
+  const document = {
+    documentElement: { dataset: {}, classList: makeClassList(["js"]), clientHeight: 900, scrollHeight: 2800 },
+    getElementById(id) {
+      if (id === "mobile-menu-btn") return menuBtn;
+      if (id === "mobile-nav") return mobileNav;
+      return sections.get(id) || null;
+    },
+    querySelector(sel) { return sel === "[data-copy-status]" ? copyStatus : null; },
+    querySelectorAll(sel) {
+      if (sel === "[data-copy-email]") return [copyButton];
+      if (sel === ".nav-link[data-section]") return navLinks;
+      return [];
+    },
+    addEventListener(type, cb) { docListeners.set(type, cb); }
+  };
+
+  const window = {
+    get scrollY() { return windowState.scrollY; },
+    get innerHeight() { return windowState.innerHeight; },
+    location: { hash: "" },
+    addEventListener(type, cb) { winListeners.set(type, cb); },
+    requestAnimationFrame(cb) { cb(); },
+    setTimeout() { return 1; },
+    clearTimeout() {}
+  };
+
+  const navigator = {
+    clipboard: {
+      writeText(value) {
+        copiedValue = value;
+        return Promise.resolve();
+      }
+    }
+  };
+
+  vm.runInNewContext(read("main.js"), { document, window, navigator, URL });
+
+  assert.equal(navLinks[0].attributes["aria-current"], "location");
+  windowState.scrollY = 1900;
+  winListeners.get("scroll")();
+  assert.equal(navLinks[3].attributes["aria-current"], "location");
+  assert.equal(navLinks[2].attributes["aria-current"], undefined);
+
+  menuListeners.get("click")();
+  assert.equal(mobileNav.dataset.open, "true");
+  docListeners.get("click")({ target: { outside: true } });
+  assert.equal(mobileNav.dataset.open, "false");
+
+  assert.equal(copyButton.hidden, false);
+  copyListeners.get("click")();
+  await Promise.resolve();
+  assert.equal(copiedValue, "Youssefseleem47@gmail.com");
+  assert.equal(copyLabel.textContent, "Copied");
+  assert.equal(copyStatus.textContent, "Email address copied to clipboard.");
+});
+
+test("requested catalog and copy updates stay synchronized across built pages", function () {
+  const indexHtml = read("index.html");
+  assert.match(indexHtml, /There is an opportunity[\s\S]*success[\s\S]*failure/);
+  assert.doesNotMatch(indexHtml, /Hi, I'm/);
+
+  const projectsHtml = read("landing_page_projects.html");
+  assert.doesNotMatch(projectsHtml, /Military Days Photo Archive|military-days-photo/);
+  assert.doesNotMatch(projectsHtml, /project-card-external-link/);
+  assert.doesNotMatch(projectsHtml, /Examples spanning a reusable workbook/);
+  assert.doesNotMatch(projectsHtml, /Open a project for its overview, type, focus areas, images, and available materials\./);
+
+  const githubDetail = read("project-details/github-repositories.html");
+  assert.match(githubDetail, /https:\/\/github\.com\/SS-Sauron/);
+
+  const phoneDetail = read("project-details/custom-phone-os-flashing.html");
+  assert.match(phoneDetail, /assets\/projects\/custom-phone-os-flashing\/images\/flashing-steps\.webp/);
+  assert.equal(fs.existsSync(path.join(root, "project-details/military-days-photo.html")), false);
 });

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="scroll-smooth no-js" lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,45 +28,67 @@
   <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
+
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
-<a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
-    <a class="flex min-w-0 items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="../index.html">
-      <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
-      <span>Youssef Seleem</span>
-    </a>
-    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-3 lg:gap-6 text-sm font-medium tracking-wide">
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../index.html">Home</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../index.html#about">About</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="../landing_page_projects.html" aria-current="page">Projects</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../timeline.html">Timeline</a>
-    </nav>
-    <div class="flex items-center gap-2 shrink-0">
-      <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="../Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
-        <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
-        <span>CV / Resume</span>
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <a class="flex min-w-0 items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg text-ink-primary hover:text-teal-accent transition-colors shrink-0"
+        href="../index.html">
+        <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
+        <span>Youssef Seleem</span>
       </a>
-      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-        <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
-      </button>
+      <nav aria-label="Primary Navigation"
+        class="hidden md:flex items-center gap-2 lg:gap-5 text-sm font-medium tracking-wide">
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="../index.html">Home</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="../index.html#about">About</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors"
+          href="../landing_page_projects.html" aria-current="page">Projects</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="../index.html#contact">Contact</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="../timeline.html">Timeline</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0"
+          href="../Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer"
+          aria-label="Open CV / Resume (PDF)">
+          <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
+          <span>CV / Resume</span>
+        </a>
+        <button id="mobile-menu-btn" type="button"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors"
+          aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
     </div>
-  </div>
-  <nav id="mobile-nav" aria-label="Mobile navigation" class="md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../index.html">Home</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../index.html#about">About</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="../landing_page_projects.html" aria-current="page">Projects</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../timeline.html">Timeline</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="../Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">CV / Resume (PDF)</a>
-  </nav>
-</header>
+    <nav id="mobile-nav" aria-label="Mobile navigation"
+      class="md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="../index.html">Home</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="../index.html#about">About</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors"
+        href="../landing_page_projects.html" aria-current="page">Projects</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="../index.html#contact">Contact</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="../timeline.html">Timeline</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="../Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">CV / Resume (PDF)</a>
+    </nav>
+  </header>
 
-<main id="main-content" class="flex-1 pt-16">
-  <section class="relative bg-alabaster py-12 sm:py-16 px-4 sm:px-6 lg:px-12 overflow-hidden" aria-labelledby="project-detail-title">
-    <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-50 pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto w-full">
-      <nav class="project-breadcrumb" aria-label="Breadcrumb">
+  <main id="main-content" class="flex-1 pt-16">
+    <section class="relative bg-alabaster py-12 sm:py-16 px-4 sm:px-6 lg:px-12 overflow-hidden"
+      aria-labelledby="project-detail-title">
+      <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-50 pointer-events-none"></div>
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <nav class="project-breadcrumb" aria-label="Breadcrumb">
   <a href="../index.html">Home</a><span aria-hidden="true">/</span>
   <a href="../landing_page_projects.html?category=archives-curated-lists#project-list">Archives &amp; Curated Lists</a><span aria-hidden="true">/</span>
   <span aria-current="page">PC Games List</span>
@@ -103,20 +126,23 @@
   <a class="project-card-link" href="../landing_page_projects.html?category=archives-curated-lists#project-list">Back to Archives &amp; Curated Lists</a>
   <a class="project-card-link" href="../landing_page_projects.html">All projects</a>
 </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-alabaster border-t border-hairline py-8 px-6 lg:px-12">
+    <div
+      class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+      <span>&copy; 2026 Youssef Seleem. All Rights Reserved.</span>
+      <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs"
+        href="../landing_page_projects.html">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
+        <span>All Projects</span>
+      </a>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer class="bg-alabaster border-t border-hairline py-8 px-6 lg:px-12">
-  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-    <span>&copy; 2026 Youssef Seleem. All Rights Reserved.</span>
-    <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs" href="../landing_page_projects.html">
-      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
-      <span>All Projects</span>
-    </a>
-  </div>
-</footer>
-
-<script src="../main.js" defer></script>
+  <script src="../main.js" defer></script>
 </body>
+
 </html>

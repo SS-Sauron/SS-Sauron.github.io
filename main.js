@@ -42,6 +42,14 @@
       }
     });
 
+    document.addEventListener('click', function (event) {
+      if (mobileNav.dataset.open !== 'true') return;
+      const header = typeof menuButton.closest === 'function' ? menuButton.closest('header') : null;
+      if (header ? !header.contains(event.target) : (!mobileNav.contains(event.target) && !menuButton.contains(event.target))) {
+        setMenuOpen(false);
+      }
+    });
+
     if (typeof window.matchMedia === 'function') {
       const desktopQuery = window.matchMedia('(min-width: 768px)');
       const closeOnDesktop = function (event) {
@@ -152,6 +160,49 @@
     }
   }
 
+  const copyEmailButtons = Array.from(document.querySelectorAll('[data-copy-email]'));
+  copyEmailButtons.forEach(function (button) {
+    button.hidden = false;
+    const labelEl = button.querySelector('[data-copy-label]');
+    const statusEl = document.querySelector('[data-copy-status]');
+    let resetTimer = null;
+
+    button.addEventListener('click', function () {
+      const user = button.dataset.emailUser;
+      const domain = button.dataset.emailDomain;
+      if (!user || !domain) return;
+      const email = user + '@' + domain;
+
+      function showCopied() {
+        if (labelEl) labelEl.textContent = 'Copied';
+        if (statusEl) statusEl.textContent = 'Email address copied to clipboard.';
+        button.setAttribute('aria-label', 'Email address copied');
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          if (labelEl) labelEl.textContent = 'Copy';
+          if (statusEl) statusEl.textContent = '';
+          button.setAttribute('aria-label', 'Copy email address');
+        }, 2200);
+      }
+
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(email).then(showCopied).catch(function () {});
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          if (document.execCommand('copy')) showCopied();
+        } catch (_error) {}
+        document.body.removeChild(helper);
+      }
+    });
+  });
+
   const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
   const sectionsById = new Map();
   navLinks.forEach(function (link) {
@@ -163,8 +214,11 @@
 
   const activeClasses = ['bg-teal-tint', 'text-teal-hover', 'font-semibold', 'border-teal-border'];
   const inactiveClasses = ['text-ink-secondary', 'border-transparent'];
+  let lastActiveId = null;
 
   function setActiveSection(activeId) {
+    if (!activeId || activeId === lastActiveId) return;
+    lastActiveId = activeId;
     navLinks.forEach(function (link) {
       const isActive = link.dataset.section === activeId;
       activeClasses.forEach(function (className) { link.classList.toggle(className, isActive); });
@@ -179,40 +233,44 @@
     return sectionsById.has(id) ? id : null;
   }
 
-  const initialSection = sectionFromHash() || (sectionsById.has('hero') ? 'hero' : null);
-  if (initialSection) setActiveSection(initialSection);
+  function resolveActiveSection() {
+    const docEl = document.documentElement;
+    const scrollTop = Number(window.scrollY || window.pageYOffset || 0);
+    const viewportHeight = Number(window.innerHeight || docEl.clientHeight || 0);
+    const docHeight = Number(docEl.scrollHeight || 0);
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(function (entries) {
-      const visibleSections = entries
-        .filter(function (entry) { return entry.isIntersecting; })
-        .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
-      if (visibleSections.length > 0) setActiveSection(visibleSections[0].target.id);
-    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] });
-
-    sectionsById.forEach(function (section) { observer.observe(section); });
-  } else {
-    let frameRequested = false;
-    function updateActiveSection() {
-      frameRequested = false;
-      const marker = window.innerHeight * 0.35;
-      let activeId = null;
-      sectionsById.forEach(function (section, id) {
-        const bounds = section.getBoundingClientRect();
-        if (bounds.top <= marker && bounds.bottom > marker) activeId = id;
-      });
-      if (activeId) setActiveSection(activeId);
+    if (sectionsById.has('contact') && docHeight > 0 && scrollTop + viewportHeight >= docHeight - 24) {
+      return 'contact';
     }
-    window.addEventListener('scroll', function () {
-      if (frameRequested) return;
-      frameRequested = true;
-      window.requestAnimationFrame(updateActiveSection);
-    }, { passive: true });
-    updateActiveSection();
+
+    const marker = Math.max(96, viewportHeight * 0.35);
+    let activeId = sectionsById.has('hero') ? 'hero' : null;
+    sectionsById.forEach(function (section, id) {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top <= marker) activeId = id;
+    });
+    return activeId;
   }
 
+  let frameRequested = false;
+  function scheduleSectionSync() {
+    if (frameRequested) return;
+    frameRequested = true;
+    const run = function () {
+      frameRequested = false;
+      setActiveSection(resolveActiveSection());
+    };
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
+    else run();
+  }
+
+  setActiveSection(sectionFromHash() || resolveActiveSection());
+
+  window.addEventListener('scroll', scheduleSectionSync, { passive: true });
+  window.addEventListener('resize', scheduleSectionSync, { passive: true });
   window.addEventListener('hashchange', function () {
     const hashSection = sectionFromHash();
     if (hashSection) setActiveSection(hashSection);
+    else scheduleSectionSync();
   });
 })();

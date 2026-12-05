@@ -242,7 +242,7 @@ function renderHomeCategory(category, index) {
   const sequence = String(index + 1).padStart(2, "0") + "/" + String(catalog.categories.length).padStart(2, "0");
   return [
     "            <li>",
-    '              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus-visible:ring-inset transition-colors" href="' + escapeHtml(url) + '">',
+    '              <a class="group flex min-w-0 items-center justify-between gap-3 p-4 sm:p-5 border-l-2 border-l-transparent hover:border-l-teal-accent hover:bg-nested focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-hover focus-visible:ring-inset transition-colors" href="' + escapeHtml(url) + '">',
     '                <span class="flex min-w-0 items-start gap-3.5 sm:items-center">',
     '                  <span class="font-mono text-xs font-semibold text-teal-hover px-2 py-1 bg-paper rounded border border-hairline shrink-0">' + sequence + "</span>",
     '                  <span class="min-w-0">',
@@ -250,7 +250,7 @@ function renderHomeCategory(category, index) {
     '                    <span class="block text-xs text-ink-secondary mt-0.5 leading-relaxed">' + escapeHtml(category.description) + "</span>",
     "                  </span>",
     "                </span>",
-    '                <span class="material-symbols-outlined text-base text-ink-muted group-hover:text-teal-hover group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true">arrow_forward</span>',
+    '                <svg class="w-4 h-4 text-ink-muted group-hover:text-teal-hover group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
     "              </a>",
     "            </li>"
   ].join("\n");
@@ -274,11 +274,6 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
   ].join("\n");
 }
 
-function renderExternalLink(project) {
-  if (!project.url || !project.linkLabel) return "";
-  return '<a class="project-card-external-link" href="' + escapeHtml(project.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(project.linkLabel) + ' <span class="project-link-context">(opens in a new tab)</span></a>';
-}
-
 function renderProject(project, category) {
   const tags = (project.tags || []).map(function (tag) {
     return "<span>" + escapeHtml(tag) + "</span>";
@@ -299,7 +294,6 @@ function renderProject(project, category) {
     "              <p>" + escapeHtml(project.description) + "</p>",
     '              <div class="project-tags">' + tags + "</div>",
     "              " + projectLink,
-    renderExternalLink(project) ? "              " + renderExternalLink(project) : "",
     "            </div>",
     "            " + renderProjectImage(project, category, "", false),
     "          </article>",

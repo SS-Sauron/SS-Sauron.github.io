@@ -480,7 +480,13 @@
         icon: "smartphone",
         image: "assets/projects/custom-phone-os-flashing/images/custom-phone-os.webp",
         cardImage: "assets/projects/custom-phone-os-flashing/images/custom-phone-os-flashing-card.webp",
-        imageAlt: "Smartphone displaying a system setup screen against a world map."
+        imageAlt: "Smartphone displaying a system setup screen against a world map.",
+        resources: [
+          {
+            label: "View handwritten OS flashing steps",
+            url: "assets/projects/custom-phone-os-flashing/images/flashing-steps.webp"
+          }
+        ]
       },
       {
         id: "solar-system-milky-way-diagram",
@@ -557,20 +563,6 @@
             url: "https://drive.google.com/drive/u/0/folders/1A9N7bCDXHXPM9Gnil5PI0q7YfjQafk08"
           }
         ]
-      },
-      {
-        id: "military-days-photo",
-        title: "Military Days Photo Archive",
-        category: "archives-curated-lists",
-        section: "Personal Archives",
-        kind: "Personal photo",
-        description: "A preserved personal photo from the Military Days archive, showing a scale model aircraft. The image is presented as a memory, not as evidence of a hardware build.",
-        tags: ["Personal archive", "Model aircraft", "Photo memory"],
-        icon: "photo_library",
-        presentation: "archive",
-        image: "assets/projects/military-days-photo/images/model-aircraft.webp",
-        cardImage: "assets/projects/military-days-photo/images/military-days-photo-card.webp",
-        imageAlt: "A scale model aircraft photographed indoors."
       },
       {
         id: "pc-games-list",

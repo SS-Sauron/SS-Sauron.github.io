@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="scroll-smooth no-js" lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,328 +23,422 @@
   <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
-<a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
-    <a class="flex items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg tracking-normal sm:tracking-wide text-ink-primary hover:text-teal-accent transition-colors shrink-0" href="index.html#hero">
-      <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
-      <span>Youssef Seleem</span>
-    </a>
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-3 lg:gap-6 text-sm font-medium tracking-wide">
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#hero">Home</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#projects">Projects</a>
-      <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="timeline.html" aria-current="page">Timeline</a>
-    </nav>
-    <div class="flex items-center gap-2 shrink-0">
-      <a class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0" href="Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV / Resume (PDF)">
-        <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
-        <span>CV / Resume</span>
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <a class="flex items-center gap-2 font-brand font-extrabold text-[13px] sm:text-base md:text-lg tracking-normal sm:tracking-wide text-ink-primary hover:text-teal-accent transition-colors shrink-0"
+        href="index.html#hero">
+        <span class="w-2 h-2 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
+        <span>Youssef Seleem</span>
       </a>
-      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-        <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
-      </button>
-    </div>
-  </div>
-  <nav id="mobile-nav" aria-label="Mobile navigation" class="md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#hero">Home</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#about">About</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors" href="index.html#projects">Projects</a>
-    <a class="nav-link block px-3 py-2 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors" href="timeline.html" aria-current="page">Timeline</a>
-  </nav>
-</header>
-
-<main id="main-content" class="flex-1 pt-16">
-  <section class="timeline-stage relative bg-alabaster py-14 sm:py-20 px-4 sm:px-6 lg:px-12 overflow-hidden" id="timeline" aria-labelledby="timeline-title">
-    <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-60 pointer-events-none"></div>
-    <div class="timeline-stage__texture" aria-hidden="true"></div>
-    <div class="relative z-10 max-w-7xl mx-auto w-full">
-      <header class="timeline-heading">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-teal-hover">Career / education / experience</p>
-        <h1 id="timeline-title" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-ink-primary mt-3 tracking-tight">Timeline</h1>
-        <p class="timeline-heading__intro">A record of the work, study, and experiences that have shaped my path.</p>
-        <div class="timeline-summary" aria-label="Four milestones from 2023 onward">
-          <span><strong>04</strong> milestones</span>
-          <span class="timeline-summary__divider" aria-hidden="true"></span>
-          <span>From <time datetime="2023-05">2023</time> to present</span>
-        </div>
-      </header>
-
-      <div class="timeline-list-wrap">
-        <svg class="timeline-spine" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-          <path class="timeline-spine__track" d=""></path>
-          <path class="timeline-spine__progress" d=""></path>
-        </svg>
-        <ol class="timeline-list" aria-label="Career and education milestones in chronological order">
-        <li class="timeline-item" data-timeline-item id="timeline-customer-service">
-          <span class="timeline-node" aria-hidden="true">01</span>
-          <div class="timeline-context">
-            <span class="timeline-context__label">01 // CUSTOMER CARE</span>
-            <p class="timeline-context__date"><time datetime="2023-05">May 2023</time> <span aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
-          </div>
-          <article class="timeline-card">
-            <div class="timeline-copy">
-              <p class="timeline-card__type">WORK / CLIENT SUPPORT</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Customer Service Specialist</h2>
-              <p class="timeline-card__org">Multiline Insurance Agency</p>
-              <p class="timeline-card__summary">Manages client inquiries across phone, text, and email, owning account issues from first contact through resolution.</p>
-              <div class="timeline-reflection">
-                <p class="timeline-reflection__label">Personal reflection</p>
-                <p class="timeline-reflection__prompt">What have you learned about listening, follow-through, and resolving client issues? Add one or two personal thoughts.</p>
-              </div>
-              <ul class="timeline-tags" aria-label="Skills and topics"><li>Phone · Text · Email</li><li>Account ownership</li><li>Issue resolution</li></ul>
-            </div>
-            <figure class="timeline-visual" aria-label="Illustration representing customer conversations and account support">
-              <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
-                <rect x="42" y="33" width="276" height="194" rx="10" fill="#fff" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M42 61h276" stroke="#e7e5e4" stroke-width="2"/>
-                <circle cx="62" cy="48" r="4" fill="#0f766e"/><circle cx="77" cy="48" r="4" fill="#99f6e4"/><circle cx="92" cy="48" r="4" fill="#e7e5e4"/>
-                <path d="M72 92h128a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-61l-18 17v-17H72a12 12 0 0 1-12-12v-28a12 12 0 0 1 12-12Z" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
-                <path d="M88 110h82M88 123h58" stroke="#0f766e" stroke-linecap="round" stroke-width="4" opacity=".7"/>
-                <path d="M160 157h127a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12h-75l-18 14v-14h-34a12 12 0 0 1-12-12v-23a12 12 0 0 1 12-12Z" fill="#faf9f6" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M178 173h86M178 185h58" stroke="#78716c" stroke-linecap="round" stroke-width="4" opacity=".6"/>
-                <circle cx="292" cy="82" r="12" fill="#0f766e" opacity=".12"/><path d="m287 82 4 4 7-8" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-              </svg>
-              <figcaption class="timeline-visual-caption">CLIENT CARE / ACCOUNT SUPPORT</figcaption>
-            </figure>
-          </article>
-        </li>
-        <li class="timeline-item" data-timeline-item id="timeline-languages-translation">
-          <span class="timeline-node" aria-hidden="true">02</span>
-          <div class="timeline-context">
-            <span class="timeline-context__label">02 // EDUCATION</span>
-            <p class="timeline-context__date"><time datetime="2024">2024</time></p>
-          </div>
-          <article class="timeline-card">
-            <div class="timeline-copy">
-              <p class="timeline-card__type">EDUCATION / TRANSLATION</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">BA in Languages &amp; Translation</h2>
-              <p class="timeline-card__org">Pharos University · English Focus</p>
-              <p class="timeline-card__summary">Graduated with Excellence (Honors).</p>
-              <div class="timeline-reflection">
-                <p class="timeline-reflection__label">Personal reflection</p>
-                <p class="timeline-reflection__prompt">What did your studies teach you about language and communication? Add one or two personal thoughts.</p>
-              </div>
-              <ul class="timeline-tags" aria-label="Skills and topics"><li>English focus</li><li>Translation</li><li>Graduated with Excellence</li></ul>
-            </div>
-            <figure class="timeline-visual" aria-label="Illustration representing language study and translation">
-              <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
-                <path d="M48 72c38-14 74-10 112 12v132c-38-22-74-26-112-12V72Z" fill="#fff" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M312 72c-38-14-74-10-112 12v132c38-22 74-26 112-12V72Z" fill="#faf9f6" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M180 84v132M72 98c25-7 47-4 68 5M72 116c25-7 47-4 68 5M72 134c25-7 47-4 68 5M220 103c21-9 43-12 68-5M220 121c21-9 43-12 68-5M220 139c21-9 43-12 68-5" stroke="#b9c9c4" stroke-linecap="round" stroke-width="3"/>
-                <circle cx="126" cy="173" r="30" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
-                <path d="M115 179c3-13 19-20 28-10 9 10 1 22-8 23-6 1-9-2-12-6m22-16 3-8m-3 8 8 2" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                <path d="M222 167h52M222 183h38" stroke="#0f766e" stroke-linecap="round" stroke-width="3" opacity=".65"/>
-                <path d="m180 56 8-16 8 16-8 16-8-16Z" fill="#0f766e" opacity=".14" stroke="#0f766e" stroke-width="2"/>
-              </svg>
-              <figcaption class="timeline-visual-caption">LANGUAGES / TRANSLATION</figcaption>
-            </figure>
-          </article>
-        </li>
-        <li class="timeline-item" data-timeline-item id="timeline-onboarding-training">
-          <span class="timeline-node" aria-hidden="true">03</span>
-          <div class="timeline-context">
-            <span class="timeline-context__label">03 // TRAINING &amp; QUALITY</span>
-            <p class="timeline-context__date"><time datetime="2024-11">November 2024</time> <span aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
-          </div>
-          <article class="timeline-card">
-            <div class="timeline-copy">
-              <p class="timeline-card__type">WORK / LEARNING &amp; DEVELOPMENT</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Onboarding &amp; Training Specialist</h2>
-              <p class="timeline-card__org">Multiline Insurance Agency</p>
-              <p class="timeline-card__summary">Leads new-hire training and quality assurance, supported by instructional videos, SOPs, and quick-reference dashboards.</p>
-              <div class="timeline-reflection">
-                <p class="timeline-reflection__label">Personal reflection</p>
-                <p class="timeline-reflection__prompt">What has helped you make training clear and consistent? Add one or two personal thoughts.</p>
-              </div>
-              <ul class="timeline-tags" aria-label="Skills and topics"><li>New-hire training</li><li>Quality assurance</li><li>SOPs &amp; dashboards</li></ul>
-            </div>
-            <figure class="timeline-visual" aria-label="Illustration representing onboarding and training materials">
-              <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
-                <rect x="42" y="42" width="276" height="176" rx="10" fill="#fff" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M42 72h276" stroke="#e7e5e4" stroke-width="2"/>
-                <circle cx="62" cy="57" r="4" fill="#0f766e"/><circle cx="77" cy="57" r="4" fill="#99f6e4"/><circle cx="92" cy="57" r="4" fill="#e7e5e4"/>
-                <rect x="68" y="96" width="92" height="96" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
-                <circle cx="114" cy="124" r="15" fill="#0f766e" opacity=".16"/><path d="M101 153c5-13 21-16 27-5l8 13h-42l7-8Z" fill="#0f766e" opacity=".55"/>
-                <path d="M184 103h96M184 119h76M184 151h96M184 167h76" stroke="#b9c9c4" stroke-linecap="round" stroke-width="4"/>
-                <rect x="184" y="185" width="84" height="9" rx="4.5" fill="#e7e5e4"/><rect x="184" y="185" width="59" height="9" rx="4.5" fill="#0f766e"/>
-                <path d="M282 128v-9m0 0-5 5m5-5 5 5" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-              </svg>
-              <figcaption class="timeline-visual-caption">ONBOARDING / TRAINING</figcaption>
-            </figure>
-          </article>
-        </li>
-        <li class="timeline-item" data-timeline-item id="timeline-military-administration">
-          <span class="timeline-node" aria-hidden="true">04</span>
-          <div class="timeline-context">
-            <span class="timeline-context__label">04 // ADMINISTRATION</span>
-            <p class="timeline-context__date"><time datetime="2025-03">March 2025</time> <span aria-hidden="true">—</span> <time datetime="2026-03">March 2026</time></p>
-          </div>
-          <article class="timeline-card">
-            <div class="timeline-copy">
-              <p class="timeline-card__type">SERVICE / CORRESPONDENCE</p>
-              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Military Administrative Secretary</h2>
-              <p class="timeline-card__org">Egyptian Armed Forces</p>
-              <p class="timeline-card__summary">Managed official correspondence and institutional communications in a high-accountability environment while maintaining client-support responsibilities.</p>
-              <div class="timeline-reflection">
-                <p class="timeline-reflection__label">Personal reflection</p>
-                <p class="timeline-reflection__prompt">What did this chapter teach you about precision and responsibility? Add one or two personal thoughts.</p>
-              </div>
-              <ul class="timeline-tags" aria-label="Skills and topics"><li>Official correspondence</li><li>Institutional communications</li><li>Client support</li></ul>
-            </div>
-            <figure class="timeline-visual" aria-label="Illustration representing official records and correspondence">
-              <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
-                <path d="M97 45h117l49 49v119a10 10 0 0 1-10 10H97a10 10 0 0 1-10-10V55a10 10 0 0 1 10-10Z" fill="#fff" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M214 45v39a10 10 0 0 0 10 10h39" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="2"/>
-                <path d="M119 119h116M119 139h116M119 159h72" stroke="#b9c9c4" stroke-linecap="round" stroke-width="4"/>
-                <rect x="119" y="177" width="76" height="23" rx="4" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
-                <path d="m132 188 6 6 12-13" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-                <circle cx="245" cy="171" r="36" fill="#faf9f6" stroke="#0f766e" stroke-width="2"/>
-                <circle cx="245" cy="171" r="26" stroke="#99f6e4" stroke-width="2" stroke-dasharray="3 4"/>
-                <path d="m231 171 9 9 19-21" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                <path d="M83 224h194" stroke="#e7e5e4" stroke-width="2"/>
-              </svg>
-              <figcaption class="timeline-visual-caption">ADMINISTRATION / CORRESPONDENCE</figcaption>
-            </figure>
-          </article>
-        </li>
-        </ol>
+      <nav aria-label="Primary navigation"
+        class="hidden md:flex items-center gap-2 lg:gap-5 text-sm font-medium tracking-wide">
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="index.html#hero">Home</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="index.html#about">About</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="landing_page_projects.html">Projects</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+          href="index.html#contact">Contact</a>
+        <a class="nav-link px-3 py-1.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors"
+          href="timeline.html" aria-current="page">Timeline</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0"
+          href="Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer"
+          aria-label="Open CV / Resume (PDF)">
+          <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
+          <span>CV / Resume</span>
+        </a>
+        <button id="mobile-menu-btn" type="button"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors"
+          aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+        </button>
       </div>
     </div>
-  </section>
-</main>
+    <nav id="mobile-nav" aria-label="Mobile navigation"
+      class="md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium">
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="index.html#hero">Home</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="index.html#about">About</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="landing_page_projects.html">Projects</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="index.html#contact">Contact</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] bg-teal-tint text-teal-hover font-semibold border border-teal-border transition-colors"
+        href="timeline.html" aria-current="page">Timeline</a>
+      <a class="nav-link block px-3 py-2.5 rounded-[6px] border border-transparent text-ink-secondary hover:text-teal-accent hover:bg-nested transition-colors"
+        href="Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">CV / Resume (PDF)</a>
+    </nav>
+  </header>
 
-<footer class="relative bg-alabaster border-t border-hairline py-10 sm:py-12 px-6 lg:px-12 overflow-hidden">
-  <div aria-hidden="true" class="absolute inset-0 woven-carbon pointer-events-none"></div>
-  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-alabaster/70 via-transparent to-alabaster/80 pointer-events-none"></div>
-  <div class="relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-    <span>© 2026 Youssef Seleem. All Rights Reserved.</span>
-    <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm" href="index.html#hero" aria-label="Back to home page">
-      <span>Back to Home</span>
-      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_upward</span>
-    </a>
-  </div>
-</footer>
+  <main id="main-content" class="flex-1 pt-16">
+    <section class="timeline-stage relative bg-alabaster py-14 sm:py-20 px-4 sm:px-6 lg:px-12 overflow-hidden"
+      id="timeline" aria-labelledby="timeline-title">
+      <div aria-hidden="true" class="absolute inset-0 tactile-grid opacity-60 pointer-events-none"></div>
+      <div class="timeline-stage__texture" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <header class="timeline-heading">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-teal-hover">Career / education / experience</p>
+          <h1 id="timeline-title"
+            class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-ink-primary mt-3 tracking-tight">
+            Timeline</h1>
+          <p class="timeline-heading__intro">A record of the work, study, and experiences that have shaped my path.</p>
+          <div class="timeline-summary" aria-label="Four milestones from 2023 onward">
+            <span><strong>04</strong> milestones</span>
+            <span class="timeline-summary__divider" aria-hidden="true"></span>
+            <span>From <time datetime="2023-05">2023</time> to present</span>
+          </div>
+        </header>
 
-<script>
-(() => {
-  const list = document.querySelector('.timeline-list');
-  const wrapper = document.querySelector('.timeline-list-wrap');
-  if (!list || !wrapper) return;
+        <div class="timeline-list-wrap">
+          <svg class="timeline-spine" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <path class="timeline-spine__track" d=""></path>
+            <path class="timeline-spine__progress" d=""></path>
+          </svg>
+          <ol class="timeline-list" aria-label="Career and education milestones in chronological order">
+            <li class="timeline-item" data-timeline-item id="timeline-customer-service">
+              <span class="timeline-node" aria-hidden="true">01</span>
+              <div class="timeline-context">
+                <span class="timeline-context__label">01 // CUSTOMER CARE</span>
+                <p class="timeline-context__date"><time datetime="2023-05">May 2023</time> <span
+                    aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
+              </div>
+              <article class="timeline-card">
+                <div class="timeline-copy">
+                  <p class="timeline-card__type">WORK / CLIENT SUPPORT</p>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Customer Service Specialist
+                  </h2>
+                  <p class="timeline-card__org">Multiline Insurance Agency</p>
+                  <p class="timeline-card__summary">Manages client inquiries across phone, text, and email, owning
+                    account issues from first contact through resolution.</p>
+                  <div class="timeline-reflection">
+                    <p class="timeline-reflection__label">Personal reflection</p>
+                    <p class="timeline-reflection__prompt">What have you learned about listening, follow-through, and
+                      resolving client issues? Add one or two personal thoughts.</p>
+                  </div>
+                  <ul class="timeline-tags" aria-label="Skills and topics">
+                    <li>Phone · Text · Email</li>
+                    <li>Account ownership</li>
+                    <li>Issue resolution</li>
+                  </ul>
+                </div>
+                <figure class="timeline-visual"
+                  aria-label="Illustration representing customer conversations and account support">
+                  <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
+                    <rect x="42" y="33" width="276" height="194" rx="10" fill="#fff" stroke="#e7e5e4"
+                      stroke-width="2" />
+                    <path d="M42 61h276" stroke="#e7e5e4" stroke-width="2" />
+                    <circle cx="62" cy="48" r="4" fill="#0f766e" />
+                    <circle cx="77" cy="48" r="4" fill="#99f6e4" />
+                    <circle cx="92" cy="48" r="4" fill="#e7e5e4" />
+                    <path
+                      d="M72 92h128a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-61l-18 17v-17H72a12 12 0 0 1-12-12v-28a12 12 0 0 1 12-12Z"
+                      fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+                    <path d="M88 110h82M88 123h58" stroke="#0f766e" stroke-linecap="round" stroke-width="4"
+                      opacity=".7" />
+                    <path
+                      d="M160 157h127a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12h-75l-18 14v-14h-34a12 12 0 0 1-12-12v-23a12 12 0 0 1 12-12Z"
+                      fill="#faf9f6" stroke="#e7e5e4" stroke-width="2" />
+                    <path d="M178 173h86M178 185h58" stroke="#78716c" stroke-linecap="round" stroke-width="4"
+                      opacity=".6" />
+                    <circle cx="292" cy="82" r="12" fill="#0f766e" opacity=".12" />
+                    <path d="m287 82 4 4 7-8" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="2.5" />
+                  </svg>
+                  <figcaption class="timeline-visual-caption">CLIENT CARE / ACCOUNT SUPPORT</figcaption>
+                </figure>
+              </article>
+            </li>
+            <li class="timeline-item" data-timeline-item id="timeline-languages-translation">
+              <span class="timeline-node" aria-hidden="true">02</span>
+              <div class="timeline-context">
+                <span class="timeline-context__label">02 // EDUCATION</span>
+                <p class="timeline-context__date"><time datetime="2024">2024</time></p>
+              </div>
+              <article class="timeline-card">
+                <div class="timeline-copy">
+                  <p class="timeline-card__type">EDUCATION / TRANSLATION</p>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">BA in Languages &amp;
+                    Translation</h2>
+                  <p class="timeline-card__org">Pharos University · English Focus</p>
+                  <p class="timeline-card__summary">Graduated with Excellence (Honors).</p>
+                  <div class="timeline-reflection">
+                    <p class="timeline-reflection__label">Personal reflection</p>
+                    <p class="timeline-reflection__prompt">What did your studies teach you about language and
+                      communication? Add one or two personal thoughts.</p>
+                  </div>
+                  <ul class="timeline-tags" aria-label="Skills and topics">
+                    <li>English focus</li>
+                    <li>Translation</li>
+                    <li>Graduated with Excellence</li>
+                  </ul>
+                </div>
+                <figure class="timeline-visual" aria-label="Illustration representing language study and translation">
+                  <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
+                    <path d="M48 72c38-14 74-10 112 12v132c-38-22-74-26-112-12V72Z" fill="#fff" stroke="#e7e5e4"
+                      stroke-width="2" />
+                    <path d="M312 72c-38-14-74-10-112 12v132c38-22 74-26 112-12V72Z" fill="#faf9f6" stroke="#e7e5e4"
+                      stroke-width="2" />
+                    <path
+                      d="M180 84v132M72 98c25-7 47-4 68 5M72 116c25-7 47-4 68 5M72 134c25-7 47-4 68 5M220 103c21-9 43-12 68-5M220 121c21-9 43-12 68-5M220 139c21-9 43-12 68-5"
+                      stroke="#b9c9c4" stroke-linecap="round" stroke-width="3" />
+                    <circle cx="126" cy="173" r="30" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+                    <path d="M115 179c3-13 19-20 28-10 9 10 1 22-8 23-6 1-9-2-12-6m22-16 3-8m-3 8 8 2" stroke="#0f766e"
+                      stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+                    <path d="M222 167h52M222 183h38" stroke="#0f766e" stroke-linecap="round" stroke-width="3"
+                      opacity=".65" />
+                    <path d="m180 56 8-16 8 16-8 16-8-16Z" fill="#0f766e" opacity=".14" stroke="#0f766e"
+                      stroke-width="2" />
+                  </svg>
+                  <figcaption class="timeline-visual-caption">LANGUAGES / TRANSLATION</figcaption>
+                </figure>
+              </article>
+            </li>
+            <li class="timeline-item" data-timeline-item id="timeline-onboarding-training">
+              <span class="timeline-node" aria-hidden="true">03</span>
+              <div class="timeline-context">
+                <span class="timeline-context__label">03 // TRAINING &amp; QUALITY</span>
+                <p class="timeline-context__date"><time datetime="2024-11">November 2024</time> <span
+                    aria-hidden="true">—</span> <span class="timeline-current">Present</span></p>
+              </div>
+              <article class="timeline-card">
+                <div class="timeline-copy">
+                  <p class="timeline-card__type">WORK / LEARNING &amp; DEVELOPMENT</p>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Onboarding &amp; Training
+                    Specialist</h2>
+                  <p class="timeline-card__org">Multiline Insurance Agency</p>
+                  <p class="timeline-card__summary">Leads new-hire training and quality assurance, supported by
+                    instructional videos, SOPs, and quick-reference dashboards.</p>
+                  <div class="timeline-reflection">
+                    <p class="timeline-reflection__label">Personal reflection</p>
+                    <p class="timeline-reflection__prompt">What has helped you make training clear and consistent? Add
+                      one or two personal thoughts.</p>
+                  </div>
+                  <ul class="timeline-tags" aria-label="Skills and topics">
+                    <li>New-hire training</li>
+                    <li>Quality assurance</li>
+                    <li>SOPs &amp; dashboards</li>
+                  </ul>
+                </div>
+                <figure class="timeline-visual"
+                  aria-label="Illustration representing onboarding and training materials">
+                  <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
+                    <rect x="42" y="42" width="276" height="176" rx="10" fill="#fff" stroke="#e7e5e4"
+                      stroke-width="2" />
+                    <path d="M42 72h276" stroke="#e7e5e4" stroke-width="2" />
+                    <circle cx="62" cy="57" r="4" fill="#0f766e" />
+                    <circle cx="77" cy="57" r="4" fill="#99f6e4" />
+                    <circle cx="92" cy="57" r="4" fill="#e7e5e4" />
+                    <rect x="68" y="96" width="92" height="96" rx="6" fill="#f0fdfa" stroke="#99f6e4"
+                      stroke-width="2" />
+                    <circle cx="114" cy="124" r="15" fill="#0f766e" opacity=".16" />
+                    <path d="M101 153c5-13 21-16 27-5l8 13h-42l7-8Z" fill="#0f766e" opacity=".55" />
+                    <path d="M184 103h96M184 119h76M184 151h96M184 167h76" stroke="#b9c9c4" stroke-linecap="round"
+                      stroke-width="4" />
+                    <rect x="184" y="185" width="84" height="9" rx="4.5" fill="#e7e5e4" />
+                    <rect x="184" y="185" width="59" height="9" rx="4.5" fill="#0f766e" />
+                    <path d="M282 128v-9m0 0-5 5m5-5 5 5" stroke="#0f766e" stroke-linecap="round"
+                      stroke-linejoin="round" stroke-width="2.5" />
+                  </svg>
+                  <figcaption class="timeline-visual-caption">ONBOARDING / TRAINING</figcaption>
+                </figure>
+              </article>
+            </li>
+            <li class="timeline-item" data-timeline-item id="timeline-military-administration">
+              <span class="timeline-node" aria-hidden="true">04</span>
+              <div class="timeline-context">
+                <span class="timeline-context__label">04 // ADMINISTRATION</span>
+                <p class="timeline-context__date"><time datetime="2025-03">March 2025</time> <span
+                    aria-hidden="true">—</span> <time datetime="2026-03">March 2026</time></p>
+              </div>
+              <article class="timeline-card">
+                <div class="timeline-copy">
+                  <p class="timeline-card__type">SERVICE / CORRESPONDENCE</p>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-ink-primary">Military Administrative
+                    Secretary</h2>
+                  <p class="timeline-card__org">Egyptian Armed Forces</p>
+                  <p class="timeline-card__summary">Managed official correspondence and institutional communications in
+                    a high-accountability environment while maintaining client-support responsibilities.</p>
+                  <div class="timeline-reflection">
+                    <p class="timeline-reflection__label">Personal reflection</p>
+                    <p class="timeline-reflection__prompt">What did this chapter teach you about precision and
+                      responsibility? Add one or two personal thoughts.</p>
+                  </div>
+                  <ul class="timeline-tags" aria-label="Skills and topics">
+                    <li>Official correspondence</li>
+                    <li>Institutional communications</li>
+                    <li>Client support</li>
+                  </ul>
+                </div>
+                <figure class="timeline-visual"
+                  aria-label="Illustration representing official records and correspondence">
+                  <svg viewBox="0 0 360 260" fill="none" aria-hidden="true">
+                    <path d="M97 45h117l49 49v119a10 10 0 0 1-10 10H97a10 10 0 0 1-10-10V55a10 10 0 0 1 10-10Z"
+                      fill="#fff" stroke="#e7e5e4" stroke-width="2" />
+                    <path d="M214 45v39a10 10 0 0 0 10 10h39" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="2" />
+                    <path d="M119 119h116M119 139h116M119 159h72" stroke="#b9c9c4" stroke-linecap="round"
+                      stroke-width="4" />
+                    <rect x="119" y="177" width="76" height="23" rx="4" fill="#f0fdfa" stroke="#99f6e4"
+                      stroke-width="2" />
+                    <path d="m132 188 6 6 12-13" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="2.5" />
+                    <circle cx="245" cy="171" r="36" fill="#faf9f6" stroke="#0f766e" stroke-width="2" />
+                    <circle cx="245" cy="171" r="26" stroke="#99f6e4" stroke-width="2" stroke-dasharray="3 4" />
+                    <path d="m231 171 9 9 19-21" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="3" />
+                    <path d="M83 224h194" stroke="#e7e5e4" stroke-width="2" />
+                  </svg>
+                  <figcaption class="timeline-visual-caption">ADMINISTRATION / CORRESPONDENCE</figcaption>
+                </figure>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  const svg = wrapper.querySelector('.timeline-spine');
-  if (!svg) return;
-  const track = svg.querySelector('.timeline-spine__track');
-  const progress = svg.querySelector('.timeline-spine__progress');
-  if (!track || !progress) return;
+  <footer class="relative bg-alabaster border-t border-hairline py-10 sm:py-12 px-6 lg:px-12 overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 woven-carbon pointer-events-none"></div>
+    <div aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-b from-alabaster/70 via-transparent to-alabaster/80 pointer-events-none">
+    </div>
+    <div
+      class="relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+      <span>© 2026 Youssef Seleem. All Rights Reserved.</span>
+      <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm"
+        href="index.html#hero" aria-label="Back to home page">
+        <span>Back to Home</span>
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_upward</span>
+      </a>
+    </div>
+  </footer>
 
-  const items = Array.from(list.querySelectorAll('[data-timeline-item]'));
-  const nodes = items.map((item) => item.querySelector('.timeline-node'));
-  if (items.length === 0 || nodes.some((node) => !node)) return;
+  <script>
+    (() => {
+      const list = document.querySelector('.timeline-list');
+      const wrapper = document.querySelector('.timeline-list-wrap');
+      if (!list || !wrapper) return;
 
-  const motionQuery = typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : null;
-  let reduceMotion = Boolean(motionQuery && motionQuery.matches);
-  let pathLength = 0;
-  let framePending = false;
+      const svg = wrapper.querySelector('.timeline-spine');
+      if (!svg) return;
+      const track = svg.querySelector('.timeline-spine__track');
+      const progress = svg.querySelector('.timeline-spine__progress');
+      if (!track || !progress) return;
 
-  function drawSpine() {
-    const wrapperRect = wrapper.getBoundingClientRect();
-    const width = Math.max(1, wrapper.clientWidth);
-    const height = Math.max(1, wrapper.offsetHeight);
-    const points = nodes.map((node) => {
-      const rect = node.getBoundingClientRect();
-      return {
-        x: rect.left - wrapperRect.left + rect.width / 2,
-        y: rect.top - wrapperRect.top + rect.height / 2
-      };
-    });
-    if (!points.length) return;
+      const items = Array.from(list.querySelectorAll('[data-timeline-item]'));
+      const nodes = items.map((item) => item.querySelector('.timeline-node'));
+      if (items.length === 0 || nodes.some((node) => !node)) return;
 
-    let d = `M ${points[0].x} ${points[0].y}`;
-    for (let i = 0; i < points.length - 1; i += 1) {
-      const from = points[i];
-      const to = points[i + 1];
-      const span = to.y - from.y;
-      const bend = Math.min(width * 0.085, 52) * (i % 2 === 0 ? 1 : -1);
-      d += ` C ${from.x + bend} ${from.y + span * 0.34}, ${to.x + bend} ${to.y - span * 0.34}, ${to.x} ${to.y}`;
-    }
+      const motionQuery = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+      let reduceMotion = Boolean(motionQuery && motionQuery.matches);
+      let pathLength = 0;
+      let framePending = false;
 
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.setAttribute('width', width);
-    svg.setAttribute('height', height);
-    track.setAttribute('d', d);
-    progress.setAttribute('d', d);
-    try {
-      pathLength = typeof track.getTotalLength === 'function' ? track.getTotalLength() : 0;
-    } catch (_error) {
-      pathLength = 0;
-    }
-    progress.style.strokeDasharray = `${pathLength}`;
-    progress.style.strokeDashoffset = `${reduceMotion ? 0 : pathLength}`;
-    progress.style.display = reduceMotion || !pathLength ? 'none' : '';
-    if (!reduceMotion && pathLength) updateProgress();
-  }
+      function drawSpine() {
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const width = Math.max(1, wrapper.clientWidth);
+        const height = Math.max(1, wrapper.offsetHeight);
+        const points = nodes.map((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            x: rect.left - wrapperRect.left + rect.width / 2,
+            y: rect.top - wrapperRect.top + rect.height / 2
+          };
+        });
+        if (!points.length) return;
 
-  function updateProgress() {
-    if (reduceMotion) return;
-    const scrollTop = Number(window.scrollY || window.pageYOffset || 0);
-    const viewportHeight = Number(window.innerHeight || document.documentElement.clientHeight || 0);
-    const wrapperTop = scrollTop + wrapper.getBoundingClientRect().top;
-    const marker = scrollTop + viewportHeight * 0.62;
-    const ratio = Math.min(1, Math.max(0, (marker - wrapperTop) / Math.max(1, wrapper.offsetHeight)));
-    if (pathLength) progress.style.strokeDashoffset = `${pathLength * (1 - ratio)}`;
+        let d = `M ${points[0].x} ${points[0].y}`;
+        for (let i = 0; i < points.length - 1; i += 1) {
+          const from = points[i];
+          const to = points[i + 1];
+          const span = to.y - from.y;
+          const bend = Math.min(width * 0.085, 52) * (i % 2 === 0 ? 1 : -1);
+          d += ` C ${from.x + bend} ${from.y + span * 0.34}, ${to.x + bend} ${to.y - span * 0.34}, ${to.x} ${to.y}`;
+        }
 
-    let current = 0;
-    const threshold = viewportHeight * 0.62;
-    items.forEach((item, index) => {
-      const rect = item.getBoundingClientRect();
-      if (rect.top <= threshold) current = index;
-      item.classList.toggle('is-passed', index < current);
-      item.classList.toggle('is-current', index === current);
-    });
-  }
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        track.setAttribute('d', d);
+        progress.setAttribute('d', d);
+        try {
+          pathLength = typeof track.getTotalLength === 'function' ? track.getTotalLength() : 0;
+        } catch (_error) {
+          pathLength = 0;
+        }
+        progress.style.strokeDasharray = `${pathLength}`;
+        progress.style.strokeDashoffset = `${reduceMotion ? 0 : pathLength}`;
+        progress.style.display = reduceMotion || !pathLength ? 'none' : '';
+        if (!reduceMotion && pathLength) updateProgress();
+      }
 
-  function scheduleUpdate(redraw = false) {
-    if (framePending) return;
-    framePending = true;
-    const run = () => {
-      framePending = false;
-      if (redraw) drawSpine();
-      else updateProgress();
-    };
-    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
-    else if (typeof window.setTimeout === 'function') window.setTimeout(run, 16);
-    else run();
-  }
+      function updateProgress() {
+        if (reduceMotion) return;
+        const scrollTop = Number(window.scrollY || window.pageYOffset || 0);
+        const viewportHeight = Number(window.innerHeight || document.documentElement.clientHeight || 0);
+        const wrapperTop = scrollTop + wrapper.getBoundingClientRect().top;
+        const marker = scrollTop + viewportHeight * 0.62;
+        const ratio = Math.min(1, Math.max(0, (marker - wrapperTop) / Math.max(1, wrapper.offsetHeight)));
+        if (pathLength) progress.style.strokeDashoffset = `${pathLength * (1 - ratio)}`;
 
-  window.addEventListener('scroll', () => {
-    if (!reduceMotion) scheduleUpdate();
-  }, { passive: true });
-  window.addEventListener('resize', () => scheduleUpdate(true), { passive: true });
-  if (typeof window.ResizeObserver === 'function') {
-    new window.ResizeObserver(() => scheduleUpdate(true)).observe(list);
-  }
-  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
-    document.fonts.ready.then(() => scheduleUpdate(true)).catch(() => {});
-  }
+        let current = 0;
+        const threshold = viewportHeight * 0.62;
+        items.forEach((item, index) => {
+          const rect = item.getBoundingClientRect();
+          if (rect.top <= threshold) current = index;
+          item.classList.toggle('is-passed', index < current);
+          item.classList.toggle('is-current', index === current);
+        });
+      }
 
-  if (motionQuery) {
-    const onMotionPreferenceChange = (event) => {
-      reduceMotion = event.matches;
-      progress.style.display = reduceMotion ? 'none' : '';
-      if (!reduceMotion) scheduleUpdate(true);
-    };
-    if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionPreferenceChange);
-    else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionPreferenceChange);
-  }
+      function scheduleUpdate(redraw = false) {
+        if (framePending) return;
+        framePending = true;
+        const run = () => {
+          framePending = false;
+          if (redraw) drawSpine();
+          else updateProgress();
+        };
+        if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
+        else if (typeof window.setTimeout === 'function') window.setTimeout(run, 16);
+        else run();
+      }
 
-  drawSpine();
-})();
-</script>
-<script src="main.js" defer></script>
+      window.addEventListener('scroll', () => {
+        if (!reduceMotion) scheduleUpdate();
+      }, { passive: true });
+      window.addEventListener('resize', () => scheduleUpdate(true), { passive: true });
+      if (typeof window.ResizeObserver === 'function') {
+        new window.ResizeObserver(() => scheduleUpdate(true)).observe(list);
+      }
+      if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+        document.fonts.ready.then(() => scheduleUpdate(true)).catch(() => { });
+      }
+
+      if (motionQuery) {
+        const onMotionPreferenceChange = (event) => {
+          reduceMotion = event.matches;
+          progress.style.display = reduceMotion ? 'none' : '';
+          if (!reduceMotion) scheduleUpdate(true);
+        };
+        if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionPreferenceChange);
+        else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionPreferenceChange);
+      }
+
+      drawSpine();
+    })();
+  </script>
+  <script src="main.js" defer></script>
 </body>
+
 </html>
