@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://ss-sauron.github.io/">
   <meta property="og:title" content="Youssef Seleem | Systems Generalist &amp; Multidisciplinary Portfolio">
   <meta property="og:description"
-    content="Systems Generalist — AI Coding, Microcontrollers, Technical Documentation, IT &amp; Tactile Craft. Building autonomous tools, clean architectures, and empathetic human experiences.">
+    content="Systems Generalist — AI Coding, Microcontrollers, Technical Documentation, IT &amp; Tactile Craft.">
   <meta property="og:site_name" content="Youssef Seleem">
   <meta property="og:image" content="https://ss-sauron.github.io/og-card.png">
   <meta property="og:image:alt" content="Youssef Seleem, Systems Generalist and Multidisciplinary Portfolio">
@@ -173,17 +173,13 @@
         <!-- Studio Dossier Accent Card -->
         <div class="flex lg:col-span-5 justify-start lg:justify-end">
           <div
-            class="w-full max-w-[32rem] lg:max-w-[29rem] bg-paper border border-hairline rounded-[10px] p-4 shadow-sm">
+            class="w-full max-w-[36rem] lg:max-w-[32rem] bg-paper border border-hairline rounded-[10px] p-4 shadow-sm">
             <figure class="portrait-placeholder portrait-placeholder--photo">
               <img class="portrait-placeholder__image" src="assets/images/youssef-seleem.webp"
                 srcset="assets/images/youssef-seleem-480.webp 480w, assets/images/youssef-seleem-720.webp 720w, assets/images/youssef-seleem-960.webp 960w, assets/images/youssef-seleem-1280.webp 1280w, assets/images/youssef-seleem.webp 1600w"
                 sizes="(min-width: 1024px) 27rem, (min-width: 576px) 30rem, calc(100vw - 4rem)"
                 alt="Portrait of Youssef Seleem" width="1600" height="2400" loading="eager" fetchpriority="high"
                 decoding="sync">
-              <figcaption class="portrait-placeholder__note">
-                <span class="block font-mono text-[11px] uppercase tracking-widest text-ink-muted">Youssef Seleem</span>
-                <span class="block mt-1 font-mono text-xs text-ink-secondary">Systems Generalist</span>
-              </figcaption>
             </figure>
           </div>
         </div>
@@ -240,14 +236,15 @@
     <!-- END: Full-Bleed Hero Section -->
 
     <!-- BEGIN: Full-Bleed About Section (Band 2: #FFFFFF) -->
-    <section class="relative bg-paper border-t border-hairline py-24 px-4 sm:px-6 lg:px-12 flex items-center"
-      id="about" aria-labelledby="about-title">
+    <section class="relative bg-paper border-t border-hairline py-24 px-4 sm:px-6 lg:px-12 flex items-center" id="about"
+      aria-labelledby="about-title">
       <div class="max-w-7xl mx-auto w-full">
 
         <!-- Editorial Section Header -->
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6 mb-12">
           <div>
-            <h2 id="about-title" class="font-display font-bold text-3xl sm:text-4xl text-ink-primary mt-1 tracking-tight">About Me</h2>
+            <h2 id="about-title"
+              class="font-display font-bold text-3xl sm:text-4xl text-ink-primary mt-1 tracking-tight">About Me</h2>
           </div>
           <div class="flex items-center gap-2 font-mono text-xs text-ink-muted">
             <span>Operational Leadership &amp; Strategy</span>
@@ -552,7 +549,7 @@
                   </svg>
                   <span data-copy-label>Copy</span>
                 </button>
-                <a class="w-9 h-9 rounded-[6px] bg-paper border border-hairline flex items-center justify-center text-teal-accent hover:border-teal-accent hover:bg-teal-tint transition-colors shrink-0"
+                <a class="w-9 h-9 rounded-[6px] bg-paper border border-hairline flex items-center justify-center text-teal-accent hover:border-teal-accent hover:bg-teal-tint transition-colors"
                   href="mailto:&#x59;&#x6f;&#x75;&#x73;&#x73;&#x65;&#x66;&#x73;&#x65;&#x6c;&#x65;&#x65;&#x6d;&#x34;&#x37;&#x40;&#x67;&#x6d;&#x61;&#x69;&#x6c;&#x2e;&#x63;&#x6f;&#x6d;"
                   aria-label="Send email to Youssef Seleem">
                   <svg class="w-4 h-4" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
@@ -671,6 +668,11 @@
         : 'tel:+' + phone;
     });
   </script>
+  <style>
+    .portrait-placeholder {
+      min-height: clamp(26rem, 52svh, 42rem);
+    }
+  </style>
 </body>
 
 </html>
