@@ -71,6 +71,7 @@
         tags: ["Amazon FBA / FBM", "Pricing", "Unit economics"],
         icon: "calculate",
         image: "assets/projects/amazon-sheet/images/amazon-sheet-cover.webp",
+        cardImage: "assets/projects/amazon-sheet/images/amazon-sheet-cover-card.webp",
         imageAlt: "Graphic titled Amazon Product Listing showing a spreadsheet on a desktop computer.",
         resources: [
           {
@@ -94,6 +95,7 @@
         tags: ["Amortization", "Payment scenarios", "Excel"],
         icon: "payments",
         image: "assets/projects/personal-loan-calculator/images/loan-calculator.webp",
+        cardImage: "assets/projects/personal-loan-calculator/images/loan-calculator-card.webp",
         imageAlt: "Illustration of a calculator and banknotes, representing loan calculations.",
         resources: [
           {
@@ -113,6 +115,7 @@
         tags: ["Credit cards", "Billing cycle planner", "Financial literacy"],
         icon: "credit_card",
         image: "assets/projects/credit-card-reference-guide/images/credit-card-reference.webp",
+        cardImage: "assets/projects/credit-card-reference-guide/images/credit-card-reference-card.webp",
         imageAlt: "Generic credit-card illustration with placeholder account details.",
         resources: [
           {
@@ -140,6 +143,7 @@
         tags: ["Printer setup", "Connectivity", "Troubleshooting"],
         icon: "print",
         image: "assets/projects/printer-troubleshooting-guide/images/printer-guide.webp",
+        cardImage: "assets/projects/printer-troubleshooting-guide/images/printer-guide-card.webp",
         imageAlt: "Illustration of a desktop printer with repair tools.",
         resources: [
           {
@@ -159,6 +163,7 @@
         tags: ["Word template", "Personal organization", "Profile notes"],
         icon: "person",
         image: "assets/projects/personal-info-template/images/personal-info-template.webp",
+        cardImage: "assets/projects/personal-info-template/images/personal-info-template-card.webp",
         imageAlt: "Illustration about protecting sensitive personal information.",
         resources: [
           {
@@ -317,6 +322,7 @@
         tags: ["Supplier communication", "Sourcing", "Templates"],
         icon: "inventory_2",
         image: "assets/projects/supplier-communication-toolkit/images/supplier-communication.webp",
+        cardImage: "assets/projects/supplier-communication-toolkit/images/supplier-communication-card.webp",
         imageAlt: "Illustration of a supplier and customer shaking hands, surrounded by words about trust and quality.",
         resources: [
           {
@@ -361,6 +367,7 @@
         tags: ["Home lab", "Network security", "Learning plan"],
         icon: "radar",
         image: "assets/projects/ethical-hacking-lab-plan/images/ethical-hacking-lab-plan.webp",
+        cardImage: "assets/projects/ethical-hacking-lab-plan/images/ethical-hacking-lab-plan-card.webp",
         imageAlt: "Illustration of a person reviewing cybersecurity practices on a laptop.",
         resources: [
           {
@@ -416,6 +423,7 @@
         tags: ["Laptop", "Reuse", "Home server"],
         icon: "laptop",
         image: "assets/projects/old-laptop-as-server/images/old-laptop-server-sanitized.webp",
+        cardImage: "assets/projects/old-laptop-as-server/images/old-laptop-server-sanitized-card.webp",
         imageAlt: "Retired laptop used as a Linux home server, with its terminal display blurred to hide network details."
       },
       {
@@ -489,6 +497,7 @@
         tags: ["GitHub", "Open source", "Automation"],
         icon: "code",
         image: "assets/projects/github-repositories/images/github-repositories.webp",
+        cardImage: "assets/projects/github-repositories/images/github-repositories-card.webp",
         imageAlt: "Illustration of a GitHub code repository and developer tools.",
         url: "https://github.com/SS-Sauron",
         linkLabel: "View GitHub profile"
@@ -504,6 +513,7 @@
         icon: "track_changes",
         presentation: "prototype",
         image: "assets/projects/tracking-pixel/images/tracking-pixel.webp",
+        cardImage: "assets/projects/tracking-pixel/images/tracking-pixel-card.webp",
         imageAlt: "Simple illustration of an email tracking pixel and eye icon.",
         caseStudy: {
           purpose: "Explore how email image loads and link clicks could be summarized in a spreadsheet.",
@@ -640,6 +650,7 @@
         tags: ["Morse code", "Pigpen cipher", "Reference chart"],
         icon: "key",
         image: "assets/projects/morse-code-pigpen-reference/images/morse-pigpen-cover.webp",
+        cardImage: "assets/projects/morse-code-pigpen-reference/images/morse-pigpen-cover-card.webp",
         imageAlt: "Photograph of handwritten Morse code and Pigpen cipher reference notes.",
         resources: [
           {

@@ -164,6 +164,11 @@ test("every generated project page has unique, escaped canonical and social meta
     assert.equal(metaContent(html, "name", "twitter:description"), htmlEscape(description));
     assert.equal(metaContent(html, "name", "twitter:image"), imageUrl);
     assert.equal(metaContent(html, "name", "twitter:image:alt"), htmlEscape(project.image ? project.imageAlt : siteConfig.socialPreviewAlt));
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(jsonLdMatch, `missing CreativeWork JSON-LD on ${project.id}`);
+    const parsedSchema = JSON.parse(jsonLdMatch[1]);
+    assert.equal(parsedSchema["@type"], "CreativeWork");
+    assert.equal(parsedSchema.url, expectedUrl);
     assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}/);
     assert.ok(fs.existsSync(path.join(root, imagePath)));
     assert.ok(!titles.has(title), `duplicate title: ${title}`);
@@ -281,6 +286,9 @@ test("mobile nav is hidden before deferred JavaScript and icon ligatures cannot 
   assert.match(css, /font-family:\s*"Material Symbols Outlined";[\s\S]*?font-display:\s*swap/);
   assert.doesNotMatch(read("main.js"), /document\.fonts\.load\s*\(/);
   assert.doesNotMatch(htmlFiles.map(read).join("\n"), /preload[^\n]+material-symbols-outlined/);
+  ["index.html", "landing_page_projects.html", "timeline.html", "project-detail.html", "project-details/roi-sheet.html"].forEach(function (file) {
+    assert.doesNotMatch(read(file), /class="[^"]*\bmaterial-symbols-outlined\b/, `UI chrome should use inline SVGs in ${file}`);
+  });
 });
 
 test("timeline script handles missing elements and optional APIs, and respects reduced motion", function () {
@@ -447,7 +455,15 @@ test("project-card and generated detail images use measured dimensions and appro
   assert.match(portrait[0], /\bloading="eager"/);
   assert.match(portrait[0], /\bfetchpriority="high"/);
   assert.match(portrait[0], /\bsrcset="[^"]*youssef-seleem-480\.webp 480w[^"]*youssef-seleem-720\.webp 720w[^"]*youssef-seleem-960\.webp 960w[^"]*youssef-seleem-1280\.webp 1280w[^"]*"/);
-  assert.match(portrait[0], /\bsizes="\(min-width: 1024px\) 27rem, \(min-width: 576px\) 30rem, calc\(100vw - 4rem\)"/);
+  assert.match(portrait[0], /\bsizes="\(min-width: 1024px\) 30rem, \(min-width: 576px\) 34rem, calc\(100vw - 4rem\)"/);
+  assert.doesNotMatch(read("index.html"), /<body[\s\S]*<style>/, "homepage should not inline <style> inside <body>");
+  const timelineHtml = read("timeline.html");
+  const timelineImages = Array.from(timelineHtml.matchAll(/<img\b[^>]*src="(assets\/projects\/timeline\/[^"]+)"[^>]*>/g));
+  assert.equal(timelineImages.length, 4, "timeline milestones should include all 4 local photos");
+  timelineImages.forEach(function (match) {
+    assertImageDimensions(match[0], match[1]);
+    assert.doesNotMatch(match[0], /\bloading="lazy"/);
+  });
   [480, 720, 960, 1280].forEach(function (width) {
     const responsivePortrait = path.join(root, `assets/images/youssef-seleem-${width}.webp`);
     assert.ok(fs.existsSync(responsivePortrait), `missing responsive portrait: ${width}px`);
@@ -456,12 +472,15 @@ test("project-card and generated detail images use measured dimensions and appro
   const sourceCss = read("tailwind.input.css");
   assert.match(sourceCss, /assets\/fonts\/material-symbols-ui\.woff2/);
   assert.match(sourceCss, /assets\/fonts\/newsreader-italic-quote\.woff2/);
+  assert.equal((sourceCss.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g) || []).length, 1, "reduced-motion media query should be consolidated");
+  assert.match(sourceCss, /@media print\b/);
   assert.ok(fs.statSync(path.join(root, "assets/fonts/material-symbols-ui.woff2")).size < 10 * 1024, "icon font should only contain the symbols used by the UI");
   assert.ok(fs.statSync(path.join(root, "assets/fonts/newsreader-italic-quote.woff2")).size < 16 * 1024, "quote font should only contain glyphs used by its homepage text");
-  ["assets/projects/roi-sheet/images/roi-calculators-cover-card.webp", "assets/projects/network-utilities-notes/images/network-utilities-card.webp"].forEach(function (cardPath) {
-    const originalPath = cardPath.replace(/-card\.webp$/, ".webp");
-    assert.ok(fs.statSync(path.join(root, cardPath)).size < fs.statSync(path.join(root, originalPath)).size, `responsive project card should be smaller than its original: ${cardPath}`);
-    assert.equal(imageDimensions(path.join(root, cardPath)).width, 840);
+  catalog.projects.forEach(function (project) {
+    if (!project.image) return;
+    assert.ok(project.cardImage, `expected optimized cardImage for ${project.id}`);
+    assert.ok(fs.statSync(path.join(root, project.cardImage)).size < fs.statSync(path.join(root, project.image)).size, `responsive project card should be smaller than its original: ${project.cardImage}`);
+    assert.ok(imageDimensions(path.join(root, project.cardImage)).width <= 840, `expected <= 840px card width for ${project.cardImage}`);
   });
 
   assert.doesNotMatch(read("main.js"), /(?:innerHTML|outerHTML)\s*=|replaceChildren\s*\(|insertAdjacentHTML\s*\(/);
@@ -660,4 +679,16 @@ test("requested catalog and copy updates stay synchronized across built pages", 
   const phoneDetail = read("project-details/custom-phone-os-flashing.html");
   assert.match(phoneDetail, /assets\/projects\/custom-phone-os-flashing\/images\/flashing-steps\.webp/);
   assert.equal(fs.existsSync(path.join(root, "project-details/military-days-photo.html")), false);
+
+  ["index.html", "timeline.html", "landing_page_projects.html"].forEach(function (page) {
+    const html = read(page);
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(jsonLdMatch, `missing JSON-LD on ${page}`);
+    assert.doesNotThrow(function () { JSON.parse(jsonLdMatch[1]); }, `invalid JSON-LD on ${page}`);
+  });
+  ["timeline.html", "landing_page_projects.html", "project-detail.html"].forEach(function (page) {
+    const html = read(page);
+    assert.ok(metaContent(html, "property", "og:image:width") === "1200", `missing og:image:width on ${page}`);
+    assert.ok(metaContent(html, "name", "twitter:image:alt").length > 0, `missing twitter:image:alt on ${page}`);
+  });
 });

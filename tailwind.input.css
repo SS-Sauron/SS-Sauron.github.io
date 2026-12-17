@@ -151,7 +151,6 @@ body {
   text-align: center;
   white-space: nowrap;
   text-transform: none;
-  white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
   font-feature-settings: "liga";
@@ -779,6 +778,10 @@ body {
 
 .project-detail-resources {
   margin-top: 1.5rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.625rem;
+  background: var(--color-paper);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .project-detail-resources h2 {
@@ -793,13 +796,6 @@ body {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-top: 0.25rem;
-}
-
-.project-detail-resources {
-  border: 1px solid var(--color-hairline);
-  border-radius: 0.625rem;
-  background: var(--color-paper);
-  padding: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .project-detail-actions {
@@ -887,21 +883,13 @@ body {
   display: flex;
   width: 100%;
   aspect-ratio: 4 / 5;
-  max-height: 36rem;
+  min-height: clamp(26rem, 52svh, 42rem);
+  max-height: 42rem;
   align-items: flex-end;
   overflow: hidden;
   border: 1px solid var(--color-hairline);
   border-radius: 0.5rem;
   background: var(--color-nested);
-}
-
-.portrait-placeholder__note {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  border-top: 1px solid var(--color-hairline);
-  background: rgb(255 255 255 / 95%);
-  padding: 0.875rem 1rem;
 }
 
 .portrait-placeholder--photo {
@@ -1047,6 +1035,12 @@ body {
   }
 }
 
+@media (max-height: 620px) and (min-width: 1024px) {
+  #hero {
+    min-height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1067,18 +1061,6 @@ body {
   .timeline-item.is-current .timeline-node {
     transform: none;
   }
-}
-
-@media (max-height: 620px) and (min-width: 1024px) {
-  #hero {
-    min-height: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 
   *,
   *::before,
@@ -1087,6 +1069,35 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header.fixed,
+  #mobile-nav,
+  #mobile-menu-btn,
+  .skip-link,
+  a[href="#about"],
+  a[href="#hero"],
+  .project-filter-bar {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #1c1917 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .timeline-card,
+  .project-card,
+  .project-feature-card,
+  .project-detail-resources {
+    break-inside: avoid;
+    box-shadow: none !important;
   }
 }
 

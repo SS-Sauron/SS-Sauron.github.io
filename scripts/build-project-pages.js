@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const catalog = require("../project-catalog.js");
 const siteConfig = require("../site-config.json");
-const { buildProjectPageMetadata } = require("./project-page-metadata.js");
+const { buildProjectPageMetadata, safeJsonLd } = require("./project-page-metadata.js");
 
 const root = path.resolve(__dirname, "..");
 const detailsDirectory = path.join(root, "project-details");
@@ -274,13 +274,15 @@ function renderProjectImage(project, category, pagePrefix, detailPage) {
   ].join("\n");
 }
 
+const arrowForwardSvg = '<svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
 function renderProject(project, category) {
   const tags = (project.tags || []).map(function (tag) {
     return "<span>" + escapeHtml(tag) + "</span>";
   }).join("");
   const detail = detailUrl(project);
   const kindClass = project.presentation ? " project-kind--" + project.presentation : "";
-  const projectLink = '<a class="project-card-link" href="' + escapeHtml(detail) + '">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>';
+  const projectLink = '<a class="project-card-link" href="' + escapeHtml(detail) + '"><span>View project</span> ' + arrowForwardSvg + "</a>";
 
   return [
     '        <li class="project-item" data-project-entry data-project-categories="' + escapeHtml(project.category) + '">',
@@ -314,7 +316,7 @@ function renderFeaturedProject(project, category, dimensions, index) {
     '              <span class="project-category-label">' + escapeHtml(category.name) + "</span>",
     '              <h3><a href="' + escapeHtml(detail) + '">' + escapeHtml(project.title) + "</a></h3>",
     '              <p class="project-feature-kind project-kind' + kindClass + '">' + escapeHtml(project.kind) + "</p>",
-    '              <a class="project-card-link" href="' + escapeHtml(detail) + '">View project <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>',
+    '              <a class="project-card-link" href="' + escapeHtml(detail) + '"><span>View project</span> ' + arrowForwardSvg + "</a>",
     "            </div>",
     "          </article>",
     "        </li>"
@@ -465,6 +467,7 @@ function writeProjectDetails() {
       .replaceAll("{{CANONICAL_URL}}", escapeHtml(metadata.canonicalUrl))
       .replaceAll("{{IMAGE_URL}}", escapeHtml(metadata.imageUrl))
       .replaceAll("{{IMAGE_ALT}}", escapeHtml(metadata.imageAlt))
+      .replace("{{SCHEMA_JSON}}", metadata.schemaJson)
       .replace("{{PROJECT_CONTENT}}", renderProjectDetail(project, category));
     if (/\{\{[A-Z_]+\}\}/.test(page)) throw new Error("Unreplaced project page marker: " + project.id);
     fs.writeFileSync(path.join(detailsDirectory, project.id + ".html"), page);
@@ -508,6 +511,23 @@ function buildProjectPages() {
     escapeHtml(catalog.projects.length + " Items · " + String(catalog.categories.length).padStart(2, "0") + " Collections")
   );
 
+  replaceMarkedBlock(
+    "landing_page_projects.html",
+    "<!-- PROJECT_SCHEMA_START -->",
+    "<!-- PROJECT_SCHEMA_END -->",
+    '  <script type="application/ld+json">' + safeJsonLd({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Projects & Field Notes | " + siteConfig.ownerName,
+      url: absoluteSiteUrl("/landing_page_projects.html"),
+      numberOfItems: catalog.projects.length,
+      author: {
+        "@type": "Person",
+        name: siteConfig.ownerName,
+        url: absoluteSiteUrl("/")
+      }
+    }) + "</script>"
+  );
   replaceMarkedBlock(
     "landing_page_projects.html",
     "<!-- FEATURED_PROJECTS_START -->",

@@ -27,6 +27,7 @@
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Solar System & Milky Way Diagram","description":"A hand-drawn astronomy map of the Sun, planets, the Moon, Io, Europa, Ganymede, Callisto, Titan, and Rhea; the Asteroid and Kuiper belts; Ceres, Pluto, Makemake, and Eris; comets; and an annotated solar orbital velocity of 70,000 km/hr.","url":"https://ss-sauron.github.io/project-details/solar-system-milky-way-diagram.html","image":"https://ss-sauron.github.io/assets/projects/solar-system-milky-way-diagram/images/solar-system-diagram-cover.webp","genre":"English & Arabic chart","keywords":"Astronomy, Bilingual reference, Hand-drawn","author":{"@type":"Person","name":"Youssef Seleem","url":"https://ss-sauron.github.io/"}}</script>
 </head>
 
 <body class="bg-alabaster text-ink-primary min-h-screen flex flex-col antialiased">
@@ -56,13 +57,30 @@
         <a class="cv-header-action inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[8px] bg-teal-accent text-white text-[11px] sm:text-xs font-mono font-semibold tracking-wide hover:bg-teal-hover transition-colors shadow-sm shrink-0"
           href="../Youssef-Seleem-Resume-2026.pdf" target="_blank" rel="noopener noreferrer"
           aria-label="Open CV / Resume (PDF)">
-          <span class="material-symbols-outlined text-sm hidden sm:inline" aria-hidden="true">description</span>
+          <svg class="w-3.5 h-3.5 hidden sm:inline shrink-0" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" />
+            <path d="M10 9H8" />
+          </svg>
           <span>CV / Resume</span>
         </a>
         <button id="mobile-menu-btn" type="button"
           class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] border border-hairline bg-paper text-ink-primary hover:border-teal-accent hover:text-teal-accent transition-colors"
           aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-          <span id="mobile-menu-icon" class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+          <svg class="icon-menu w-5 h-5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </svg>
+          <svg class="icon-close w-5 h-5" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
     </div>
@@ -136,7 +154,11 @@
       <span>&copy; 2026 Youssef Seleem. All Rights Reserved.</span>
       <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-hairline bg-paper text-ink-secondary hover:border-teal-accent hover:text-teal-accent transition-colors shadow-sm font-mono text-xs"
         href="../landing_page_projects.html">
-        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
+        <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
         <span>All Projects</span>
       </a>
     </div>
