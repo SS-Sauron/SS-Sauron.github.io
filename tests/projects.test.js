@@ -691,4 +691,14 @@ test("requested catalog and copy updates stay synchronized across built pages", 
     assert.ok(metaContent(html, "property", "og:image:width") === "1200", `missing og:image:width on ${page}`);
     assert.ok(metaContent(html, "name", "twitter:image:alt").length > 0, `missing twitter:image:alt on ${page}`);
   });
+
+  const plannerPath = "assets/projects/credit-card-reference-guide/files/credit-card-billing-installment-planner.html";
+  const plannerHtml = read(plannerPath);
+  assert.match(plannerHtml, /rel="canonical" href="https:\/\/ss-sauron\.github\.io\/assets\/projects\/credit-card-reference-guide\/files\/credit-card-billing-installment-planner\.html"/);
+  assert.match(plannerHtml, /class="portfolio-back-link" href="\.\.\/\.\.\/\.\.\/\.\.\/project-details\/credit-card-reference-guide\.html"/);
+  assert.match(plannerHtml, /class="portfolio-back-secondary" href="\.\.\/\.\.\/\.\.\/\.\.\/landing_page_projects\.html"/);
+  assert.match(plannerHtml, /backGuide:\s*"Back to Credit Card Reference Guide"/);
+  assert.match(plannerHtml, /backGuide:\s*"العودة إلى دليل البطاقات الائتمانية"/);
+  assert.match(plannerHtml, /gantt-today-pin--clear/);
+  assert.ok(siteConfig.sitemapPages.includes("/" + plannerPath), "planner should be listed in site-config.json sitemapPages");
 });

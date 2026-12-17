@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Estimate credit-card billing dates and CIB installment scenarios. Confirm dates, eligibility, and fees with your card issuer." />
   <title>Credit Card Billing & Installment Planner | Egypt</title>
+  <link rel="canonical" href="https://ss-sauron.github.io/assets/projects/credit-card-reference-guide/files/credit-card-billing-installment-planner.html" />
   <style>
     /* =========================================================================
        DESIGN TOKENS & THEME SYSTEM (100% OFFLINE / ZERO EXTERNAL DEPENDENCIES)
@@ -117,6 +118,55 @@
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-color);
       backdrop-filter: blur(12px);
+    }
+
+    .portfolio-back-bar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .portfolio-back-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-block: 7px;
+    }
+
+    .portfolio-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brand-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .portfolio-back-link:hover,
+    .portfolio-back-link:focus-visible {
+      color: var(--brand-hover);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .portfolio-back-secondary {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .portfolio-back-secondary:hover,
+    .portfolio-back-secondary:focus-visible {
+      color: var(--brand-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    html[dir="rtl"] .portfolio-back-arrow {
+      display: inline-block;
+      transform: scaleX(-1);
     }
 
     .topbar-inner {
@@ -620,7 +670,7 @@
       height: 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
-      margin: 26px 8px 34px;
+      margin: 62px 8px 38px;
     }
 
     .gantt-cycle-fill {
@@ -679,17 +729,64 @@
       z-index: 4;
     }
 
+    .gantt-today-pin--clear::before {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 1px;
+      height: 28px;
+      transform: translateX(-50%);
+      background: rgba(244, 63, 94, 0.55);
+    }
+
     .gantt-today-tag {
       position: absolute;
-      top: -22px;
+      top: -46px;
+      left: 50%;
       transform: translateX(-50%);
       background: #f43f5e;
       color: #fff;
       font-size: 0.6rem;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
+    }
+
+    .gantt-today-tag::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 4px 4px 0;
+      border-style: solid;
+      border-color: #f43f5e transparent transparent;
+    }
+
+    .gantt-today-pin--edge-start .gantt-today-tag {
+      left: 0;
+      transform: translateX(0);
+    }
+
+    .gantt-today-pin--edge-start .gantt-today-tag::after {
+      left: 8px;
+      transform: none;
+    }
+
+    .gantt-today-pin--edge-end .gantt-today-tag {
+      left: auto;
+      right: 0;
+      transform: translateX(0);
+    }
+
+    .gantt-today-pin--edge-end .gantt-today-tag::after {
+      left: auto;
+      right: 8px;
+      transform: none;
     }
 
     .hero-stats {
@@ -1080,6 +1177,15 @@
 
   <!-- Top Navigation Bar -->
   <header class="topbar">
+    <nav class="portfolio-back-bar" aria-label="Portfolio navigation">
+      <div class="container portfolio-back-inner">
+        <a class="portfolio-back-link" href="../../../../project-details/credit-card-reference-guide.html">
+          <span class="portfolio-back-arrow" aria-hidden="true">←</span>
+          <span data-i18n="backGuide">Back to Credit Card Reference Guide</span>
+        </a>
+        <a class="portfolio-back-secondary" href="../../../../landing_page_projects.html" data-i18n="backAllProjects">All projects</a>
+      </div>
+    </nav>
     <div class="container topbar-inner">
       <div class="brand-group">
         <div class="brand-icon" aria-hidden="true">
@@ -1508,6 +1614,8 @@
       en: {
         appTitle: "Credit Card Billing & Action Planner",
         appSubtitle: "Explore example statement dates, direct debit, and installment scenarios",
+        backGuide: "Back to Credit Card Reference Guide",
+        backAllProjects: "All projects",
         btnIcs: "Calendar Reminder (.ics)",
         btnCopy: "Copy Summary",
         sec1Title: "Your Purchases",
@@ -1587,6 +1695,8 @@
       ar: {
         appTitle: "مخطط دورة البطاقة الائتمانية والتقسيط",
         appSubtitle: "استكشف تواريخ كشف الحساب والخصم المباشر وأمثلة التقسيط",
+        backGuide: "العودة إلى دليل البطاقات الائتمانية",
+        backAllProjects: "كل المشاريع",
         btnIcs: "تذكير التقويم (.ics)",
         btnCopy: "نسخ الملخص",
         sec1Title: "مشترياتك",
@@ -1988,8 +2098,13 @@
       let todayHtml = "";
       if (REFERENCE_TODAY >= calc.cycleOpenDate && REFERENCE_TODAY <= calc.dueDate) {
         const pToday = pct(REFERENCE_TODAY);
+        const nearTopLabel = Math.abs(pToday - pBuy) < 12 || Math.abs(pToday - pStmt) < 12;
+        const edgeClass = pToday < 8
+          ? " gantt-today-pin--edge-start"
+          : (pToday > 92 ? " gantt-today-pin--edge-end" : "");
+        const clearClass = nearTopLabel ? "" : " gantt-today-pin--clear";
         todayHtml = `
-          <div class="gantt-today-pin" style="left:${pToday}%;">
+          <div class="gantt-today-pin${clearClass}${edgeClass}" style="left:${pToday}%;">
             <div class="gantt-today-tag">${isAr ? "اليوم" : "TODAY"}</div>
           </div>
         `;
