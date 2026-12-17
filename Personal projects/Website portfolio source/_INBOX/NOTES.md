@@ -64,11 +64,11 @@ All published image copies are WebP with EXIF metadata removed.
 - `files/Creamy_Homemade_Milk.html` → **Creamy Homemade Milk Guide**. The hosted copy removes external font requests and links back to the Projects page.
 - `files/Insurance_Basics_101_Auto(Training).docx` → **Auto Insurance Basics 101**. Only a separate reviewed training copy is public; the original remains unchanged.
 
-### Sorted for local reference; not public website downloads
+### Sorted for local reference or published as reviewed editions
 
-- `files/advanceStartWorkV2.py` → Code, Firmware & OS Mods / Work Launcher. It depends on local configuration and environment credentials.
-- `files/Quote Distributer code.gs` → Code, Firmware & OS Mods / Quote Distributor. It is configured for personal spreadsheets and should remain private.
-- `files/intelligence-report-template-library.pdf` → Spreadsheets, Tools & Guides / Third-party Intelligence Templates. The file names an external publisher and is not redistributed.
+- `files/advanceStartWorkV2.py` → **Work Launcher** under Code, Firmware & OS Mods. Published via `assets/projects/work-launcher/` (`Work_Launcher_Overview.html` + `advanceStartWorkV2.py`); credentials and portal lists remain separated in external `.env` / `sites_config` files.
+- `files/Quote Distributer code.gs` → **Quote Distributor** under Code, Firmware & OS Mods. Published via `assets/projects/quote-distributor/` (`Quote_Distributor_Overview.html` + `Quote_Distributor_Public.gs`), keeping the full logic while substituting placeholder sheet IDs and generic agent labels in `CONFIG`.
+- `files/intelligence-report-template-library.pdf` → Spreadsheets, Tools & Guides / Third-party Intelligence Templates. Held locally because the PDF carries third-party copyright notices (`© The Intel Analyst Academy`) and requires publisher permission before redistribution.
 - `images/Cool guy.jpg` was previously held without source or project context; it is not present in the current `_INBOX` inventory.
 
 All inbox originals remain unchanged. The website links only to reviewed derivatives.
@@ -80,3 +80,13 @@ All inbox originals remain unchanged. The website links only to reviewed derivat
 - `images/PC gaming` → **PC Games List** card image. The public derivative is `assets/projects/pc-games-list/images/pc-gaming.webp`.
 
 The original photos stay in `_INBOX`; the website uses optimized WebP copies with metadata removed.
+
+
+## New materials for personal website — December 2026
+
+- Timeline photos for Multiline, Pharos University, military service, and Aramex were added as optimized WebP copies under `assets/projects/timeline/`; source originals remain in `_INBOX/New materials for personal website/`.
+- `RFID/RFID project card.jpg` and `RFID/RFID business card.jpg` support a modest **RFID Reader/Tag Experiment** card. The site only describes the visible RC522 module, cards/tags, and wiring; it does not claim a functional outcome.
+- `Drawings /Drawings project card.jpg` supports a **Drawings Collection** card. The large photo archive remains on Google Drive; the site uses only optimized representative images.
+- The Amazon Seller Google Drive folder is linked from **Amazon Sheet**. The snack vault link was already on **Old Snacks Photos** and now uses the direct folder URL.
+- The HUMINT Drive folder is now published as **HUMINT Docs & Research Templates** under Spreadsheets, Tools & Guides (`Office Guides & Templates`), after confirming its files are non-sensitive blank templates, using an optimized WebP copy of `New materials for personal website/Humint` (`assets/projects/humint-docs/images/humint-docs.webp`).
+- `Credit Card usage guide tools/CC guide.jpeg` (`assets/projects/credit-card-reference-guide/images/credit-card-billing-cycle.webp`) and the reviewed interactive planner (`assets/projects/credit-card-reference-guide/files/credit-card-billing-installment-planner.html`) are now linked under **Credit Card Reference Guide**.

@@ -403,13 +403,6 @@ body {
   font-weight: 600;
 }
 
-.timeline-card__summary {
-  margin-top: 1rem;
-  color: var(--color-ink-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.75;
-}
-
 .timeline-reflection {
   margin-top: 1.25rem;
   border: 1px solid var(--color-hairline);
@@ -425,10 +418,11 @@ body {
   margin-bottom: 0.35rem;
 }
 
-.timeline-reflection__prompt {
+.timeline-reflection__body {
   color: var(--color-ink-secondary);
   font-size: 0.8125rem;
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .timeline-tags {
@@ -484,6 +478,15 @@ body {
   width: 100%;
   max-width: 24rem;
   height: auto;
+}
+
+.timeline-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 24rem;
+  height: 100%;
+  object-fit: cover;
 }
 
 .timeline-visual-caption {

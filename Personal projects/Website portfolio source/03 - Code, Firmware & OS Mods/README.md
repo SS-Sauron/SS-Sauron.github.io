@@ -4,6 +4,8 @@ Projects listed on the website:
 
 - GitHub Repositories — now has a reviewed project-cover image and links to the public GitHub profile.
 - Tracking Pixel — website links only to the sanitized overview, never the raw source or live endpoint.
+- Quote Distributor — published as a reviewed public Apps Script edition with placeholder IDs/labels plus an architecture overview.
+- Work Launcher — modular Python + Selenium launcher published alongside its overview; external `.env` and `sites_config` remain local.
 - Custom Phone OS Flashing
 
-Inbox automation sources (`Quote Distributer code.gs` and `advanceStartWorkV2.py`) are sorted into local project folders for reference. Keep them out of public downloads until spreadsheet configuration, dependencies, and credentials are reviewed.
+Local originals (`Quote_Distributer_Local.gs` and `advanceStartWorkV2.py`) remain untouched in their category folders.

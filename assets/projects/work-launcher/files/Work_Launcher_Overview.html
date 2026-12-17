@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modular Work Launcher — Project Overview &amp; Source</title>
+  <style>
+    :root { color-scheme: light; --bg: #FAF9F6; --card: #FFFFFF; --ink: #1C1917; --muted: #57534E; --line: #E7E5E4; --accent: #0F766E; --tint: #F0FDFA; --code-bg: #18181B; --code-fg: #F4F4F5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+    main { max-width: 58rem; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 18px 42px -18px rgba(28,25,23,0.1); }
+    .nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; margin: 0 0 0.5rem; }
+    h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+    p, li { color: var(--muted); }
+    h2 { margin: 2rem 0 0.75rem; font-size: 1.15rem; color: var(--ink); }
+    .note { padding: 1rem 1.125rem; background: var(--tint); border-left: 4px solid var(--accent); border-radius: 0.25rem; color: var(--ink); }
+    .actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn { display: inline-block; padding: 0.55rem 0.95rem; background: var(--accent); color: #FFFFFF; border-radius: 0.45rem; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    pre { margin: 0; padding: 1.25rem; background: var(--code-bg); color: var(--code-fg); border-radius: 0.75rem; overflow-x: auto; font: 0.85rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid #27272A; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="nav">
+      <a href="../../../../project-details/work-launcher.html">← Back to project details</a>
+      <a href="../../../../landing_page_projects.html">All projects</a>
+    </nav>
+    <p class="eyebrow">Python &amp; Selenium Automation</p>
+    <h1>Modular Work Launcher</h1>
+    <p>A clean Python launcher that automates multi-portal work startup by separating credential lookups (.env via python-dotenv) and site selectors (sites_config) from browser initialization and login orchestration.</p>
+    <h2>Architecture &amp; highlights</h2>
+    <ul>
+      <li>Supports Chrome and Edge WebDrivers using webdriver-manager with detached browser sessions (--start-maximized).</li>
+      <li>Reads portal usernames and passwords from environment variables via os.getenv() instead of hardcoding credentials.</li>
+      <li>Supports optional per-site post_login_handler callbacks for multi-step portals and summarizes launch results in a desktop dialog.</li>
+    </ul>
+    <p class="note">Public portfolio edition: this script reads site definitions from a local sites_config module and runtime secrets from a local .env file, both excluded from public distribution.</p>
+    <div class="actions">
+      <a class="btn" href="advanceStartWorkV2.py" download>Download advanceStartWorkV2.py</a>
+    </div>
+    <h2>Source code (advanceStartWorkV2.py)</h2>
+    <pre><code># advanceStartWork.py
+# The clean main launcher — now super short and professional!
+
+import os
+import ctypes
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+from sites_config import SITES, SiteConfig   # ← All site info comes from here!
+
+# ---------------------------------------------------------------------------
+# Browser helpers
+# ---------------------------------------------------------------------------
+
+def _base_chrome_options() -&gt; webdriver.ChromeOptions:
+    from selenium.webdriver.chrome.options import Options
+    opts = Options()
+    opts.add_experimental_option(&quot;detach&quot;, True)
+    opts.add_argument(&quot;--start-maximized&quot;)
+    return opts
+
+def _base_edge_options() -&gt; webdriver.EdgeOptions:
+    from selenium.webdriver.edge.options import Options
+    opts = Options()
+    opts.add_experimental_option(&quot;detach&quot;, True)
+    opts.add_argument(&quot;--start-maximized&quot;)
+    return opts
+
+def create_driver(browser: str):
+    from selenium.webdriver.chrome.service import Service as ChromeService
+    from selenium.webdriver.edge.service import Service as EdgeService
+    from webdriver_manager.chrome import ChromeDriverManager
+    from webdriver_manager.microsoft import EdgeChromiumDriverManager
+
+    if browser == &quot;chrome&quot;:
+        service = ChromeService(ChromeDriverManager().install())
+        return webdriver.Chrome(service=service, options=_base_chrome_options())
+    elif browser == &quot;edge&quot;:
+        service = EdgeService(EdgeChromiumDriverManager().install())
+        return webdriver.Edge(service=service, options=_base_edge_options())
+    raise ValueError(f&quot;Unsupported browser: {browser}&quot;)
+
+# ---------------------------------------------------------------------------
+# Basic login (used by every site)
+# ---------------------------------------------------------------------------
+
+def login(driver, site: SiteConfig, username: str, password: str) -&gt; None:
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    from selenium.webdriver.common.by import By
+
+    driver.get(site.url)
+    wait = WebDriverWait(driver, 15)
+
+    wait.until(EC.presence_of_element_located((By.XPATH, site.user_xpath))).send_keys(username)
+    wait.until(EC.presence_of_element_located((By.XPATH, site.pass_xpath))).send_keys(password)
+    wait.until(EC.element_to_be_clickable((By.XPATH, site.submit_xpath))).click()
+
+# ---------------------------------------------------------------------------
+# Launch any site
+# ---------------------------------------------------------------------------
+
+def launch_site(site: SiteConfig) -&gt; bool:
+    username = os.getenv(site.user_key)
+    password = os.getenv(site.pass_key)
+
+    if not username or not password:
+        print(f&quot;  ⚠️  Skipping — credentials not found ({site.user_key} / {site.pass_key})&quot;)
+        return False
+
+    driver = create_driver(site.browser)
+    
+    try:
+        login(driver, site, username, password)
+        print(&quot;  🔐 Basic login done&quot;)
+
+        if site.post_login_handler:
+            print(&quot;  ✨ Running advanced post-login steps...&quot;)
+            site.post_login_handler(driver)
+
+        print(&quot;  ✅ Fully logged in and ready!&quot;)
+        return True
+
+    except Exception as exc:
+        print(f&quot;  ❌ Error: {exc}&quot;)
+        return False
+
+# ---------------------------------------------------------------------------
+# Notification
+# ---------------------------------------------------------------------------
+
+def show_completion_dialog(successes: int, total: int) -&gt; None:
+    ctypes.windll.user32.MessageBoxW(
+        0, f&quot;Launcher finished!\nSuccessfully opened {successes} of {total} sites.&quot;,
+        &quot;Work Launcher&quot;, 0x40 | 0x1
+    )
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main() -&gt; None:
+    BASE_DIR = Path(__file__).resolve().parent
+    ENV_PATH = BASE_DIR / &quot;.env&quot;
+    load_dotenv(dotenv_path=ENV_PATH)
+
+    if not ENV_PATH.exists():
+        print(f&quot;❌ Missing .env file at: {ENV_PATH}&quot;)
+        return
+
+    print(&quot;🚀 Starting Modular Work Launcher...\n&quot;)
+    successes = 0
+
+    for site in SITES:
+        print(f&quot;🌐 {site.url}&quot;)
+        if launch_site(site):
+            successes += 1
+
+    print(f&quot;\nDone — {successes}/{len(SITES)} sites opened.&quot;)
+    show_completion_dialog(successes, len(SITES))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+  </main>
+</body>
+</html>

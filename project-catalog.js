@@ -24,7 +24,7 @@
         id: "sketchbook-visual-notes",
         name: "Sketchbook & Visual Notes",
         icon: "draw",
-        description: "Hand-drawn bilingual reference charts and visual notes."
+        description: "Hand-drawn bilingual reference charts, personal artwork, and visual archives."
       },
       {
         id: "archives-curated-lists",
@@ -77,6 +77,10 @@
             label: "Download blank workbook (XLSX)",
             url: "assets/projects/amazon-sheet/files/Amazon_FBA_Calculator_Public.xlsx",
             download: true
+          },
+          {
+            label: "Open Amazon Seller tools folder on Google Drive",
+            url: "https://drive.google.com/drive/folders/1_YLZKZ60j6GnFoGYcgviUGPW3b1taEty"
           }
         ]
       },
@@ -105,12 +109,20 @@
         category: "spreadsheets-tools-guides",
         section: "Financial References",
         kind: "Personal reference guide",
-        description: "A plain-language guide to billing cycles, statement balances, fees, and installment plans, with worked EGP examples and notes to check current bank terms.",
-        tags: ["Credit cards", "Egypt", "Financial literacy"],
+        description: "A plain-language guide to billing cycles, statement balances, fees, and installment plans, paired with a visual billing-cycle diagram, an interactive billing and installment timeline planner, and worked EGP examples.",
+        tags: ["Credit cards", "Billing cycle planner", "Financial literacy"],
         icon: "credit_card",
         image: "assets/projects/credit-card-reference-guide/images/credit-card-reference.webp",
         imageAlt: "Generic credit-card illustration with placeholder account details.",
         resources: [
+          {
+            label: "Open interactive billing & installment planner (HTML)",
+            url: "assets/projects/credit-card-reference-guide/files/credit-card-billing-installment-planner.html"
+          },
+          {
+            label: "View billing cycle timeline infographic",
+            url: "assets/projects/credit-card-reference-guide/images/credit-card-billing-cycle.webp"
+          },
           {
             label: "Download reviewed public guide (DOCX)",
             url: "assets/projects/credit-card-reference-guide/files/Credit_Card_Reference_Guide_Public.docx",
@@ -153,6 +165,25 @@
             label: "Download blank personal info template (DOCX)",
             url: "assets/projects/personal-info-template/files/Personal_Info_Template_Public.docx",
             download: true
+          }
+        ]
+      },
+      {
+        id: "humint-docs",
+        title: "HUMINT Docs & Research Templates",
+        category: "spreadsheets-tools-guides",
+        section: "Office Guides & Templates",
+        kind: "Template collection",
+        description: "A Google Drive collection of reusable blank research, profile, and structured documentation templates—including non-sensitive blank Personal Info forms—for consistent note-taking and reference workflows.",
+        tags: ["Research templates", "Structured notes", "Google Drive"],
+        icon: "folder_shared",
+        image: "assets/projects/humint-docs/images/humint-docs.webp",
+        cardImage: "assets/projects/humint-docs/images/humint-docs-card.webp",
+        imageAlt: "Illustration showing open-source social, search, and public-record sources flowing through filtering into a lens labeled Ground Truth and HUMINT.",
+        resources: [
+          {
+            label: "Open HUMINT Docs template folder on Google Drive",
+            url: "https://drive.google.com/drive/folders/16RJoGQJc7WH3UMidjkblt-9s1Fgj1AiK"
           }
         ]
       },
@@ -430,6 +461,25 @@
         imageAlt: "Close-up of the charging-case circuit board and USB connector, with its identifying label cropped out."
       },
       {
+        id: "rfid-reader-tag-experiment",
+        title: "RFID Reader/Tag Experiment",
+        category: "hardware-tinkering-mods",
+        section: "Hardware Builds & Salvage",
+        kind: "Reader/tag experiment",
+        description: "A photo-documented RFID reader/tag experiment showing an RC522 module, cards or tags, and connected components.",
+        tags: ["RFID", "RC522", "Electronics experiment"],
+        icon: "sensors",
+        image: "assets/projects/rfid-reader-tag-experiment/images/rfid-reader-tag-experiment.webp",
+        cardImage: "assets/projects/rfid-reader-tag-experiment/images/rfid-reader-tag-experiment-card.webp",
+        imageAlt: "RC522 RFID reader module, cards or tags, and connected components arranged on a desk.",
+        resources: [
+          {
+            label: "View another RFID reader and tag photo",
+            url: "assets/projects/rfid-reader-tag-experiment/images/rfid-reader-tag-details.webp"
+          }
+        ]
+      },
+      {
         id: "github-repositories",
         title: "GitHub Repositories",
         category: "code-firmware-os-mods",
@@ -466,6 +516,60 @@
           {
             label: "View sanitized project overview",
             url: "assets/projects/tracking-pixel/files/Tracking_Pixel_Overview.html"
+          }
+        ]
+      },
+      {
+        id: "quote-distributor",
+        title: "Quote Distributor",
+        category: "code-firmware-os-mods",
+        section: "Email & Spreadsheet Automation",
+        kind: "Google Apps Script automation",
+        description: "An event-driven Google Sheets synchronization workflow that routes six agent workbooks into a central monthly Distribution Log using FIFO pending-row matching, ScriptLock serialization, void reversal, and a missed-edit recovery queue.",
+        tags: ["Google Apps Script", "Google Sheets", "Workflow automation"],
+        icon: "sync_alt",
+        image: "assets/projects/quote-distributor/images/quote-distributor.webp",
+        cardImage: "assets/projects/quote-distributor/images/quote-distributor-card.webp",
+        imageAlt: "Architecture diagram showing six agent sheets syncing via ScriptLock FIFO matching and a recovery queue to a central distribution log.",
+        caseStudy: {
+          purpose: "Automate manual lead and quote routing between individual agent monthly spreadsheets and a central Distribution Log.",
+          approach: "Installable edit triggers acquire a ScriptLock, validate date/month alignment, skip referral rows via pattern matching, claim the first matching pending row FIFO, write hidden Column Q audit markers, and enqueue rapid edits for 1-minute recovery.",
+          disciplines: ["Google Apps Script", "Google Sheets API", "Concurrency & recovery queues"],
+          outcome: "Full 1,177-line automation published as a reviewed public edition with spreadsheet IDs and agent names replaced by configuration placeholders."
+        },
+        resources: [
+          {
+            label: "View Quote Distributor overview & full source",
+            url: "assets/projects/quote-distributor/files/Quote_Distributor_Overview.html"
+          },
+          {
+            label: "Download public Apps Script edition (GS)",
+            url: "assets/projects/quote-distributor/files/Quote_Distributor_Public.gs",
+            download: true
+          }
+        ]
+      },
+      {
+        id: "work-launcher",
+        title: "Work Launcher",
+        category: "code-firmware-os-mods",
+        section: "Automation & Workflow Scripts",
+        kind: "Python & Selenium script",
+        description: "A modular Python startup script that reads environment credentials from .env, opens configured Chrome or Edge sessions via Selenium WebDriver, executes XPath login sequences from a separate sites_config definition, and reports launch results.",
+        tags: ["Python", "Selenium", "Workflow automation"],
+        icon: "terminal",
+        image: "assets/projects/work-launcher/images/work-launcher.webp",
+        cardImage: "assets/projects/work-launcher/images/work-launcher-card.webp",
+        imageAlt: "Code preview card showing the Work Launcher Python Selenium script loading environment credentials and launching configured sites.",
+        resources: [
+          {
+            label: "View Work Launcher overview & Python source",
+            url: "assets/projects/work-launcher/files/Work_Launcher_Overview.html"
+          },
+          {
+            label: "Download advanceStartWorkV2.py (PY)",
+            url: "assets/projects/work-launcher/files/advanceStartWorkV2.py",
+            download: true
           }
         ]
       },
@@ -545,6 +649,26 @@
         ]
       },
       {
+        id: "drawings-collection",
+        title: "Drawings Collection",
+        category: "sketchbook-visual-notes",
+        section: "Personal Artwork & Visual Studies",
+        kind: "Drawing archive",
+        description: "A collection of personal drawings and visual studies, with the full photo archive hosted on Google Drive.",
+        tags: ["Drawing", "Visual archive", "Personal artwork"],
+        icon: "draw",
+        presentation: "archive",
+        image: "assets/projects/drawings-collection/images/drawings-collection.webp",
+        cardImage: "assets/projects/drawings-collection/images/drawings-collection-card.webp",
+        imageAlt: "A hand-painted study of a swirling blue night sky with bright yellow stars.",
+        resources: [
+          {
+            label: "View the drawings archive on Google Drive",
+            url: "https://drive.google.com/drive/folders/11Fao4N3m88s3AKlu0bg3eLyCz-UNCBEc"
+          }
+        ]
+      },
+      {
         id: "old-snacks-photos",
         title: "Old Snacks Photos",
         category: "archives-curated-lists",
@@ -560,7 +684,7 @@
         resources: [
           {
             label: "View the full snack photo gallery on Google Drive",
-            url: "https://drive.google.com/drive/u/0/folders/1A9N7bCDXHXPM9Gnil5PI0q7YfjQafk08"
+            url: "https://drive.google.com/drive/folders/1A9N7bCDXHXPM9Gnil5PI0q7YfjQafk08"
           }
         ]
       },

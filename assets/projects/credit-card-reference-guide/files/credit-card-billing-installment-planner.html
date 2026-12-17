@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Estimate credit-card billing dates and CIB installment scenarios. Confirm dates, eligibility, and fees with your card issuer." />
+  <title>Credit Card Billing & Installment Planner | Egypt</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME SYSTEM (100% OFFLINE / ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #eef2f6;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-primary: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --brand-border: #bfdbfe;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #f0fdfa;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --accent-indigo: #4f46e5;
+      --accent-indigo-soft: #eef2ff;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #fff1f2;
+      --hero-bg: linear-gradient(135deg, #0b192c 0%, #102a54 55%, #1e1b4b 100%);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 38px -8px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #161f33;
+      --bg-muted: #1e293b;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand-primary: #3b82f6;
+      --brand-hover: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.14);
+      --brand-border: rgba(59, 130, 246, 0.35);
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-amber-border: rgba(245, 158, 11, 0.35);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-emerald-border: rgba(16, 185, 129, 0.35);
+      --accent-indigo: #818cf8;
+      --accent-indigo-soft: rgba(99, 102, 241, 0.15);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(244, 63, 94, 0.15);
+      --hero-bg: linear-gradient(135deg, #060c18 0%, #0d2144 55%, #17153b 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 18px 38px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+    }
+
+    /* =========================================================================
+       HEADER & TOP BAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1d4ed8, #1e1b4b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       LAYOUT GRID
+       ========================================================================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 24px 0 48px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 430px 1fr;
+        gap: 28px;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 24px; }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-primary);
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       FORM CONTROLS & SEGMENTED TABS
+       ========================================================================= */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-muted);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-sub {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-card {
+      text-align: start;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-card.active {
+      border: 2px solid var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .preset-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .preset-desc {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .info-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       CART / BASKET ITEMS LIST
+       ========================================================================= */
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .cart-item-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cart-item-meta {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .cart-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .btn-icon-danger {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon-danger:hover {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    /* =========================================================================
+       SWITCH TOGGLE
+       ========================================================================= */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand-primary);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* =========================================================================
+       HERO SUMMARY CARD & GANTT HORIZONTAL TIMELINE BAR
+       ========================================================================= */
+    .hero-card {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card { padding: 30px; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #bfdbfe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-heading { font-size: 1.85rem; }
+    }
+
+    .hero-buy { color: #93c5fd; text-decoration: underline; text-underline-offset: 5px; }
+    .hero-due { color: #fcd34d; }
+
+    .hero-desc {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 64ch;
+    }
+
+    /* Visual 3-Month Horizontal Gantt Bar */
+    .gantt-wrapper {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gantt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .gantt-track {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 26px 8px 34px;
+    }
+
+    .gantt-cycle-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(96, 165, 250, 0.35);
+      border-radius: 999px 0 0 999px;
+    }
+
+    .gantt-grace-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, #3b82f6 0%, #14b8a6 55%, #f59e0b 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+    }
+
+    .gantt-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid #0f172a;
+      z-index: 3;
+    }
+
+    .gantt-label-top, .gantt-label-bottom {
+      position: absolute;
+      transform: translateX(-50%);
+      font-size: 0.67rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .gantt-label-top {
+      bottom: 22px;
+    }
+
+    .gantt-label-bottom {
+      top: 22px;
+      color: #cbd5e1;
+    }
+
+    .gantt-today-pin {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: 2px;
+      background: #f43f5e;
+      z-index: 4;
+    }
+
+    .gantt-today-tag {
+      position: absolute;
+      top: -22px;
+      transform: translateX(-50%);
+      background: #f43f5e;
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       ADVISOR CARD (BUY NOW VS. WAIT COMPARISON)
+       ========================================================================= */
+    .advisor-card {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .advisor-card.optimal {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald-border);
+    }
+
+    .advisor-card.warning {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber-border);
+    }
+
+    .advisor-card.neutral {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .compare-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    /* =========================================================================
+       MULTI-STATEMENT SPLIT TABLE (FOR CART MODE)
+       ========================================================================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .split-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    }
+
+    .stmt-bucket {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    /* =========================================================================
+       INSTALLMENT (EPP) AMORTIZATION & PENALTY CARD
+       ========================================================================= */
+    .epp-card {
+      border: 2px solid var(--brand-border);
+      background: var(--bg-surface);
+    }
+
+    .epp-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .epp-metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .epp-metric-box {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      max-height: 240px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: start;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* =========================================================================
+       VERTICAL STEPPER TIMELINE
+       ========================================================================= */
+    .stepper {
+      position: relative;
+      padding-inline-start: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stepper::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+
+    .step-item {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+    }
+
+    .step-item.highlight-buy {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .step-item.highlight-due {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber-border);
+    }
+
+    .step-dot {
+      position: absolute;
+      inset-inline-start: -23px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-surface);
+    }
+
+    /* =========================================================================
+       VISUAL 3-MONTH CALENDAR GRID
+       ========================================================================= */
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-inline-end: 5px;
+    }
+
+    .cal-grid-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .cal-grid-wrap { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .month-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: var(--bg-subtle);
+    }
+
+    .month-title {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .weekdays-row, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .weekdays-row span {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .day-cell {
+      height: 30px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .day-cell:hover {
+      background: var(--bg-muted);
+      transform: scale(1.06);
+    }
+
+    .day-cell.in-cycle {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .day-cell.in-grace {
+      background: var(--accent-amber-soft);
+      color: var(--text-primary);
+    }
+
+    .day-cell.mark-open {
+      border: 1.5px solid var(--brand-primary);
+      font-weight: 800;
+    }
+
+    .day-cell.mark-buy {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    .day-cell.mark-close {
+      background: #1e293b !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    html.dark .day-cell.mark-close {
+      background: #475569 !important;
+    }
+
+    .day-cell.mark-stmt {
+      background: #0d9488 !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    .day-cell.mark-due {
+      background: #d97706 !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       GLOSSARY & TOAST
+       ========================================================================= */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .glossary-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .glossary-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;"></span>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">Credit Card Billing & Action Planner</h1>
+          <p class="brand-sub" data-i18n="appSubtitle">Explore billing dates, direct debit, and installment scenarios</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="langToggleBtn" class="btn" title="Switch Language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn" title="Toggle Dark/Light Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" id="downloadIcsBtn" class="btn">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span data-i18n="btnIcs">Calendar Reminder (.ics)</span>
+        </button>
+        <button type="button" id="copySummaryBtn" class="btn btn-primary">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span data-i18n="btnCopy">Copy Summary</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main-grid">
+
+    <!-- =====================================================================
+         LEFT SIDEBAR: INPUT CONTROLS
+         ===================================================================== -->
+    <aside class="stack">
+
+      <!-- 1. Purchase Mode (Single vs. Multi-Purchase Cart) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="step-badge">1</span>
+            <span data-i18n="sec1Title">Your Purchases</span>
+          </h2>
+          <button type="button" id="setTodayBtn" class="btn btn-sm" data-i18n="btnToday">Set date to today</button>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="segmented" style="margin-bottom: 14px;">
+          <button type="button" id="modeSingleBtn" class="seg-btn active" data-i18n="modeSingle">Single Purchase</button>
+          <button type="button" id="modeCartBtn" class="seg-btn" data-i18n="modeCart">Multi-Purchase Cart</button>
+        </div>
+
+        <!-- Single Purchase Form -->
+        <div id="singleModePanel">
+          <div style="margin-bottom: 12px;">
+            <label for="purchaseDate" class="field-label" data-i18n="lblPurchaseDate">Purchase / Settlement Date</label>
+            <input type="date" id="purchaseDate" class="input" />
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="purchaseAmount" class="field-label" style="margin:0;" data-i18n="lblAmount">Purchase Amount</label>
+              <div style="display:flex;gap:4px;align-items:center;">
+                <select id="currencySelect" class="select" style="padding:3px 8px;font-size:0.75rem;width:auto;">
+                  <option value="EGP" selected>EGP</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="CUSTOM">Custom...</option>
+                </select>
+                <input type="text" id="customCurrencyInput" class="input hidden" placeholder="Code" maxlength="6" style="padding:3px 6px;font-size:0.75rem;width:62px;" />
+              </div>
+            </div>
+            <input type="number" id="purchaseAmount" class="input" min="0" step="100" value="0" />
+            <div class="chip-row">
+              <button type="button" class="chip amount-chip" data-val="1500">1,500</button>
+              <button type="button" class="chip amount-chip" data-val="5000">5,000</button>
+              <button type="button" class="chip amount-chip" data-val="10000">10,000</button>
+              <button type="button" class="chip amount-chip" data-val="25000">25,000</button>
+              <button type="button" class="chip amount-chip" data-val="50000">50,000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Purchase Cart Form -->
+        <div id="cartModePanel" class="hidden">
+          <div class="row-2" style="margin-bottom:8px;">
+            <div>
+              <label for="cartItemLabel" class="field-label" data-i18n="lblItemName">Item Label</label>
+              <input type="text" id="cartItemLabel" class="input" placeholder="e.g. Laptop, Flight" />
+            </div>
+            <div>
+              <label for="cartItemAmount" class="field-label" data-i18n="lblAmount">Amount</label>
+              <input type="number" id="cartItemAmount" class="input" min="1" step="100" value="0" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="flex:1;">
+              <label for="cartItemDate" class="field-label" data-i18n="lblPurchaseDate">Purchase Date</label>
+              <input type="date" id="cartItemDate" class="input" />
+            </div>
+            <button type="button" id="addCartItemBtn" class="btn btn-primary" style="height:40px;" data-i18n="btnAddCart">+ Add</button>
+          </div>
+
+          <div id="cartItemsContainer" class="cart-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. Card Billing Cycle Dates -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="step-badge">2</span>
+            <span data-i18n="sec2Title">Your Card's Monthly Dates</span>
+          </h2>
+        </div>
+
+        <div class="preset-grid">
+          <button type="button" id="presetCibBtn" class="preset-card active">
+            <div class="preset-title" data-i18n="presetCibTitle">CIB Example Schedule</div>
+            <div class="preset-desc" data-i18n="presetCibDesc">Close 10th • Stmt 11th • Due 5th</div>
+          </button>
+          <button type="button" id="presetEndBtn" class="preset-card">
+            <div class="preset-title" data-i18n="presetEndTitle">Alternative Example</div>
+            <div class="preset-desc" data-i18n="presetEndDesc">Close 25th • Stmt 26th • Due 20th</div>
+          </button>
+        </div>
+
+        <div class="row-3">
+          <div>
+            <label for="closingDay" class="field-label" data-i18n="lblClosing">Closing Day</label>
+            <select id="closingDay" class="select"></select>
+          </div>
+          <div>
+            <label for="statementDay" class="field-label" data-i18n="lblStatement">Statement Day</label>
+            <select id="statementDay" class="select"></select>
+          </div>
+          <div>
+            <label for="dueDay" class="field-label" data-i18n="lblDue">Due Day</label>
+            <select id="dueDay" class="select"></select>
+          </div>
+        </div>
+
+        <div id="cycleRuleSummary" class="info-box"></div>
+      </section>
+
+      <!-- 3. Direct Debit & Installment Plan Settings -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="step-badge">3</span>
+            <span data-i18n="sec3Title">Direct Debit & Installments</span>
+          </h2>
+        </div>
+
+        <label class="field-label" data-i18n="lblDirectDebit">Direct Debit Auto-Payment Setting</label>
+        <div class="segmented" style="margin-bottom: 16px;">
+          <button type="button" id="dd100Btn" class="seg-btn active">
+            <span data-i18n="dd100Title">100% Full Statement</span>
+            <span class="seg-sub" data-i18n="dd100Sub">0% interest • Full pull</span>
+          </button>
+          <button type="button" id="dd5Btn" class="seg-btn">
+            <span data-i18n="dd5Title">5% Minimum Due</span>
+            <span class="seg-sub" data-i18n="dd5Sub">+ 100% of any installments</span>
+          </button>
+        </div>
+
+        <div style="border-top:1px solid var(--border-color);padding-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:0.86rem;font-weight:800;color:var(--text-primary);" data-i18n="eppToggleTitle">Simulate Installment Plan (EPP)</div>
+              <div style="font-size:0.74rem;color:var(--text-muted);" data-i18n="eppToggleSub">CIB published rates, up to 55 days to enroll, and 5% cancellation fee</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="installmentToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="installmentControls" class="hidden" style="margin-top:14px;padding:14px;border-radius:14px;background:var(--accent-indigo-soft);border:1px solid var(--brand-border);">
+            <div class="row-2" style="margin-bottom:10px;">
+              <div>
+                <label for="tenorSelect" class="field-label" data-i18n="lblTenor">Tenor (Months)</label>
+                <select id="tenorSelect" class="select">
+                  <option value="3">3 Months (3.17%/mo)</option>
+                  <option value="6">6 Months (3.08%/mo)</option>
+                  <option value="12" selected>12 Months (2.75%/mo)</option>
+                  <option value="18">18 Months (2.75%/mo)</option>
+                  <option value="24">24 Months (2.75%/mo)</option>
+                  <option value="36">36 Months (2.75%/mo)</option>
+                  <option value="48">48 Months (2.75%/mo)</option>
+                  <option value="60">60 Months (2.75%/mo)</option>
+                </select>
+              </div>
+              <div>
+                <label for="rateModeSelect" class="field-label" data-i18n="lblRateType">Interest Mode</label>
+                <select id="rateModeSelect" class="select">
+                  <option value="cib" selected>Published CIB EPP rate (example)</option>
+                  <option value="promo0">0% Merchant Promo</option>
+                  <option value="custom">Custom Rate (%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label for="monthlyRateInput" class="field-label" data-i18n="lblMonthlyRate">Monthly Rate (%)</label>
+                <input type="number" id="monthlyRateInput" class="input" step="0.01" min="0" max="15" value="2.75" />
+              </div>
+              <div>
+                <label for="cancelAfterInput" class="field-label" data-i18n="lblCancelMonth">Early Cancel After (Mo)</label>
+                <input type="number" id="cancelAfterInput" class="input" min="1" max="59" value="4" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- =====================================================================
+         RIGHT WORKSPACE: VISUAL RESULTS & INTERACTIVE TIMELINES
+         ===================================================================== -->
+    <div class="stack">
+
+      <!-- Hero Card + Horizontal 3-Month Gantt Progress Bar -->
+      <section class="hero-card">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span id="heroBadge">Choose a purchase date to see the example cycle.</span>
+        </div>
+
+        <h2 class="hero-heading" id="heroHeading">
+          Choose a purchase date to see the calculated due date.
+        </h2>
+
+        <p class="hero-desc" id="heroDesc"></p>
+
+        <!-- Horizontal 3-Month Visual Timeline Bar -->
+        <div class="gantt-wrapper">
+          <div class="gantt-header">
+            <strong style="color:#fff;" data-i18n="ganttTitle">3-Month Billing & Grace Window Path</strong>
+            <span id="ganttSpanLabel">Choose a purchase date to calculate time until payment is due</span>
+          </div>
+          <div class="gantt-track" id="ganttTrack"></div>
+        </div>
+
+        <!-- 4 Summary Metrics -->
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statGrace">Days until due date</div>
+            <div class="stat-value" id="statGraceVal" style="color:#6ee7b7;">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statStmt">Statement Issued</div>
+            <div class="stat-value" id="statStmtVal">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statDue">Payment Due Date</div>
+            <div class="stat-value" id="statDueVal" style="color:#fcd34d;">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="statDdLabel">Direct Debit (100%)</div>
+            <div class="stat-value" id="statDdVal" style="color:#93c5fd;">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Purchase Statement Split View (Shown only in Cart Mode) -->
+      <section id="cartSplitSection" class="card hidden">
+        <div class="card-header">
+          <h3 class="card-title" data-i18n="cartSplitTitle">How Your Cart Splits Across Billing Statements</h3>
+        </div>
+        <div id="cartSplitGrid" class="split-grid"></div>
+      </section>
+
+      <!-- Smart "Buy Now vs. Wait" Side-by-Side Advisor -->
+      <section id="advisorCard" class="advisor-card optimal">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <div>
+            <h3 id="advisorTitle" style="margin:0;font-size:0.95rem;font-weight:800;"></h3>
+            <p id="advisorBody" style="margin:5px 0 0;font-size:0.82rem;color:var(--text-secondary);"></p>
+          </div>
+          <button type="button" id="applyWaitBtn" class="btn btn-sm hidden" style="flex-shrink:0;"></button>
+        </div>
+
+        <div id="advisorCompareGrid" class="compare-grid hidden">
+          <div class="compare-box">
+            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-amber);" data-i18n="cmpBuyNow">Option A: Buy on Selected Date</div>
+            <div id="cmpNowDate" style="font-size:0.95rem;font-weight:800;margin-top:3px;"></div>
+            <div id="cmpNowMeta" style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;"></div>
+          </div>
+          <div class="compare-box" style="border-color:var(--accent-emerald-border);background:var(--accent-emerald-soft);">
+            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--accent-emerald);" data-i18n="cmpWait">Option B: Wait Until Next Cycle</div>
+            <div id="cmpWaitDate" style="font-size:0.95rem;font-weight:800;margin-top:3px;"></div>
+            <div id="cmpWaitMeta" style="font-size:0.76rem;color:var(--text-secondary);margin-top:2px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full CIB Installment Amortization, 55-Day Deadline & Early Cancel Penalty -->
+      <section id="eppResultCard" class="card epp-card hidden">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" data-i18n="eppCardTitle">CIB Installment Plan (EPP) Schedule & Rules</h3>
+            <p style="margin:3px 0 0;font-size:0.76rem;color:var(--text-muted);" data-i18n="eppCardSub">Decreasing monthly interest, 55-day request cutoff & Direct Debit combination</p>
+          </div>
+          <span id="eppStatusBadge" class="cart-badge"></span>
+        </div>
+
+        <div class="epp-metrics">
+          <div class="epp-metric-box">
+            <div class="stat-label" data-i18n="eppMonthlyLbl">Monthly Installment</div>
+            <div id="eppMonthlyVal" style="font-size:1.2rem;font-weight:800;color:var(--brand-primary);margin-top:3px;"></div>
+            <div id="eppTotalInterestVal" style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;"></div>
+          </div>
+          <div class="epp-metric-box">
+            <div class="stat-label" data-i18n="eppDeadlineLbl">Apply Before (55-Day Rule)</div>
+            <div id="eppDeadlineVal" style="font-size:1.05rem;font-weight:800;margin-top:3px;"></div>
+            <div id="eppFirstDueVal" style="font-size:0.72rem;color:var(--accent-amber);font-weight:700;margin-top:2px;"></div>
+          </div>
+          <div class="epp-metric-box">
+            <div class="stat-label" id="eppPenaltyLbl">5% Early Cancel Penalty (Mo 4)</div>
+            <div id="eppPenaltyVal" style="font-size:1.05rem;font-weight:800;color:var(--accent-rose);margin-top:3px;"></div>
+            <div id="eppRemPrincipalVal" style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <!-- Combined Direct Debit Formula Box -->
+        <div class="info-box" style="margin-top:0;margin-bottom:14px;background:var(--accent-amber-soft);border-color:var(--accent-amber-border);">
+          <strong data-i18n="eppFormulaTitle">How Direct Debit Combines With Installments:</strong>
+          <div id="eppFormulaBody" style="margin-top:4px;"></div>
+        </div>
+
+        <!-- Amortization Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thMonth">#</th>
+                <th data-i18n="thDueDate">Due Date</th>
+                <th data-i18n="thPayment">Installment</th>
+                <th data-i18n="thPrincipal">Principal</th>
+                <th data-i18n="thInterest">Interest</th>
+                <th data-i18n="thRemaining">Remaining</th>
+              </tr>
+            </thead>
+            <tbody id="eppScheduleBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Step-by-Step 5-Milestone Timeline -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" data-i18n="stepperTitle">Step-by-Step Action Timeline</h3>
+            <p style="margin:2px 0 0;font-size:0.76rem;color:var(--text-muted);" data-i18n="stepperSub">Exact dates for cycle open, transaction, cutoff, statement, and payment</p>
+          </div>
+        </div>
+        <div id="stepperContainer" class="stepper"></div>
+      </section>
+
+      <!-- Interactive 3-Month Visual Calendar -->
+      <section class="card">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div>
+            <h3 class="card-title" data-i18n="calTitle">Interactive 3-Month Calendar</h3>
+            <p style="margin:2px 0 0;font-size:0.76rem;color:var(--text-muted);" data-i18n="calSub">Tap or hover any date to see what happens on that day</p>
+          </div>
+          <div class="cal-legend">
+            <span><i class="legend-dot" style="background:#2563eb;"></i><span data-i18n="legBuy">Purchase</span></span>
+            <span><i class="legend-dot" style="background:#1e293b;"></i><span data-i18n="legClose">Closing</span></span>
+            <span><i class="legend-dot" style="background:#0d9488;"></i><span data-i18n="legStmt">Statement</span></span>
+            <span><i class="legend-dot" style="background:#d97706;"></i><span data-i18n="legDue">Due Date</span></span>
+          </div>
+        </div>
+
+        <div id="calendarInspector" class="info-box" style="margin-top:0;font-weight:700;">
+          Hover or tap any day on the calendar below.
+        </div>
+
+        <div id="calendarsGrid" class="cal-grid-wrap"></div>
+      </section>
+
+      <!-- Plain-English / Arabic Banking Jargon Glossary -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title" data-i18n="glossTitle">Plain-Language Credit Card Cheat Sheet</h3>
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+    </div>
+    <section class="card" style="margin:0 16px 28px;">
+      <h2 class="card-title">Sources, date variation &amp; limits / المصادر واختلاف التواريخ</h2>
+      <p style="margin-top:8px;">The 10th closing, 11th statement, and 5th due dates are an editable example from the supplied visual; they are not a universal schedule for CIB or other Egyptian cards. Your card statement controls. Interest-free treatment depends on the card agreement and paying as required. This planner gives estimates, not a bank decision or promise.</p>
+      <p lang="ar" dir="rtl" style="margin-top:8px;">تواريخ الإقفال ١٠ وكشف الحساب ١١ والاستحقاق ٥ هي مثال قابل للتعديل من الصورة المرفقة، وليست جدولاً موحداً لبطاقات CIB أو البطاقات المصرية الأخرى. كشف بطاقتك هو المرجع. يعتمد الإعفاء من الفوائد على شروط بطاقتك والسداد المطلوب. النتائج تقديرية وليست قراراً أو ضماناً من البنك.</p>
+      <ul style="margin-top:10px;padding-left:20px;list-style:disc;">
+        <li><a href="https://www.cibeg.com/en/personal/faqs" target="_blank" rel="noopener noreferrer">CIB Personal Banking FAQs</a> — card due dates, direct debit, and minimum payment.</li>
+        <li><a href="https://www.cibeg.com/-/media/project/downloads/terms-and-conditions/personal-banking/cib-epp-terms-and-conditions-en.pdf" target="_blank" rel="noopener noreferrer">CIB EPP terms</a> — published rates and enrollment terms (effective 5 February 2025; verify the latest terms before using).</li>
+        <li><a href="../../../../project-details/credit-card-reference-guide.html">Back to the Credit Card Reference Guide</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // I18N DICTIONARY (ENGLISH & EGYPTIAN BANKING ARABIC)
+    // =========================================================================
+    const I18N = {
+      en: {
+        appTitle: "Credit Card Billing & Action Planner",
+        appSubtitle: "Explore example statement dates, direct debit, and installment scenarios",
+        btnIcs: "Calendar Reminder (.ics)",
+        btnCopy: "Copy Summary",
+        sec1Title: "Your Purchases",
+        btnToday: "Set date to today",
+        modeSingle: "Single Purchase",
+        modeCart: "Multi-Purchase Cart",
+        lblPurchaseDate: "Purchase / Settlement Date",
+        lblAmount: "Purchase Amount",
+        lblItemName: "Item Label",
+        btnAddCart: "+ Add",
+        sec2Title: "Your Card's Monthly Dates",
+        presetCibTitle: "CIB Example Schedule",
+        presetCibDesc: "Example: close 10 • statement 11 • due 5",
+        presetEndTitle: "Alternative Example",
+        presetEndDesc: "Close 25th • Stmt 26th • Due 20th",
+        lblClosing: "Closing Day",
+        lblStatement: "Statement Day",
+        lblDue: "Due Day",
+        sec3Title: "Direct Debit & Installments",
+        lblDirectDebit: "Direct Debit Auto-Payment Setting",
+        dd100Title: "100% Full Statement",
+        dd100Sub: "0% interest • Full pull",
+        dd5Title: "5% Minimum Due",
+        dd5Sub: "+ 100% of any installments",
+        eppToggleTitle: "Simulate Installment Plan (EPP)",
+        eppToggleSub: "CIB example rates, up to 55 days to enroll, 5% early-cancellation fee",
+        lblTenor: "Tenor (Months)",
+        lblRateType: "Interest Mode",
+        lblMonthlyRate: "Monthly Rate (%)",
+        lblCancelMonth: "Early Cancel After (Mo)",
+        ganttTitle: "3-Month Billing & Grace Window Path",
+        statGrace: "Days until due date",
+        statStmt: "Statement Issued",
+        statDue: "Payment Due Date",
+        cartSplitTitle: "How Your Cart Splits Across Billing Statements",
+        cmpBuyNow: "Option A: Buy on Selected Date",
+        cmpWait: "Option B: Wait Until Next Cycle",
+        eppCardTitle: "CIB Installment Plan (EPP) Schedule & Rules",
+        eppCardSub: "CIB published decreasing rates and enrollment deadline; confirm current terms",
+        eppMonthlyLbl: "Monthly Installment",
+        eppDeadlineLbl: "Apply Before (55-Day Rule)",
+        eppFormulaTitle: "How Direct Debit Combines With Installments:",
+        thMonth: "Mo",
+        thDueDate: "Due Date",
+        thPayment: "Installment",
+        thPrincipal: "Principal",
+        thInterest: "Interest",
+        thRemaining: "Remaining",
+        stepperTitle: "Step-by-Step Action Timeline",
+        stepperSub: "Exact dates for cycle open, transaction, cutoff, statement, and payment",
+        calTitle: "Interactive 3-Month Calendar",
+        calSub: "Tap or hover any date to see what happens on that day",
+        legBuy: "Purchase",
+        legClose: "Closing",
+        legStmt: "Statement",
+        legDue: "Due Date",
+        glossTitle: "Plain-Language Credit Card Cheat Sheet",
+        glossary: [
+          {
+            t: "Closing Date (Cutoff)",
+            d: "The last day of your billing cycle. Transactions settled on or before this day enter the upcoming statement; later purchases wait for next month's bill."
+          },
+          {
+            t: "Statement Date",
+            d: "Usually the day right after closing. The bank totals your cycle spending, issues your PDF/app bill, and locks in your payment due date."
+          },
+          {
+            t: "Payment Due Date",
+            d: "Your final deadline to pay without late fees. If Direct Debit is enabled, the bank automatically deducts 5% or 100% on this date."
+          },
+          {
+            t: "CIB EPP enrollment window",
+            d: "CIB’s published EPP terms allow up to 55 days from a transaction date until its due date to request enrollment. This is an installment request window, not a promise of 55 interest-free days."
+          }
+        ]
+      },
+      ar: {
+        appTitle: "مخطط دورة البطاقة الائتمانية والتقسيط",
+        appSubtitle: "استكشف تواريخ كشف الحساب والخصم المباشر وأمثلة التقسيط",
+        btnIcs: "تذكير التقويم (.ics)",
+        btnCopy: "نسخ الملخص",
+        sec1Title: "مشترياتك",
+        btnToday: "استخدم تاريخ اليوم",
+        modeSingle: "عملية شراء واحدة",
+        modeCart: "سلة مشتريات متعددة",
+        lblPurchaseDate: "تاريخ الشراء / التسوية",
+        lblAmount: "مبلغ الشراء",
+        lblItemName: "اسم العملية",
+        btnAddCart: "+ إضافة",
+        sec2Title: "تواريخ بطاقتك الشهرية",
+        presetCibTitle: "مثال لدورة بطاقة CIB",
+        presetCibDesc: "مثال: إقفال ١٠ • كشف ١١ • استحقاق ٥",
+        presetEndTitle: "مثال بديل",
+        presetEndDesc: "إقفال ٢٥ • كشف ٢٦ • استحقاق ٢٠",
+        lblClosing: "تاريخ الإقفال",
+        lblStatement: "تاريخ كشف الحساب",
+        lblDue: "تاريخ الاستحقاق",
+        sec3Title: "الخصم المباشر والتقسيط",
+        lblDirectDebit: "إعداد الخصم المباشر (Direct Debit)",
+        dd100Title: "١٠٠٪ كامل المديونية",
+        dd100Sub: "بدون فوائد • خصم كامل الكشف",
+        dd5Title: "٥٪ الحد الأدنى للسداد",
+        dd5Sub: "+ ١٠٠٪ من أي أقساط شهرية",
+        eppToggleTitle: "محاكاة خطة التقسيط (CIB EPP)",
+        eppToggleSub: "مثال لأسعار CIB، حتى ٥٥ يوماً للتقديم، ورسوم إلغاء ٥٪",
+        lblTenor: "مدة التقسيط (شهور)",
+        lblRateType: "نظام الفائدة",
+        lblMonthlyRate: "الفائدة الشهرية (٪)",
+        lblCancelMonth: "إلغاء مبكر بعد شهر",
+        ganttTitle: "المسار الزمني لدورة البطاقة وفترة السماح (٣ أشهر)",
+        statGrace: "الأيام حتى موعد الاستحقاق",
+        statStmt: "صدور كشف الحساب",
+        statDue: "تاريخ الاستحقاق",
+        cartSplitTitle: "توزيع مشترياتك على كشوف الحساب المختلفة",
+        cmpBuyNow: "الخيار أ: الشراء في التاريخ المحدد",
+        cmpWait: "الخيار ب: الانتظار لبداية الدورة الجديدة",
+        eppCardTitle: "جدول وقواعد تقسيط مشتريات CIB",
+        eppCardSub: "فائدة شهرية متناقصة، مهلة تقديم ٥٥ يوماً، وطريقة دمج القسط مع الخصم المباشر",
+        eppMonthlyLbl: "القسط الشهري التقديري",
+        eppDeadlineLbl: "آخر موعد لطلب التقسيط",
+        eppFormulaTitle: "كيف يُحسب الخصم المباشر مع وجود تقسيط:",
+        thMonth: "شهر",
+        thDueDate: "تاريخ الاستحقاق",
+        thPayment: "القسط",
+        thPrincipal: "الأصل",
+        thInterest: "الفائدة",
+        thRemaining: "المتبقي",
+        stepperTitle: "الخطوات الزمنية بالتفصيل",
+        stepperSub: "التواريخ الدقيقة لبداية الدورة، الشراء، الإقفال، كشف الحساب، والسداد",
+        calTitle: "التقويم التفاعلي لـ ٣ أشهر",
+        calSub: "اضغط أو مرر المؤشر على أي يوم لمعرفة الإجراء المطلوب",
+        legBuy: "الشراء",
+        legClose: "الإقفال",
+        legStmt: "كشف الحساب",
+        legDue: "الاستحقاق",
+        glossTitle: "دليل المصطلحات البنكية بلغة بسيطة",
+        glossary: [
+          {
+            t: "تاريخ الإقفال (Closing Date)",
+            d: "آخر يوم في دورة كشف الحساب. أي عملية تُسوى حتى هذا اليوم تدخل في كشف الحساب الحالي، وما بعده يُرحّل للشهر التالي."
+          },
+          {
+            t: "تاريخ كشف الحساب (Statement Date)",
+            d: "يكون عادةً في اليوم التالي للإقفال مباشرة، حيث يُصدر البنك الفاتورة الرسمية ويحدد المبلغ الإجمالي والحد الأدنى للسداد."
+          },
+          {
+            t: "تاريخ الاستحقاق (Due Date)",
+            d: "آخر موعد للسداد بدون غرامة تأخير. إذا كنت مفعّلاً للخصم المباشر، يسحب البنك ٥٪ أو ١٠٠٪ تلقائياً في هذا اليوم."
+          },
+          {
+            t: "مهلة التقديم لتقسيط CIB",
+            d: "تتيح شروط CIB المنشورة حتى ٥٥ يوماً من تاريخ العملية حتى تاريخ استحقاقها لطلب التقسيط. هذه مهلة طلب تقسيط وليست ضماناً لفترة ٥٥ يوماً دون فوائد."
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // Application state starts with the current date and no example spending.
+    // =========================================================================
+    // Dates are initialized from the visitor’s local calendar date.
+    const REFERENCE_TODAY = new Date();
+    REFERENCE_TODAY.setHours(12, 0, 0, 0);
+
+    const state = {
+      lang: "en",
+      dark: false,
+      mode: "single", // "single" | "cart"
+      purchaseDate: new Date(REFERENCE_TODAY.getTime()),
+      amount: 0,
+      currency: "EGP",
+      customCurrency: "",
+      closingDay: 10,
+      statementDay: 11,
+      dueDay: 5,
+      directDebit: "100", // "100" | "5"
+      eppEnabled: false,
+      tenor: 12,
+      rateMode: "cib",
+      monthlyRate: 2.75,
+      cancelAfterMonth: 4,
+      cart: [],
+      lastCalc: null
+    };
+
+    // =========================================================================
+    // DATE & NUMBER HELPERS
+    // =========================================================================
+    function makeLocalDate(year, month, day) {
+      const maxDay = new Date(year, month + 1, 0).getDate();
+      return new Date(year, month, Math.min(day, maxDay), 12, 0, 0, 0);
+    }
+
+    function parseYMD(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0, 0);
+    }
+
+    function formatYMD(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(date, days) {
+      const d = new Date(date.getTime());
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function diffDays(d1, d2) {
+      const u1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+      const u2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+      return Math.round((u2 - u1) / 86400000);
+    }
+
+    function isSameDay(a, b) {
+      return a.getFullYear() === b.getFullYear() &&
+             a.getMonth() === b.getMonth() &&
+             a.getDate() === b.getDate();
+    }
+
+    function activeCurrency() {
+      return state.currency === "CUSTOM" ? (state.customCurrency.trim() || "EGP") : state.currency;
+    }
+
+    function fmtMoney(num) {
+      const locale = state.lang === "ar" ? "ar-EG" : "en-US";
+      const rounded = Math.round(num * 100) / 100;
+      return `${new Intl.NumberFormat(locale, { maximumFractionDigits: rounded % 1 === 0 ? 0 : 2 }).format(rounded)} ${activeCurrency()}`;
+    }
+
+    function fmtDateFull(date) {
+      const locale = state.lang === "ar" ? "ar-EG" : "en-US";
+      return date.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function fmtDateShort(date) {
+      const locale = state.lang === "ar" ? "ar-EG" : "en-US";
+      return date.toLocaleDateString(locale, { month: "short", day: "numeric" });
+    }
+
+    function fmtWeekday(date) {
+      const locale = state.lang === "ar" ? "ar-EG" : "en-US";
+      return date.toLocaleDateString(locale, { weekday: "short" });
+    }
+
+    function ordinalDay(n) {
+      if (state.lang === "ar") return `${n}`;
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    // =========================================================================
+    // CORE BILLING ENGINE (FOR ANY SINGLE TRANSACTION DATE)
+    // =========================================================================
+    function analyzeTransaction(txDate, txAmount = 0) {
+      const y = txDate.getFullYear();
+      const m = txDate.getMonth();
+      const d = txDate.getDate();
+
+      // Closing date
+      let closeY = y;
+      let closeM = m;
+      if (d > state.closingDay) closeM += 1;
+      const closingDate = makeLocalDate(closeY, closeM, state.closingDay);
+
+      // Cycle open date = day after previous closing date
+      const prevClosing = makeLocalDate(closingDate.getFullYear(), closingDate.getMonth() - 1, state.closingDay);
+      const cycleOpenDate = addDays(prevClosing, 1);
+
+      // Statement date
+      let stmtY = closingDate.getFullYear();
+      let stmtM = closingDate.getMonth();
+      if (state.statementDay < state.closingDay) stmtM += 1;
+      const statementDate = makeLocalDate(stmtY, stmtM, state.statementDay);
+
+      // Payment due date
+      let dueY = statementDate.getFullYear();
+      let dueM = statementDate.getMonth();
+      if (state.dueDay <= state.statementDay) dueM += 1;
+      const dueDate = makeLocalDate(dueY, dueM, state.dueDay);
+
+      const graceDays = diffDays(txDate, dueDate);
+      const daysUntilClose = diffDays(txDate, closingDate);
+      const nextCycleStart = addDays(closingDate, 1);
+      const nextCycleAnalysis = txDate <= closingDate
+        ? analyzeNextCycleQuick(nextCycleStart)
+        : null;
+
+      // Installment (EPP) decreasing amortization schedule
+      const n = state.tenor;
+      const r = state.monthlyRate / 100;
+      let monthlyEmi = 0;
+      if (txAmount > 0) {
+        monthlyEmi = r === 0
+          ? txAmount / n
+          : (txAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      }
+
+      const schedule = [];
+      let balance = txAmount;
+      let totalInterest = 0;
+      const firstInstallmentDue = makeLocalDate(dueDate.getFullYear(), dueDate.getMonth() + 1, state.dueDay);
+
+      for (let i = 1; i <= n; i++) {
+        const interestPart = balance * r;
+        const principalPart = Math.min(balance, monthlyEmi - interestPart);
+        balance = Math.max(0, balance - principalPart);
+        totalInterest += interestPart;
+        const instDue = makeLocalDate(firstInstallmentDue.getFullYear(), firstInstallmentDue.getMonth() + (i - 1), state.dueDay);
+        schedule.push({
+          month: i,
+          dueDate: instDue,
+          payment: monthlyEmi,
+          principal: principalPart,
+          interest: interestPart,
+          remaining: balance
+        });
+      }
+
+      // CIB EPP enrollment window ends at the earlier of 55 days after the transaction or the card due date.
+      const plus55 = addDays(txDate, 55);
+      const eppDeadline = plus55 < dueDate ? plus55 : dueDate;
+
+      // Early cancellation 5% penalty on remaining principal after N months
+      const cancelIdx = Math.min(Math.max(1, state.cancelAfterMonth), n) - 1;
+      const remainingAtCancel = schedule[cancelIdx] ? schedule[cancelIdx].remaining : 0;
+      const earlyCancelPenalty = remainingAtCancel * 0.05;
+
+      return {
+        txDate,
+        txAmount,
+        cycleOpenDate,
+        closingDate,
+        statementDate,
+        dueDate,
+        graceDays,
+        daysUntilClose,
+        nextCycleStart,
+        nextCycleAnalysis,
+        monthlyEmi,
+        totalInterest,
+        totalPayable: txAmount + totalInterest,
+        eppDeadline,
+        firstInstallmentDue,
+        schedule,
+        remainingAtCancel,
+        earlyCancelPenalty
+      };
+    }
+
+    function analyzeNextCycleQuick(startDate) {
+      const y = startDate.getFullYear();
+      const m = startDate.getMonth();
+      const d = startDate.getDate();
+      let closeM = d > state.closingDay ? m + 1 : m;
+      const closingDate = makeLocalDate(y, closeM, state.closingDay);
+      let stmtM = state.statementDay < state.closingDay ? closingDate.getMonth() + 1 : closingDate.getMonth();
+      const statementDate = makeLocalDate(closingDate.getFullYear(), stmtM, state.statementDay);
+      let dueM = state.dueDay <= state.statementDay ? statementDate.getMonth() + 1 : statementDate.getMonth();
+      const dueDate = makeLocalDate(statementDate.getFullYear(), dueM, state.dueDay);
+      return {
+        startDate,
+        dueDate,
+        graceDays: diffDays(startDate, dueDate)
+      };
+    }
+
+    // =========================================================================
+    // RENDER PIPELINE
+    // =========================================================================
+    function renderAll() {
+      const isAr = state.lang === "ar";
+      const dict = I18N[state.lang];
+
+      // Determine active reference purchase (either Single Purchase or earliest/primary Cart item)
+      let primaryDate = state.purchaseDate;
+      let primaryAmount = state.amount;
+
+      if (state.mode === "cart" && state.cart.length > 0) {
+        const sorted = [...state.cart].sort((a, b) => a.date - b.date);
+        primaryDate = sorted[0].date;
+        primaryAmount = state.cart.reduce((acc, item) => acc + item.amount, 0);
+      }
+
+      const calc = analyzeTransaction(primaryDate, primaryAmount);
+      state.lastCalc = calc;
+
+      // 1. Cycle rule summary box
+      const openSample = (state.closingDay % 31) + 1;
+      document.getElementById("cycleRuleSummary").innerHTML = isAr
+        ? `تبدأ الدورة يوم <strong>${openSample}</strong>، وتُقفل يوم <strong>${state.closingDay}</strong>، ويصدر كشف الحساب يوم <strong>${state.statementDay}</strong>، ويكون الاستحقاق يوم <strong>${state.dueDay}</strong>.`
+        : `Cycle opens on the <strong>${ordinalDay(openSample)}</strong>, closes on the <strong>${ordinalDay(state.closingDay)}</strong>, statement issues on the <strong>${ordinalDay(state.statementDay)}</strong>, and payment is due on the <strong>${ordinalDay(state.dueDay)}</strong>.`;
+
+      // 2. Hero section
+      if (state.mode === "single") {
+        document.getElementById("heroBadge").textContent = isAr
+          ? `دورة ${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)} • ${calc.graceDays} يوماً حتى الاستحقاق`
+          : `${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)} Cycle • ${calc.graceDays} Days until Due`;
+
+        document.getElementById("heroHeading").innerHTML = isAr
+          ? `اشترِ يوم <span class="hero-buy">${fmtDateFull(calc.txDate)}</span> ← ادفع يوم <span class="hero-due">${fmtDateFull(calc.dueDate)}</span>`
+          : `Buy on <span class="hero-buy">${fmtDateFull(calc.txDate)}</span> → Pay on <span class="hero-due">${fmtDateFull(calc.dueDate)}</span>`;
+
+        document.getElementById("heroDesc").innerHTML = isAr
+          ? `يقع تاريخ الشراء ضمن دورة المثال <strong style="color:#fff;">${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)}</strong>. يحسب النموذج الكشف يوم <strong style="color:#fff;">${fmtDateFull(calc.statementDate)}</strong> والاستحقاق يوم <strong style="color:#6ee7b7;">${fmtDateFull(calc.dueDate)}</strong>. تعتمد الفوائد على شروط بطاقتك والسداد.`
+          : `Your purchase date falls in the <strong style="color:#fff;">${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)}</strong> example billing cycle. The model places the statement on <strong style="color:#fff;">${fmtDateFull(calc.statementDate)}</strong> and the due date on <strong style="color:#6ee7b7;">${fmtDateFull(calc.dueDate)}</strong>. Interest treatment depends on your card terms and payment.`;
+      } else {
+        document.getElementById("heroBadge").textContent = isAr
+          ? `وضع السلة المتعددة • ${state.cart.length} عمليات بإجمالي ${fmtMoney(primaryAmount)}`
+          : `Multi-Purchase Cart • ${state.cart.length} Items Totaling ${fmtMoney(primaryAmount)}`;
+
+        document.getElementById("heroHeading").innerHTML = isAr
+          ? `إجمالي السلة <span class="hero-buy">${fmtMoney(primaryAmount)}</span> عبر كشوف الحساب`
+          : `Total Cart <span class="hero-buy">${fmtMoney(primaryAmount)}</span> Across Statements`;
+
+        document.getElementById("heroDesc").innerHTML = isAr
+          ? `يوضح التوزيع أدناه المبلغ المستحق في كل تاريخ استحقاق بناءً على تاريخ إقفال يوم <strong style="color:#fff;">${state.closingDay}</strong> وإعداد الخصم المباشر (<strong style="color:#fcd34d;">${state.directDebit}%</strong>).`
+          : `See below how your purchases split across billing statements based on your <strong style="color:#fff;">${ordinalDay(state.closingDay)}</strong> closing cutoff and <strong style="color:#fcd34d;">${state.directDebit}%</strong> Direct Debit setting.`;
+      }
+
+      // Hero 4 Stats
+      document.getElementById("statGraceVal").textContent = isAr ? `${calc.graceDays} يوماً` : `${calc.graceDays} Days`;
+      document.getElementById("statStmtVal").textContent = fmtDateFull(calc.statementDate);
+      document.getElementById("statDueVal").textContent = fmtDateFull(calc.dueDate);
+
+      const ddAmount = state.eppEnabled && state.mode === "single"
+        ? calc.monthlyEmi
+        : (state.directDebit === "100" ? primaryAmount : primaryAmount * 0.05);
+      document.getElementById("statDdLabel").textContent = isAr
+        ? `الخصم المباشر (${state.directDebit}٪)`
+        : `Direct Debit (${state.directDebit}%)`;
+      document.getElementById("statDdVal").textContent = primaryAmount > 0 ? fmtMoney(ddAmount) : `${state.directDebit}%`;
+
+      // 3. Horizontal 3-Month Gantt Timeline Bar
+      renderGanttBar(calc);
+
+      // 4. Cart Split Section (if Cart Mode)
+      renderCartSplit();
+
+      // 5. Smart Buy Now vs. Wait Advisor
+      renderAdvisor(calc);
+
+      // 6. CIB Installment (EPP) Schedule & Rules
+      renderEppSection(calc);
+
+      // 7. Step-by-Step Vertical Timeline
+      renderStepper(calc);
+
+      // 8. Interactive 3-Month Calendar
+      renderCalendars(calc);
+
+      // 9. Glossary
+      renderGlossary();
+    }
+
+    function renderGanttBar(calc) {
+      const isAr = state.lang === "ar";
+      const totalSpan = Math.max(1, diffDays(calc.cycleOpenDate, calc.dueDate));
+      const pct = (date) => {
+        const raw = (diffDays(calc.cycleOpenDate, date) / totalSpan) * 100;
+        return Math.min(100, Math.max(0, raw));
+      };
+
+      const pBuy = pct(calc.txDate);
+      const pClose = pct(calc.closingDate);
+      const pStmt = pct(calc.statementDate);
+      const pDue = 100;
+
+      document.getElementById("ganttSpanLabel").textContent = isAr
+        ? `${calc.graceDays} يوماً حتى موعد الاستحقاق`
+        : `${calc.graceDays} days from purchase date to modeled due date`;
+
+      // Check if REFERENCE_TODAY lies inside [cycleOpenDate, dueDate]
+      let todayHtml = "";
+      if (REFERENCE_TODAY >= calc.cycleOpenDate && REFERENCE_TODAY <= calc.dueDate) {
+        const pToday = pct(REFERENCE_TODAY);
+        todayHtml = `
+          <div class="gantt-today-pin" style="left:${pToday}%;">
+            <div class="gantt-today-tag">${isAr ? "اليوم" : "TODAY"}</div>
+          </div>
+        `;
+      }
+
+      const track = document.getElementById("ganttTrack");
+      track.innerHTML = `
+        <div class="gantt-cycle-fill" style="left:0%;width:${pClose}%;"></div>
+        <div class="gantt-grace-fill" style="left:${pBuy}%;width:${Math.max(2, pDue - pBuy)}%;"></div>
+        ${todayHtml}
+
+        <!-- Cycle Open -->
+        <div class="gantt-node" style="left:0%;background:#94a3b8;"></div>
+        <div class="gantt-label-bottom" style="left:0%;">${isAr ? "فتح" : "Open"}<br>${fmtDateShort(calc.cycleOpenDate)}</div>
+
+        <!-- Purchase Date -->
+        <div class="gantt-node" style="left:${pBuy}%;background:#3b82f6;width:16px;height:16px;"></div>
+        <div class="gantt-label-top" style="left:${pBuy}%;color:#93c5fd;">${isAr ? "الشراء" : "Buy"}<br>${fmtDateShort(calc.txDate)}</div>
+
+        <!-- Closing Date -->
+        <div class="gantt-node" style="left:${pClose}%;background:#1e293b;border-color:#94a3b8;"></div>
+        <div class="gantt-label-bottom" style="left:${pClose}%;">${isAr ? "إقفال" : "Close"}<br>${fmtDateShort(calc.closingDate)}</div>
+
+        <!-- Statement Date -->
+        <div class="gantt-node" style="left:${pStmt}%;background:#14b8a6;"></div>
+        <div class="gantt-label-top" style="left:${pStmt}%;color:#5eead4;">${isAr ? "الكشف" : "Stmt"}<br>${fmtDateShort(calc.statementDate)}</div>
+
+        <!-- Due Date -->
+        <div class="gantt-node" style="left:100%;background:#f59e0b;width:16px;height:16px;"></div>
+        <div class="gantt-label-bottom" style="left:100%;color:#fcd34d;">${isAr ? "الاستحقاق" : "Due"}<br>${fmtDateShort(calc.dueDate)}</div>
+      `;
+    }
+
+    function renderCartSplit() {
+      const section = document.getElementById("cartSplitSection");
+      const grid = document.getElementById("cartSplitGrid");
+      const isAr = state.lang === "ar";
+
+      if (state.mode !== "cart") {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      if (state.cart.length === 0) {
+        grid.innerHTML = `<div class="info-box">${isAr ? "أضف عمليات شراء من القائمة الجانبية لرؤية توزيعها." : "Add items on the left to see how they group across statements."}</div>`;
+        return;
+      }
+
+      // Group cart items by dueDate key
+      const buckets = new Map();
+      state.cart.forEach(item => {
+        const res = analyzeTransaction(item.date, item.amount);
+        const key = formatYMD(res.dueDate);
+        if (!buckets.has(key)) {
+          buckets.set(key, {
+            statementDate: res.statementDate,
+            dueDate: res.dueDate,
+            closingDate: res.closingDate,
+            items: [],
+            total: 0
+          });
+        }
+        const b = buckets.get(key);
+        b.items.push(item);
+        b.total += item.amount;
+      });
+
+      const sortedBuckets = Array.from(buckets.values()).sort((a, b) => a.dueDate - b.dueDate);
+      grid.innerHTML = sortedBuckets.map((b, idx) => {
+        const pullAmount = state.directDebit === "100" ? b.total : b.total * 0.05;
+        return `
+          <div class="stmt-bucket">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="cart-badge">${isAr ? `كشف حساب #${idx + 1}` : `Statement #${idx + 1}`}</span>
+              <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);">${isAr ? "يصدر" : "Issued"} ${fmtDateShort(b.statementDate)}</span>
+            </div>
+            <div style="font-size:1.05rem;font-weight:800;color:var(--accent-amber);">
+              ${isAr ? "يُدفع يوم" : "Due"} ${fmtDateFull(b.dueDate)}
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:4px;">
+              ${isAr ? "إجمالي المشتريات:" : "Total Billed:"} <strong>${fmtMoney(b.total)}</strong>
+            </div>
+            <div style="font-size:0.8rem;color:var(--brand-primary);font-weight:700;margin-top:2px;">
+              ${isAr ? `الخصم المباشر (${state.directDebit}٪):` : `Direct Debit (${state.directDebit}%):`} ${fmtMoney(pullAmount)}
+            </div>
+            <ul style="margin:10px 0 0;padding-inline-start:16px;font-size:0.75rem;color:var(--text-muted);">
+              ${b.items.map(it => `<li>${escapeHtml(it.label)} (${fmtDateShort(it.date)}) — <strong>${fmtMoney(it.amount)}</strong></li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdvisor(calc) {
+      const card = document.getElementById("advisorCard");
+      const title = document.getElementById("advisorTitle");
+      const body = document.getElementById("advisorBody");
+      const waitBtn = document.getElementById("applyWaitBtn");
+      const cmpGrid = document.getElementById("advisorCompareGrid");
+      const isAr = state.lang === "ar";
+
+      if (calc.graceDays >= 48) {
+        card.className = "advisor-card optimal";
+        title.textContent = isAr
+          ? `تاريخ الشراء يسبق الاستحقاق بـ ${calc.graceDays} يوماً وفق المثال`
+          : `This example places the due date ${calc.graceDays} days after purchase`;
+        body.textContent = isAr
+          ? `يقع الشراء قرب بداية الدورة؛ يعرض المثال موعد الاستحقاق ${fmtDateFull(calc.dueDate)}. تحقق من تاريخ بطاقتك الفعلي.`
+          : `Because the purchase is near the cycle opening, the modeled due date is relatively far away: ${fmtDateFull(calc.dueDate)}. Confirm posting and dates in your statement.`;
+        waitBtn.classList.add("hidden");
+        cmpGrid.classList.add("hidden");
+      } else if (calc.daysUntilClose <= 7 && calc.nextCycleAnalysis) {
+        const extraDays = calc.nextCycleAnalysis.graceDays - calc.graceDays;
+        const waitDays = diffDays(calc.txDate, calc.nextCycleStart);
+        card.className = "advisor-card warning";
+        title.textContent = isAr
+          ? `نصيحة ذكية: الشراء قريب من تاريخ الإقفال (${calc.daysUntilClose === 0 ? "اليوم" : `باقي ${calc.daysUntilClose} أيام`})`
+          : `Smart Timing Tip: Only ${calc.daysUntilClose} Day${calc.daysUntilClose === 1 ? "" : "s"} Before Closing Cutoff`;
+        body.textContent = isAr
+          ? `إذا لم يكن الشراء عاجلاً وانتظرت ${waitDays} يوماً حتى ${fmtDateFull(calc.nextCycleStart)}، فسيضعه المثال في الدورة التالية ويغيّر موعد الاستحقاق.`
+          : `If this purchase is not urgent and you wait ${waitDays} day${waitDays === 1 ? "" : "s"} until ${fmtDateFull(calc.nextCycleStart)}, the model places it in the next cycle, with ${extraDays} more days until the modeled due date.`;
+
+        waitBtn.classList.remove("hidden");
+        waitBtn.textContent = isAr
+          ? `جرّب الشراء يوم ${fmtDateShort(calc.nextCycleStart)} ←`
+          : `Simulate Buying ${fmtDateShort(calc.nextCycleStart)} →`;
+        waitBtn.onclick = () => {
+          state.purchaseDate = calc.nextCycleStart;
+          document.getElementById("purchaseDate").value = formatYMD(calc.nextCycleStart);
+          renderAll();
+        };
+
+        cmpGrid.classList.remove("hidden");
+        document.getElementById("cmpNowDate").textContent = isAr
+          ? `الشراء ${fmtDateShort(calc.txDate)} ← الدفع ${fmtDateFull(calc.dueDate)}`
+          : `Buy ${fmtDateShort(calc.txDate)} → Due ${fmtDateFull(calc.dueDate)}`;
+        document.getElementById("cmpNowMeta").textContent = isAr
+          ? `الوقت حتى الاستحقاق: ${calc.graceDays} يوماً`
+          : `Time until due: ${calc.graceDays} days`;
+
+        document.getElementById("cmpWaitDate").textContent = isAr
+          ? `الشراء ${fmtDateShort(calc.nextCycleStart)} ← الدفع ${fmtDateFull(calc.nextCycleAnalysis.dueDate)}`
+          : `Buy ${fmtDateShort(calc.nextCycleStart)} → Due ${fmtDateFull(calc.nextCycleAnalysis.dueDate)}`;
+        document.getElementById("cmpWaitMeta").textContent = isAr
+          ? `الوقت حتى الاستحقاق: ${calc.nextCycleAnalysis.graceDays} يوماً (+${extraDays} يوماً)`
+          : `Time until due: ${calc.nextCycleAnalysis.graceDays} days (+${extraDays} days)`;
+      } else {
+        card.className = "advisor-card neutral";
+        title.textContent = isAr
+          ? `شراء في منتصف الدورة (${calc.graceDays} يوماً حتى الاستحقاق حسب المثال)`
+          : `Mid-Cycle Purchase (${calc.graceDays} days until due date)`;
+        body.textContent = isAr
+          ? `يتبقى ${calc.daysUntilClose} يوماً على إقفال الدورة يوم ${fmtDateShort(calc.closingDate)}، و ${calc.graceDays} يوماً حتى موعد السداد يوم ${fmtDateFull(calc.dueDate)}.`
+          : `You have ${calc.daysUntilClose} days left before the ${fmtDateShort(calc.closingDate)} closing cutoff, and ${calc.graceDays} days total until payment is due on ${fmtDateFull(calc.dueDate)}.`;
+        waitBtn.classList.add("hidden");
+        cmpGrid.classList.add("hidden");
+      }
+    }
+
+    function renderEppSection(calc) {
+      const card = document.getElementById("eppResultCard");
+      const isAr = state.lang === "ar";
+
+      if (!state.eppEnabled || state.mode !== "single") {
+        card.classList.add("hidden");
+        return;
+      }
+
+      card.classList.remove("hidden");
+      const eligible = activeCurrency() === "EGP" && calc.txAmount >= 500;
+      const badge = document.getElementById("eppStatusBadge");
+      badge.textContent = eligible
+        ? (isAr ? `محاكاة فقط • ${state.tenor} شهر بفائدة ${state.monthlyRate}٪` : `Simulation only • ${state.tenor} Mos @ ${state.monthlyRate}%/mo`)
+        : (isAr ? "تحقق من الحد الأدنى والأهلية مع البنك" : "Check minimum amount and eligibility with CIB");
+
+      document.getElementById("eppMonthlyVal").textContent = calc.txAmount > 0 ? fmtMoney(calc.monthlyEmi) : "—";
+      document.getElementById("eppTotalInterestVal").textContent = isAr
+        ? `إجمالي الفوائد: ${fmtMoney(calc.totalInterest)}`
+        : `Total interest: ${fmtMoney(calc.totalInterest)}`;
+
+      document.getElementById("eppDeadlineVal").textContent = fmtDateFull(calc.eppDeadline);
+      document.getElementById("eppFirstDueVal").textContent = isAr
+        ? `أول قسط يستحق: ${fmtDateFull(calc.firstInstallmentDue)}`
+        : `1st installment due: ${fmtDateFull(calc.firstInstallmentDue)}`;
+
+      const cancelMo = Math.min(Math.max(1, state.cancelAfterMonth), state.tenor);
+      document.getElementById("eppPenaltyLbl").textContent = isAr
+        ? `غرامة إلغاء مبكر ٥٪ (بعد شهر ${cancelMo})`
+        : `5% Early Cancel Fee (After Mo ${cancelMo})`;
+      document.getElementById("eppPenaltyVal").textContent = fmtMoney(calc.earlyCancelPenalty);
+      document.getElementById("eppRemPrincipalVal").textContent = isAr
+        ? `على أصل متبقٍ: ${fmtMoney(calc.remainingAtCancel)}`
+        : `On remaining principal: ${fmtMoney(calc.remainingAtCancel)}`;
+
+      const formulaBody = document.getElementById("eppFormulaBody");
+      formulaBody.innerHTML = isAr
+        ? `القسط الشهري (<strong>${fmtMoney(calc.monthlyEmi)}</strong>) يُضاف بالكامل إلى الحد الأدنى للسداد: <code>٥٪ من الرصيد غير المقسّط + ١٠٠٪ من القسط الشهري</code>. في حال استرداد قيمة العملية من التاجر، يجب الاتصال بـ <strong>١٩٦٦٦</strong> لإلغاء التقسيط يدوياً.`
+        : `Your monthly installment (<strong>${fmtMoney(calc.monthlyEmi)}</strong>) is added in full to your minimum due: <code>5% of non-installment balance + 100% of monthly installment</code>. If a merchant refunds you, call <strong>19666</strong> to cancel the plan manually.`;
+
+      const tbody = document.getElementById("eppScheduleBody");
+      tbody.innerHTML = calc.schedule.map(row => `
+        <tr>
+          <td><strong>${row.month}</strong></td>
+          <td>${fmtDateFull(row.dueDate)}</td>
+          <td><strong>${fmtMoney(row.payment)}</strong></td>
+          <td>${fmtMoney(row.principal)}</td>
+          <td>${fmtMoney(row.interest)}</td>
+          <td>${fmtMoney(row.remaining)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderStepper(calc) {
+      const isAr = state.lang === "ar";
+      const pullAmt = state.eppEnabled && state.mode === "single"
+        ? calc.monthlyEmi
+        : (state.directDebit === "100" ? calc.txAmount : calc.txAmount * 0.05);
+
+      const steps = isAr ? [
+        {
+          tag: "١ • بداية الدورة",
+          date: `${fmtWeekday(calc.cycleOpenDate)}، ${fmtDateFull(calc.cycleOpenDate)}`,
+          title: "فتح دورة كشف الحساب الجديدة",
+          desc: "تبدأ هذه الدورة في اليوم التالي لإقفال الدورة السابقة مباشرة.",
+          color: "#94a3b8"
+        },
+        {
+          tag: "٢ • يوم الشراء",
+          date: `${fmtWeekday(calc.txDate)}، ${fmtDateFull(calc.txDate)}`,
+          title: `تسجيل عملية الشراء${calc.txAmount > 0 ? ` (${fmtMoney(calc.txAmount)})` : ""}`,
+          desc: `تُدرج العملية ضمن دورة ${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)}.`,
+          color: "#2563eb",
+          cls: "highlight-buy"
+        },
+        {
+          tag: "٣ • تاريخ الإقفال",
+          date: `${fmtWeekday(calc.closingDate)}، ${fmtDateFull(calc.closingDate)}`,
+          title: "إقفال دورة المشتريات (Cutoff)",
+          desc: "يتوقف البنك عن إضافة مشتريات جديدة لهذا الكشف. أي شراء بعد هذا اليوم يُرحّل للشهر التالي.",
+          color: "#1e293b"
+        },
+        {
+          tag: "٤ • كشف الحساب",
+          date: `${fmtWeekday(calc.statementDate)}، ${fmtDateFull(calc.statementDate)}`,
+          title: "صدور كشف الحساب الشهري",
+          desc: `يظهر كشف الحساب في التطبيق موضحاً إجمالي المبلغ وتاريخ الاستحقاق (${fmtDateFull(calc.dueDate)}).`,
+          color: "#0d9488"
+        },
+        {
+          tag: `٥ • تاريخ الاستحقاق (بعد ${calc.graceDays} يوماً)`,
+          date: `${fmtWeekday(calc.dueDate)}، ${fmtDateFull(calc.dueDate)}`,
+          title: "الموعد النهائي للسداد والخصم المباشر",
+          desc: `إذا كان الخصم المباشر مفعلاً لدى CIB، تُطبق نسبة ${state.directDebit}٪ المختارة على المبلغ المستحق. هذا تقدير مبسط (${fmtMoney(pullAmt)})؛ تحقق من كشف الحساب.`,
+          color: "#d97706",
+          cls: "highlight-due"
+        }
+      ] : [
+        {
+          tag: "1 • Cycle Opens",
+          date: `${fmtWeekday(calc.cycleOpenDate)}, ${fmtDateFull(calc.cycleOpenDate)}`,
+          title: "New Billing Cycle Starts",
+          desc: "Opens the day immediately after the previous cycle's closing cutoff.",
+          color: "#94a3b8"
+        },
+        {
+          tag: "2 • Transaction Date",
+          date: `${fmtWeekday(calc.txDate)}, ${fmtDateFull(calc.txDate)}`,
+          title: `Purchase Settled${calc.txAmount > 0 ? ` (${fmtMoney(calc.txAmount)})` : ""}`,
+          desc: `Captured inside the ${fmtDateShort(calc.cycleOpenDate)} – ${fmtDateShort(calc.closingDate)} billing window.`,
+          color: "#2563eb",
+          cls: "highlight-buy"
+        },
+        {
+          tag: "3 • Closing Cutoff",
+          date: `${fmtWeekday(calc.closingDate)}, ${fmtDateFull(calc.closingDate)}`,
+          title: "Billing Cycle Closes",
+          desc: "The bank tallies all settled purchases. Swipes after this date roll into the following month's statement.",
+          color: "#1e293b"
+        },
+        {
+          tag: "4 • Statement Issued",
+          date: `${fmtWeekday(calc.statementDate)}, ${fmtDateFull(calc.statementDate)}`,
+          title: "Official Bill Generated",
+          desc: `Your statement appears in your banking app confirming the total due and the ${fmtDateFull(calc.dueDate)} deadline.`,
+          color: "#0d9488"
+        },
+        {
+          tag: `5 • Payment Due (${calc.graceDays} Days Later)`,
+          date: `${fmtWeekday(calc.dueDate)}, ${fmtDateFull(calc.dueDate)}`,
+          title: "Payment Deadline & Direct Debit Pull",
+          desc: `If CIB direct debit is enabled, the selected ${state.directDebit}% setting is applied to the amount due. This simplified estimate is ${fmtMoney(pullAmt)}; confirm the amount shown on your statement.`,
+          color: "#d97706",
+          cls: "highlight-due"
+        }
+      ];
+
+      document.getElementById("stepperContainer").innerHTML = steps.map(s => `
+        <div class="step-item ${s.cls || ""}">
+          <span class="step-dot" style="background:${s.color};"></span>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:3px;">
+            <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:${s.color};">${s.tag}</span>
+            <span style="font-size:0.74rem;font-weight:700;color:var(--text-primary);">${s.date}</span>
+          </div>
+          <div style="font-size:0.88rem;font-weight:800;color:var(--text-primary);">${s.title}</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;">${s.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderCalendars(calc) {
+      const isAr = state.lang === "ar";
+      const months = [];
+      let cursor = new Date(calc.cycleOpenDate.getFullYear(), calc.cycleOpenDate.getMonth(), 1);
+      const end = new Date(calc.dueDate.getFullYear(), calc.dueDate.getMonth(), 1);
+
+      while (cursor <= end) {
+        months.push({ year: cursor.getFullYear(), month: cursor.getMonth() });
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+      }
+
+      const weekdays = isAr
+        ? ["ح", "ن", "ث", "ر", "خ", "ج", "س"]
+        : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+      const grid = document.getElementById("calendarsGrid");
+      grid.innerHTML = months.map(({ year, month }) => {
+        const first = new Date(year, month, 1);
+        const title = first.toLocaleDateString(isAr ? "ar-EG" : "en-US", { month: "long", year: "numeric" });
+        const startDay = first.getDay();
+        const daysCount = new Date(year, month + 1, 0).getDate();
+
+        let cells = "";
+        for (let i = 0; i < startDay; i++) cells += `<div></div>`;
+
+        for (let d = 1; d <= daysCount; d++) {
+          const curDate = makeLocalDate(year, month, d);
+          let cls = "day-cell";
+          let note = fmtDateFull(curDate);
+
+          if (curDate >= calc.cycleOpenDate && curDate <= calc.closingDate) {
+            cls += " in-cycle";
+            note = isAr ? `${fmtDateFull(curDate)} — داخل دورة الشراء الحالية` : `${fmtDateFull(curDate)} — Inside active billing cycle`;
+          } else if (curDate > calc.closingDate && curDate < calc.dueDate) {
+            cls += " in-grace";
+            note = isAr ? `${fmtDateFull(curDate)} — فترة السماح قبل السداد` : `${fmtDateFull(curDate)} — Post-closing grace period`;
+          }
+
+          if (isSameDay(curDate, calc.cycleOpenDate)) {
+            cls += " mark-open";
+            note = isAr ? `${fmtDateFull(curDate)} — بداية دورة كشف الحساب` : `${fmtDateFull(curDate)} — Billing Cycle Opens`;
+          }
+          if (isSameDay(curDate, calc.txDate)) {
+            cls += " mark-buy";
+            note = isAr ? `${fmtDateFull(curDate)} — تاريخ عملية الشراء` : `${fmtDateFull(curDate)} — Purchase Date`;
+          }
+          if (isSameDay(curDate, calc.closingDate)) {
+            cls += " mark-close";
+            note = isAr ? `${fmtDateFull(curDate)} — تاريخ إقفال الدورة` : `${fmtDateFull(curDate)} — Cycle Closing Cutoff`;
+          }
+          if (isSameDay(curDate, calc.statementDate)) {
+            cls += " mark-stmt";
+            note = isAr ? `${fmtDateFull(curDate)} — صدور كشف الحساب` : `${fmtDateFull(curDate)} — Statement Issued`;
+          }
+          if (isSameDay(curDate, calc.dueDate)) {
+            cls += " mark-due";
+            note = isAr ? `${fmtDateFull(curDate)} — تاريخ الاستحقاق النهائي للسداد` : `${fmtDateFull(curDate)} — Payment Due Date`;
+          }
+
+          cells += `<button type="button" class="${cls}" data-note="${note}">${d}</button>`;
+        }
+
+        return `
+          <div class="month-card">
+            <div class="month-title">${title}</div>
+            <div class="weekdays-row">${weekdays.map(w => `<span>${w}</span>`).join("")}</div>
+            <div class="days-grid">${cells}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("calendarInspector").textContent = isAr
+        ? "اضغط أو مرر المؤشر على أي يوم ملون لمعرفة تفاصيله."
+        : "Hover or tap any highlighted day to inspect what happens on that date.";
+
+      grid.querySelectorAll(".day-cell").forEach(btn => {
+        const show = () => {
+          document.getElementById("calendarInspector").textContent = btn.dataset.note;
+        };
+        btn.addEventListener("mouseenter", show);
+        btn.addEventListener("click", show);
+      });
+    }
+
+    function renderGlossary() {
+      const items = I18N[state.lang].glossary;
+      document.getElementById("glossaryGrid").innerHTML = items.map(item => `
+        <div class="glossary-item">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);margin-bottom:4px;">${item.t}</div>
+          <div style="font-size:0.76rem;color:var(--text-secondary);line-height:1.5;">${item.d}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function renderCartList() {
+      const container = document.getElementById("cartItemsContainer");
+      const isAr = state.lang === "ar";
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="info-box">${isAr ? "السلة فارغة حالياً." : "No items in cart yet."}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => {
+        const res = analyzeTransaction(item.date, item.amount);
+        return `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-title">${escapeHtml(item.label)} • <span style="color:var(--brand-primary);">${fmtMoney(item.amount)}</span></div>
+              <div class="cart-item-meta">
+                ${isAr ? "شراء" : "Buy"} ${fmtDateShort(item.date)} →
+                <span class="cart-badge">${isAr ? "استحقاق" : "Due"} ${fmtDateShort(res.dueDate)} (${res.graceDays}d)</span>
+              </div>
+            </div>
+            <button type="button" class="btn-icon-danger" data-id="${item.id}" aria-label="Remove item">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".btn-icon-danger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          state.cart = state.cart.filter(i => i.id !== id);
+          renderCartList();
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // .ICS CALENDAR REMINDER EXPORT & CLIPBOARD COPY
+    // =========================================================================
+    function downloadIcsFile() {
+      const c = state.lastCalc;
+      if (!c) return;
+
+      const toIcsDate = (d) => {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}${m}${day}`;
+      };
+
+      const uid1 = `cc-due-${Date.now()}@billingplanner.local`;
+      const dueStr = toIcsDate(c.dueDate);
+      const dueNextStr = toIcsDate(addDays(c.dueDate, 1));
+
+      let events = [
+        "BEGIN:VEVENT",
+        `UID:${uid1}`,
+        `DTSTAMP:${toIcsDate(new Date())}T090000Z`,
+        `DTSTART;VALUE=DATE:${dueStr}`,
+        `DTEND;VALUE=DATE:${dueNextStr}`,
+        `SUMMARY:Credit Card Payment Due (${state.directDebit}% Direct Debit)`,
+        `DESCRIPTION:Statement issued ${fmtDateFull(c.statementDate)}. Amount: ${fmtMoney(c.txAmount)}.`,
+        "END:VEVENT"
+      ];
+
+      if (state.eppEnabled) {
+        const uid2 = `cc-epp-${Date.now()}@billingplanner.local`;
+        const eppStr = toIcsDate(c.eppDeadline);
+        const eppNextStr = toIcsDate(addDays(c.eppDeadline, 1));
+        events.push(
+          "BEGIN:VEVENT",
+          `UID:${uid2}`,
+          `DTSTAMP:${toIcsDate(new Date())}T090000Z`,
+          `DTSTART;VALUE=DATE:${eppStr}`,
+          `DTEND;VALUE=DATE:${eppNextStr}`,
+          "SUMMARY:Deadline to Request CIB Installment Plan (55-Day Rule)",
+          `DESCRIPTION:Call 19666 before today to convert ${fmtMoney(c.txAmount)} into ${state.tenor} monthly installments.`,
+          "END:VEVENT"
+        );
+      }
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Credit Card Billing Planner//EN",
+        ...events,
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `credit-card-due-${dueStr}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(state.lang === "ar" ? "تم تحميل ملف التذكير (.ics)!" : "Downloaded .ics calendar reminder!");
+    }
+
+    function copyPlainSummary() {
+      const c = state.lastCalc;
+      if (!c) return;
+      const isAr = state.lang === "ar";
+      const ddAmt = state.eppEnabled && state.mode === "single"
+        ? c.monthlyEmi
+        : (state.directDebit === "100" ? c.txAmount : c.txAmount * 0.05);
+
+      const lines = isAr ? [
+        "ملخص دورة البطاقة الائتمانية:",
+        `• تاريخ الشراء: ${fmtDateFull(c.txDate)}`,
+        `• دورة الكشف: ${fmtDateShort(c.cycleOpenDate)} – ${fmtDateShort(c.closingDate)}`,
+        `• صدور كشف الحساب: ${fmtDateFull(c.statementDate)}`,
+        `• تاريخ الاستحقاق: ${fmtDateFull(c.dueDate)} (${calcGraceText(c.graceDays, true)})`,
+        `• الخصم المباشر (${state.directDebit}٪): ${fmtMoney(ddAmt)}`
+      ] : [
+        "Credit Card Billing Summary:",
+        `• Purchase Date: ${fmtDateFull(c.txDate)}`,
+        `• Billing Cycle: ${fmtDateShort(c.cycleOpenDate)} – ${fmtDateShort(c.closingDate)}`,
+        `• Statement Date: ${fmtDateFull(c.statementDate)}`,
+        `• Payment Due Date: ${fmtDateFull(c.dueDate)} (${calcGraceText(c.graceDays, false)})`,
+        `• Direct Debit (${state.directDebit}%): ${fmtMoney(ddAmt)}`
+      ];
+
+      if (state.eppEnabled) {
+        lines.push(isAr
+          ? `• التقسيط (${state.tenor} شهر): ${fmtMoney(c.monthlyEmi)}/شهرياً (آخر موعد للتقديم ${fmtDateFull(c.eppDeadline)})`
+          : `• Installment Plan (${state.tenor} mos): ${fmtMoney(c.monthlyEmi)}/mo (Apply before ${fmtDateFull(c.eppDeadline)})`
+        );
+      }
+
+      const ta = document.createElement("textarea");
+      ta.value = lines.join("\n");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(isAr ? "تم نسخ الملخص للمشاركة!" : "Summary copied to clipboard!");
+      } catch (e) {
+        showToast("Copy failed");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function calcGraceText(days, isAr) {
+      return isAr ? `${days} يوماً حتى الاستحقاق (تقديري)` : `${days} days until the estimated due date`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // =========================================================================
+    // LANGUAGE & INITIALIZATION
+    // =========================================================================
+    function applyLanguage() {
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.getElementById("langToggleLabel").textContent = isAr ? "English" : "العربية";
+
+      const dict = I18N[state.lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      populateDaySelects();
+      renderCartList();
+      renderAll();
+    }
+
+    function populateDaySelects() {
+      ["closingDay", "statementDay", "dueDay"].forEach(id => {
+        const sel = document.getElementById(id);
+        const current = state[id];
+        sel.innerHTML = "";
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = ordinalDay(d);
+          sel.appendChild(opt);
+        }
+        sel.value = current;
+      });
+    }
+
+    function init() {
+      populateDaySelects();
+
+      const pInput = document.getElementById("purchaseDate");
+      const cartDateInput = document.getElementById("cartItemDate");
+      pInput.value = formatYMD(state.purchaseDate);
+      cartDateInput.value = formatYMD(state.purchaseDate);
+
+      // Language toggle
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "ar" : "en";
+        applyLanguage();
+      });
+
+      // Dark/Light mode toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.dark = !state.dark;
+        document.documentElement.classList.toggle("dark", state.dark);
+        document.getElementById("themeIcon").textContent = state.dark ? "☀️" : "🌙";
+      });
+
+      // Export & Copy
+      document.getElementById("downloadIcsBtn").addEventListener("click", downloadIcsFile);
+      document.getElementById("copySummaryBtn").addEventListener("click", copyPlainSummary);
+
+      // Set the purchase date to today.
+      document.getElementById("setTodayBtn").addEventListener("click", () => {
+        state.purchaseDate = new Date(REFERENCE_TODAY.getTime());
+        pInput.value = formatYMD(state.purchaseDate);
+        cartDateInput.value = formatYMD(state.purchaseDate);
+        renderAll();
+      });
+
+      // Mode switch (Single vs Cart)
+      const modeSingleBtn = document.getElementById("modeSingleBtn");
+      const modeCartBtn = document.getElementById("modeCartBtn");
+      modeSingleBtn.addEventListener("click", () => {
+        state.mode = "single";
+        document.getElementById("installmentToggle").disabled = false;
+        modeSingleBtn.classList.add("active");
+        modeCartBtn.classList.remove("active");
+        document.getElementById("singleModePanel").classList.remove("hidden");
+        document.getElementById("cartModePanel").classList.add("hidden");
+        renderAll();
+      });
+
+      modeCartBtn.addEventListener("click", () => {
+        state.mode = "cart";
+        state.eppEnabled = false;
+        document.getElementById("installmentToggle").checked = false;
+        document.getElementById("installmentToggle").disabled = true;
+        document.getElementById("installmentControls").classList.add("hidden");
+        modeCartBtn.classList.add("active");
+        modeSingleBtn.classList.remove("active");
+        document.getElementById("cartModePanel").classList.remove("hidden");
+        document.getElementById("singleModePanel").classList.add("hidden");
+        renderCartList();
+        renderAll();
+      });
+
+      // Single mode inputs
+      pInput.addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.purchaseDate = parseYMD(e.target.value);
+          renderAll();
+        }
+      });
+
+      document.getElementById("purchaseAmount").addEventListener("input", (e) => {
+        state.amount = Math.max(0, parseFloat(e.target.value) || 0);
+        renderAll();
+      });
+
+      document.querySelectorAll(".amount-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.amount = Number(btn.dataset.val);
+          document.getElementById("purchaseAmount").value = state.amount;
+          renderAll();
+        });
+      });
+
+      // Currency selector
+      const curSelect = document.getElementById("currencySelect");
+      const customCurInput = document.getElementById("customCurrencyInput");
+      curSelect.addEventListener("change", (e) => {
+        state.currency = e.target.value;
+        customCurInput.classList.toggle("hidden", state.currency !== "CUSTOM");
+        renderCartList();
+        renderAll();
+      });
+
+      customCurInput.addEventListener("input", (e) => {
+        state.customCurrency = e.target.value.toUpperCase();
+        renderCartList();
+        renderAll();
+      });
+
+      // Add item to Cart
+      document.getElementById("addCartItemBtn").addEventListener("click", () => {
+        const labelInput = document.getElementById("cartItemLabel");
+        const amtInput = document.getElementById("cartItemAmount");
+        const dtInput = document.getElementById("cartItemDate");
+        const amount = Math.max(1, parseFloat(amtInput.value) || 0);
+        const date = dtInput.value ? parseYMD(dtInput.value) : new Date(REFERENCE_TODAY.getTime());
+        const label = labelInput.value.trim() || (state.lang === "ar" ? `عملية #${state.cart.length + 1}` : `Purchase #${state.cart.length + 1}`);
+
+        state.cart.push({ id: Date.now(), label, amount, date });
+        labelInput.value = "";
+        renderCartList();
+        renderAll();
+      });
+
+      // Presets & Day selects
+      const presetCibBtn = document.getElementById("presetCibBtn");
+      const presetEndBtn = document.getElementById("presetEndBtn");
+
+      presetCibBtn.addEventListener("click", () => {
+        state.closingDay = 10;
+        state.statementDay = 11;
+        state.dueDay = 5;
+        presetCibBtn.classList.add("active");
+        presetEndBtn.classList.remove("active");
+        populateDaySelects();
+        renderCartList();
+        renderAll();
+      });
+
+      presetEndBtn.addEventListener("click", () => {
+        state.closingDay = 25;
+        state.statementDay = 26;
+        state.dueDay = 20;
+        presetEndBtn.classList.add("active");
+        presetCibBtn.classList.remove("active");
+        populateDaySelects();
+        renderCartList();
+        renderAll();
+      });
+
+      ["closingDay", "statementDay", "dueDay"].forEach(id => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          state[id] = Number(e.target.value);
+          presetCibBtn.classList.remove("active");
+          presetEndBtn.classList.remove("active");
+          renderCartList();
+          renderAll();
+        });
+      });
+
+      // Direct Debit toggle
+      const dd100Btn = document.getElementById("dd100Btn");
+      const dd5Btn = document.getElementById("dd5Btn");
+      dd100Btn.addEventListener("click", () => {
+        state.directDebit = "100";
+        dd100Btn.classList.add("active");
+        dd5Btn.classList.remove("active");
+        renderAll();
+      });
+      dd5Btn.addEventListener("click", () => {
+        state.directDebit = "5";
+        dd5Btn.classList.add("active");
+        dd100Btn.classList.remove("active");
+        renderAll();
+      });
+
+      // Installment controls
+      document.getElementById("installmentToggle").addEventListener("change", (e) => {
+        state.eppEnabled = e.target.checked;
+        document.getElementById("installmentControls").classList.toggle("hidden", !state.eppEnabled);
+        renderAll();
+      });
+
+      function syncCibRate() {
+        if (state.rateMode === "promo0") {
+          state.monthlyRate = 0;
+        } else if (state.rateMode === "cib") {
+          if (state.tenor <= 5) state.monthlyRate = 3.17;
+          else if (state.tenor <= 11) state.monthlyRate = 3.08;
+          else state.monthlyRate = 2.75;
+        }
+        document.getElementById("monthlyRateInput").value = state.monthlyRate;
+      }
+
+      document.getElementById("tenorSelect").addEventListener("change", (e) => {
+        state.tenor = Number(e.target.value);
+        syncCibRate();
+        renderAll();
+      });
+
+      document.getElementById("rateModeSelect").addEventListener("change", (e) => {
+        state.rateMode = e.target.value;
+        syncCibRate();
+        renderAll();
+      });
+
+      document.getElementById("monthlyRateInput").addEventListener("input", (e) => {
+        state.rateMode = "custom";
+        document.getElementById("rateModeSelect").value = "custom";
+        state.monthlyRate = Math.max(0, parseFloat(e.target.value) || 0);
+        renderAll();
+      });
+
+      document.getElementById("cancelAfterInput").addEventListener("input", (e) => {
+        state.cancelAfterMonth = Math.max(1, parseInt(e.target.value, 10) || 1);
+        renderAll();
+      });
+
+      renderCartList();
+      renderAll();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

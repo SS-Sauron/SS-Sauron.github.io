@@ -9,7 +9,7 @@ const detailsDirectory = path.join(root, "project-details");
 const siteOrigin = new URL(siteConfig.origin);
 const allowedPresentations = new Set(["archive", "record", "attempt", "prototype"]);
 const downloadableExtensions = new Set([
-  ".csv", ".doc", ".docx", ".pdf", ".png", ".jpg", ".jpeg", ".webp",
+  ".csv", ".doc", ".docx", ".gs", ".pdf", ".png", ".jpg", ".jpeg", ".py", ".webp",
   ".txt", ".xls", ".xlsx", ".zip"
 ]);
 
